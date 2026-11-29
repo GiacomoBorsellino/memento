@@ -1,10 +1,11 @@
-// SideMenu/SideMenu.jsx — CSS extracted
+// SideMenu/SideMenu.jsx — In-game menu: saves, restart, main menu.
 
 import { sfxClick } from "../audio.js";
 import "./SideMenu.css";
 
-export default function SideMenu({ open, onClose, onRestart, onMainMenu }) {
+export default function SideMenu({ open, onClose, onSaves, onRestart, onMainMenu }) {
   const items = [
+    { label: "Salva / carica",   icon: "▤", action: onSaves },
     { label: "Riavvia capitolo", icon: "↺", action: onRestart },
     { label: "Menu principale",  icon: "⌂", action: onMainMenu },
   ];

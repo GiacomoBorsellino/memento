@@ -18,10 +18,12 @@ Per una PWA o un'app Capacitor, IndexedDB è lo standard per i dati offline.
 
 ```
 origine (es. https://mementotest.netlify.app)
-└── database "memento-db" (versione 2)
-    └── object store "saves" (keyPath: "slot")      ≈ una tabella
-        ├── record { slot: "autosave", nodeId: "S08", inventory: [...], flags: [...], timestamp }
-        └── ... (in futuro: slot manuali)
+└── database "memento-db" (versione 3)
+    ├── object store "saves" (keyPath: "slot")      ≈ una tabella
+    │   ├── record { slot: "autosave", nodeId: "S08", inventory: [...], flags: [...], timestamp }
+    │   └── record { slot: "slot-1", ... }  (slot manuali: "slot-1", "slot-2", "slot-3")
+    └── object store "settings" (nessuna keyPath)
+        └── chiave "utente" → { volume: 70, sfx: true, textSpeed: 1 }
 ```
 
 - **Database**: ha un nome e un **numero di versione** intero. Ogni origine (protocollo + dominio + porta) ha i suoi database: `localhost:5173` (dev), `localhost:4173` (preview) e il sito Netlify hanno salvataggi separati.
@@ -36,10 +38,11 @@ Siccome tutto è a eventi, `db.js` avvolge ogni operazione in una `Promise`: il 
 
 | Versione | Record | Note |
 | -------- | ------ | ---- |
-| v1 | `{ slot, nodeIdx: number, inventory, timestamp }` | il nodo era la posizione nell'array della vecchia storia demo |
-| **v2** | `{ slot, nodeId: string, inventory, flags: string[], timestamp }` | nodi indirizzati per id (`"S01"`), aggiunti i flag |
+| v1 | `saves`: `{ slot, nodeIdx: number, inventory, timestamp }` | il nodo era la posizione nell'array della vecchia storia demo |
+| v2 | `saves`: `{ slot, nodeId: string, inventory, flags: string[], timestamp }` | nodi indirizzati per id (`"S01"`), aggiunti i flag |
+| **v3** | + `settings`: `{ volume, sfx, textSpeed }` sotto la chiave `"utente"` | impostazioni salvate (29/11/2026) |
 
-Oggi si usa un solo slot: `"autosave"`.
+Nello store `saves` ci sono l'`"autosave"`, scritto a ogni cambio di scena, e fino a tre **slot manuali** (`"slot-1"`…`"slot-3"`). Gli slot non hanno richiesto una nuova versione: sono semplicemente altri record nello stesso store, con un nome di slot diverso. **Una nuova versione serve solo quando cambia la struttura** (store, indici), non quando si aggiungono record o campi.
 
 ## `openDB()`: aprire (e aggiornare) il database
 
@@ -116,11 +119,15 @@ Il dettaglio importante: la `Promise` si risolve su **`tx.oncomplete`**, non sul
 
 | Funzione | Operazione IndexedDB | Usata da |
 | -------- | -------------------- | -------- |
-| `saveGame(slot, { nodeId, inventory, flags })` | `put` in `readwrite`, aggiunge `timestamp: Date.now()` | `GameScreen` a ogni cambio di nodo e al riavvio del capitolo; il grafo per «Gioca da qui» |
-| `loadGame(slot)` | `get` in `readonly`; `null` se non esiste | `App`, ogni volta che si torna al menu |
-| `listSaves()` | `getAll`, ordinati dal più recente | nessuno ancora (pronta per gli slot manuali) |
-| `deleteSave(slot)` | `delete` | nessuno ancora |
-| `clearAllSaves()` | `clear` | `App`, su «Nuova partita» |
+| `saveGame(slot, { nodeId, inventory, flags })` | `put` su `saves` in `readwrite`, aggiunge `timestamp: Date.now()` | `GameScreen` a ogni cambio di nodo, al riavvio e al caricamento; `SavesPanel` per gli slot; il grafo per «Gioca da qui» |
+| `loadGame(slot)` | `get` su `saves` in `readonly`; `null` se non esiste | `App`, ogni volta che si torna al menu |
+| `listSaves()` | `getAll` su `saves`, ordinati dal più recente | `SavesPanel`; `App` per sapere se mostrare «Carica partita» |
+| `deleteSave(slot)` | `delete` su `saves` | `App` su «Nuova partita» (solo `"autosave"`); `SavesPanel` (✕ su uno slot) |
+| `clearAllSaves()` | `clear` su `saves` | nessuno (cancellerebbe anche gli slot manuali) |
+| `saveSettings(settings)` | `put(settings, "utente")` su `settings` | `App`, quando premi «Salva» nelle impostazioni |
+| `loadSettings()` | `get("utente")` su `settings`; `null` al primo avvio | `App`, all'avvio |
+
+`withStore(storeName, mode, fn)` riceve il nome dello store da usare: dalla v3 gli store sono due.
 
 I dati salvati passano per lo *structured clone*: inventario e flag sono oggetti e array semplici, quindi nessun problema; funzioni o istanze di classi non si potrebbero salvare.
 
@@ -149,27 +156,23 @@ Gli errori non bloccano mai il gioco: `GameScreen` scrive in console (`.catch(co
 
 Chrome / Edge: **DevTools → Application → Storage → IndexedDB → memento-db → saves**. Si vedono i record, si possono cancellare singolarmente o eliminare l'intero database (utile per provare la migrazione da zero). Firefox: **Strumenti di sviluppo → Archiviazione → Indexed DB**.
 
-## Esempio: aggiungere la v3 con le impostazioni
+## La v3: le impostazioni
 
-Oggi volume, effetti e velocità del testo si perdono ricaricando la pagina. Per salvarli serve un secondo store, quindi una nuova versione:
+Volume, effetti e velocità del testo prima si perdevano ricaricando la pagina. Per salvarli serviva un secondo store, quindi una nuova versione del database:
 
 ```js
 const DB_VERSION = 3;
-const STORE = "saves";
 const SETTINGS = "settings";
 
 req.onupgradeneeded = (e) => {
   // ...passi v1 e v2 invariati...
 
-  // v2 → v3: store per le impostazioni. Nessuna keyPath: la chiave si passa
-  // a mano (put(valore, "utente")), perché c'è un solo record.
+  // v2 → v3: store per le impostazioni. Nessuna keyPath ("chiave fuori linea"):
+  // c'è un solo record, quindi la chiave si passa a mano a put/get.
   if (e.oldVersion < 3) {
     db.createObjectStore(SETTINGS);
   }
 };
-
-// withStore riceve anche il nome dello store
-async function withStore(storeName, mode, fn) { /* come prima, con storeName */ }
 
 export const saveSettings = (settings) =>
   withStore(SETTINGS, "readwrite", (s) => s.put(settings, "utente"));
@@ -178,11 +181,23 @@ export const loadSettings = async () =>
   (await withStore(SETTINGS, "readonly", (s) => s.get("utente"))) ?? null;
 ```
 
-Poi in `App`: leggere le impostazioni all'avvio (unendole a `DEFAULT_SETTINGS`, così un campo nuovo ha sempre un valore) e salvarle in `onSave`. Due attenzioni:
+Due modi di dare la chiave a un record:
 
-- **`clearAllSaves` non deve toccare le impostazioni**: lavora solo sullo store `saves`, quindi va bene così.
-- **Le schede aperte**: chi ha il gioco aperto in un'altra scheda con il codice vecchio tiene una connessione v2. Grazie a `onversionchange` quella scheda la chiude e l'aggiornamento procede.
+- **keyPath** (store `saves`): la chiave sta *dentro* il record (`record.slot`), e `put(record)` la legge da lì;
+- **chiave fuori linea** (store `settings`): il record non contiene la chiave, la si passa come secondo argomento, `put(valore, "utente")`. Comodo per un unico oggetto di configurazione.
 
-## Esempio: slot di salvataggio manuali
+In `App` le impostazioni si leggono all'avvio, unite a `DEFAULT_SETTINGS` (così un campo aggiunto in futuro ha sempre un valore), e si salvano quando premi «Salva». Due dettagli:
 
-`listSaves` e `deleteSave` sono già pronte; serve l'interfaccia (per esempio nel `SideMenu`) che chiama `saveGame("slot-1", ...)`. Una modifica necessaria: oggi «Nuova partita» chiama `clearAllSaves()`, che cancellerebbe anche gli slot manuali. Andrebbe sostituita con `deleteSave("autosave")`.
+- **i salvataggi esistenti restano**: il passo v3 aggiunge solo uno store, non tocca `saves`. È verificato: un database v2 con un autosave, aperto dal codice nuovo, passa alla v3 e «Continua» c'è ancora;
+- **le schede aperte**: chi ha il gioco aperto in un'altra scheda con il codice vecchio tiene una connessione v2. Grazie a `onversionchange` quella scheda la chiude e l'aggiornamento procede.
+
+## Gli slot manuali
+
+Tre slot (`"slot-1"`…`"slot-3"`) nel pannello `SavesPanel`, che si apre dal menu laterale in partita («Salva / carica») e dal menu iniziale («Carica partita», solo caricamento):
+
+- **salva** lo stato con cui sei entrato nella scena, come l'autosave: caricandolo, la scena riparte dall'inizio;
+- **sovrascrivere** uno slot pieno chiede un secondo clic («Conferma»);
+- **caricare** porta alla scena salvata e aggiorna anche l'autosave, così «Continua» riparte da lì;
+- uno slot che punta a una scena **non più presente** nella storia resta visibile ma non si carica.
+
+«Nuova partita» ora chiama `deleteSave("autosave")` invece di `clearAllSaves()`: gli slot manuali sopravvivono.

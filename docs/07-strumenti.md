@@ -10,7 +10,8 @@ npm install
 npm run dev        # dev server con ricaricamento a caldo: http://localhost:5173
 npm run validate   # controlla public/story.json
 npm run lint       # ESLint
-npm run build      # build di produzione in dist/
+npm test           # test del motore (tests/*.test.js, test runner di Node)
+npm run build      # build di produzione in dist/ (prima: validatore + test)
 npm run preview    # serve dist/ in locale: http://localhost:4173
 ```
 
@@ -76,6 +77,12 @@ Con `npm run dev` aperto: **http://localhost:5173/grafo**.
 dagre dispone i nodi a livelli e calcola anche il **percorso delle frecce** e lo spazio per le etichette; il componente `RoutedEdge` disegna quei percorsi (smussati con curve quadratiche) invece della curva predefinita di React Flow, che sulle frecce all'indietro (per esempio `S08B → S08A`) taglierebbe sopra i nodi. I nodi hanno `width` e `height` dichiarati: senza, la minimappa non li disegna, perché i nodi sono «controllati» e le misure di React Flow non tornano negli oggetti.
 
 React Flow e dagre sono `devDependencies`: servono solo in sviluppo.
+
+## Test e controlli automatici
+
+- **`npm test`**: i test del motore in `code/tests/engine.test.js`, con il test runner integrato in Node (`node --test`), senza dipendenze. Coprono effetti e oggetti cumulabili, condizioni, testi condizionati, uscite, luoghi della mappa ed esplorazione (con un vicolo cieco e un limite di stati costruiti apposta).
+- **`prebuild`**: npm lo esegue da solo prima di `npm run build`, e lancia validatore e test. Se la storia ha un errore o un test fallisce, la build si ferma: anche Netlify, se pubblica con `npm run build`, non pubblica una versione rotta.
+- **GitHub Action** (`.github/workflows/ci.yml`, «Controlli»): a ogni push su `main` e a ogni pull request esegue `npm ci`, `npm run lint` e `npm run build` (quindi anche validatore e test) con Node 22. Il risultato si vede nella scheda *Actions* del repository.
 
 ## Build e pubblicazione
 

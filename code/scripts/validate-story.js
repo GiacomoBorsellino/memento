@@ -19,6 +19,7 @@ import {
   buildStory,
   explore,
   nodeKind,
+  staticExits,
   isConditionalText,
   visibleTexts,
   VISITED,
@@ -65,7 +66,6 @@ function checkItems(where, source) {
 for (const node of story.nodes.values()) {
   const where = `[${node.id}]`;
   const kind = nodeKind(node);
-  const targets = [];
 
   if (!Array.isArray(node.texts) || node.texts.length === 0) {
     errors.push(`${where} "texts" mancante o vuoto`);
@@ -98,7 +98,6 @@ for (const node of story.nodes.values()) {
         errors.push(`${where} immagine carta mancante: ${c.cardPath}`);
       }
       checkItems(`${where} carta "${c.textCard}":`, c);
-      targets.push([c.nextNode, `carta "${c.textCard}"`]);
     });
   }
 
@@ -112,7 +111,6 @@ for (const node of story.nodes.values()) {
       }
       for (let v = a; v <= b; v++) cover[v]++;
       checkItems(`${where} dado ${a}-${b}:`, r);
-      targets.push([r.nextNode, `dado ${a}-${b}`]);
     });
     for (let v = 1; v <= 6; v++) {
       if (cover[v] === 0) errors.push(`${where} il risultato ${v} del dado non porta da nessuna parte`);
@@ -122,14 +120,14 @@ for (const node of story.nodes.values()) {
 
   if (node.pin) {
     if (!/^\d+$/.test(String(node.pin.code ?? ""))) errors.push(`${where} PIN mancante o non numerico`);
-    targets.push([node.pin.nextNode, "PIN"]);
-    if (node.pin.leave) targets.push([node.pin.leave.nextNode, "PIN: rimetti via il telefono"]);
   }
 
-  if (kind === "continue") targets.push([node.nextNode, "continua"]);
-
-  for (const [to, via] of targets) {
-    if (!story.nodes.has(to)) errors.push(`${where} ${via} → "${to}" non esiste`);
+  // Destinations: the same staticExits the engine and the story graph use,
+  // so a new mechanic only has to be described once (in engine.js).
+  for (const ex of staticExits(node)) {
+    if (!story.nodes.has(ex.to)) {
+      errors.push(`${where} ${ex.kind} "${ex.label}" → "${ex.to}" non esiste`);
+    }
   }
 }
 

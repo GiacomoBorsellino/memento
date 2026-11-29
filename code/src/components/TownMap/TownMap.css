@@ -115,11 +115,19 @@
   color: #e8dfc8;
 }
 
+/* The chart always fits the screen: as wide as possible, but never wider than
+   the window (minus the overlay padding) nor taller than the space left under
+   the title (10:7 is the chart's ratio, so width = height × 1.43). */
 .town-map__frame {
-  width: 100%;
-  max-width: 1000px;
+  width: min(100%, 1000px, calc((100dvh - 150px) * 1.43));
   flex-shrink: 0;
-  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+  border: 2px solid #c8a84b;
+  border-radius: 12px;
+  overflow: hidden; /* the chart follows the rounded corners */
+  box-shadow:
+    0 0 0 1px rgba(8, 6, 4, 0.9),
+    0 0 18px rgba(200, 168, 75, 0.25),
+    0 10px 50px rgba(0, 0, 0, 0.8);
   animation: tmUnfold 0.5s ease both;
 }
 
@@ -465,24 +473,14 @@
   stroke-width: 1;
 }
 
-/* Narrow screens: the chart keeps a readable size and scrolls sideways
-   (TownMap centres it on "you are here" when it opens) */
-@media (max-width: 760px) {
-  .town-map__frame {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-  }
-
-  .town-map__svg {
-    width: 720px;
-    max-width: none;
-  }
-}
-
+/* Phones: the chart stays inside the screen, 16px away from the edges */
 @media (max-width: 480px) {
   .town-map__overlay {
-    padding: 16px 8px 32px;
+    padding: 16px 16px 32px;
+  }
+
+  .town-map__frame {
+    border-radius: 8px;
   }
 
   .town-map__item {

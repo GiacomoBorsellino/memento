@@ -31,6 +31,8 @@ export default function TitleScreen({
   onCredits,
   hasSave,
   onContinue,
+  hasSlots,
+  onLoad,
 }) {
   const [showTitle, setShowTitle] = useState(false);
   const [showSub, setShowSub] = useState(false);
@@ -68,6 +70,9 @@ export default function TitleScreen({
           onClick={onStart}
           delay={hasSave ? 1200 : 1200}
         />
+        {hasSlots && (
+          <MenuBtn label="Carica Partita" onClick={onLoad} delay={1350} />
+        )}
         <MenuBtn
           label="Impostazioni"
           onClick={onSettings}

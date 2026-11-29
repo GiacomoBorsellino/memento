@@ -4,7 +4,7 @@
 
 - **condivisibile**: lo usano il gioco (`GameScreen`, `App`), il validatore (Node) e il grafo della storia;
 - **prevedibile**: le funzioni non modificano mai i loro argomenti, restituiscono oggetti nuovi;
-- **facile da testare**: basta chiamare una funzione e guardare il risultato (oggi non ci sono test automatici; vedi [Analisi](08-analisi.md)).
+- **facile da testare**: basta chiamare una funzione e guardare il risultato. I test sono in `code/tests/engine.test.js` (`npm test`, con il test runner integrato di Node, senza dipendenze).
 
 ## Lo stato di gioco
 
@@ -65,7 +65,7 @@ Regole sugli oggetti (funzioni interne `addItem` / `removeItem`):
 
 | Funzione | Domanda a cui risponde | Chi la usa |
 | -------- | ---------------------- | ---------- |
-| `exits(node, state)` | Dove può andare il giocatore **adesso**, con questo inventario e questi flag? Restituisce `[{ to, state, label }]` con lo stato già aggiornato dagli effetti della scelta | `explore` (validatore, grafo) |
+| `exits(node, state)` | Dove può andare il giocatore **adesso**, con questo inventario e questi flag? Restituisce `[{ to, state, label }]` con lo stato già aggiornato dagli effetti della scelta. È **derivata da `staticExits`**: filtra le uscite con `meetsConditions` e applica gli effetti della carta o della regola del dado | `explore` (validatore, grafo) |
 | `staticExits(node)` | Quali uscite **esistono** nel nodo, ignorando le condizioni? Restituisce `[{ to, label, kind, conditions, source }]` | il grafo, per disegnare tutte le frecce |
 
 Per il dado `exits` restituisce **tutte** le regole: ogni risultato è possibile. Per il PIN, l'uscita «corretta» più, se c'è, l'uscita `leave`.
@@ -131,9 +131,9 @@ Esce con codice 1 se ci sono errori, così può bloccare una pipeline di pubblic
 Per aggiungere una nuova meccanica (per esempio una «parola d'ordine» da digitare):
 
 1. `nodeKind`: riconoscere il nuovo campo;
-2. `exits` e `staticExits`: elencarne le uscite;
-3. `scripts/validate-story.js`: controlli statici sul nuovo campo e uscite (`targets`);
+2. `staticExits`: elencarne le uscite (con `kind`, `conditions`, `source`) e aggiungere il `kind` a `PATH_LABEL`; `exits` le ricava da sé;
+3. `scripts/validate-story.js`: eventuali controlli statici sul nuovo campo (le destinazioni le controlla già);
 4. un componente in `src/components/` e il suo ramo in `GameScreen`;
 5. nel grafo cadrà automaticamente nella categoria «interazione speciale».
 
-Oggi le uscite di un nodo sono descritte in tre punti (`exits`, `staticExits`, i `targets` del validatore): vedi la proposta di unificarle in [Analisi](08-analisi.md).
+Le uscite di una meccanica si descrivono **in un posto solo**, `staticExits`: `exits` ne deriva, e il validatore la usa per controllare che le destinazioni esistano. Per una meccanica nuova bastano quindi i passi 1–2 in `engine.js` (più eventuali controlli specifici nel validatore), il componente e un test in `tests/engine.test.js`.

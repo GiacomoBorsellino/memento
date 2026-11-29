@@ -5,6 +5,8 @@
 ```
 memento/
 ├── README.md               presentazione del gioco
+├── LICENSE                 tutti i diritti riservati
+├── .github/workflows/      controlli automatici (lint, validatore, test, build)
 ├── docs/                   questa documentazione
 ├── _material/              sorgenti grafici: PSD delle carte, font, immagini (non usati a runtime)
 └── code/                   l'applicazione
@@ -19,12 +21,15 @@ memento/
     │   └── assets/cards/, assets/inventory/
     ├── scripts/
     │   └── validate-story.js
+    ├── tests/
+    │   └── engine.test.js  test del motore (npm test)
     └── src/
         ├── main.jsx        monta <App/>
         ├── grafo.jsx       monta <StoryGraph/>
         ├── App.jsx         router delle schermate, caricamento della storia, autosave
         ├── engine.js       regole del gioco
-        ├── db.js           IndexedDB
+        ├── db.js           IndexedDB (salvataggi e impostazioni)
+        ├── device.js       dispositivo touch, «riduci movimento»
         ├── index.css       reset, font dei titoli, stili di base
         ├── App.css         contenitore e grana di carta
         ├── assets/fonts/   Elementary Gothic Bookhand + licenza OFL
@@ -34,7 +39,7 @@ memento/
             ├── TitleScreen/  SettingsScreen/  CreditsScreen/
             ├── GameScreen/      il loop di gioco
             ├── CardFan/  Dice/  PinPad/      le tre meccaniche di scelta
-            ├── InventoryModal/  SideMenu/
+            ├── InventoryModal/  SideMenu/  SavesPanel/
             ├── TownMap/         mappa di Arklow (ArklowBase = la carta in SVG)
             └── StoryGraph/      grafo della storia (solo sviluppo)
 ```
@@ -51,7 +56,9 @@ flowchart LR
   App --> GameScreen
   App --> engine[engine.js]
   App --> db[db.js]
-  GameScreen --> CardFan & Dice & PinPad & InventoryModal & SideMenu & TownMap
+  GameScreen --> CardFan & Dice & PinPad & InventoryModal & SideMenu & TownMap & SavesPanel
+  App --> SavesPanel
+  SavesPanel --> db
   TownMap --> engine
   GameScreen --> engine
   GameScreen --> db
@@ -79,8 +86,11 @@ stateDiagram-v2
   settings --> menu: Salva / Annulla
   menu --> credits: Crediti
   credits --> menu: Indietro
-  menu --> game: Nuova partita (cancella i salvataggi)
+  menu --> game: Nuova partita (cancella solo l'autosave)
   menu --> game_continue: Continua (se c'è un autosave valido)
+  menu --> load: Carica partita (se c'è uno slot)
+  load --> game_continue: Carica
+  load --> menu: Chiudi
   game --> menu: Menu principale / Fine capitolo
   game_continue --> menu
 ```
@@ -92,7 +102,8 @@ stateDiagram-v2
 | Stato | Dove | Persistenza |
 | ----- | ---- | ----------- |
 | Schermata corrente, tema dello sfondo | `App` | nessuna |
-| Impostazioni (volume, effetti, velocità del testo) | `App` | **nessuna**: si perdono ricaricando la pagina |
+| Impostazioni (volume, effetti, velocità del testo) | `App` | IndexedDB, store `settings` (dalla v3) |
+| Slot di salvataggio manuali | IndexedDB, store `saves` (`"slot-1"`…`"slot-3"`) | sì |
 | Storia caricata | `App` | rilette da `story.json` a ogni avvio |
 | Nodo corrente, inventario, flag | `GameScreen` | autosave in IndexedDB a ogni cambio di nodo |
 | Testi già mostrati, scelta in corso, menu aperto | `GameScreen` | nessuna |

@@ -9,14 +9,11 @@
 
 import { useState } from "react";
 import { sfxCardHover, sfxCardSelect } from "../audio.js";
+import { isTouchDevice } from "../../device.js";
 import "./CardFan.css";
 
 // Devices whose primary input can't hover (phones, tablets) get the
 // tap-to-preview + confirm flow. Known before the first touch.
-const isTouchDevice =
-  typeof window !== "undefined" &&
-  typeof window.matchMedia === "function" &&
-  window.matchMedia("(hover: none)").matches;
 
 export default function CardFan({ cards, onSelect, locked }) {
   const [activeIdx, setActiveIdx] = useState(null); // hovered/previewed card
@@ -50,6 +47,23 @@ export default function CardFan({ cards, onSelect, locked }) {
     }
     // Desktop click
     sfxCardSelect();
+    onSelect(card);
+  };
+
+  // Keyboard: Tab moves between cards (focus = the hover preview), Enter or
+  // Space picks the focused card, on any device.
+  const handleFocus = (i) => {
+    if (locked) return;
+    setActiveIdx(i);
+    sfxCardHover();
+  };
+
+  const handleKeyDown = (card, e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault(); // Space would scroll the page
+    if (locked) return;
+    sfxCardSelect();
+    setActiveIdx(null);
     onSelect(card);
   };
 
@@ -97,6 +111,13 @@ export default function CardFan({ cards, onSelect, locked }) {
               onMouseEnter={() => handleMouseEnter(i)}
               onMouseLeave={handleMouseLeave}
               onClick={() => handleClick(card, i)}
+              role="button"
+              tabIndex={locked ? -1 : 0}
+              aria-disabled={locked || undefined}
+              aria-label={card.effectCard ? `${card.textCard}: ${card.effectCard}` : card.textCard}
+              onFocus={() => handleFocus(i)}
+              onBlur={() => setActiveIdx((cur) => (cur === i ? null : cur))}
+              onKeyDown={(e) => handleKeyDown(card, e)}
             >
               {/* Card face */}
               <div className="card-fan__image-wrapper">

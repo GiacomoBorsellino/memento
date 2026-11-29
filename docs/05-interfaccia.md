@@ -43,6 +43,8 @@ Le carte sono disposte a ventaglio: l'angolo dipende dalla posizione e dal numer
 
 Si ascolta solo `onClick` e non `onTouchEnd`: sui touchscreen il browser genera comunque un clic dopo il tocco, e gestirli entrambi selezionerebbe la carta due volte. Una carta con `cardPath` mostra l'immagine; senza, una faccia disegnata in CSS con il nome tra due ornamenti.
 
+**Tastiera e lettori di schermo**: ogni carta ha `role="button"`, `tabIndex` e un `aria-label` («nome: sottotitolo»). Con Tab si passa da una carta all'altra (il focus fa da anteprima, come il mouse, con un contorno dorato), con Invio o Spazio si sceglie.
+
 ### `Dice`: il dado
 
 Un d6 con i puntini in una griglia 3×3. Al lancio la faccia cambia 14 volte, sempre più lentamente (da 40 a 110 ms per faccia), poi si ferma sul risultato, che viene mostrato («Il fato ha parlato: 4»); dopo 1,4 s il risultato passa a `GameScreen`.
@@ -76,7 +78,8 @@ Un pulsante 🗺️ a sinistra dello zaino apre la mappa di Arklow a tutto scher
   - **sei qui**: anello rosso che pulsa.
 - **Animazione**: i luoghi scoperti dall'ultima apertura «si inchiostrano» (la nebbia si apre e il nome compare). Con «riduci movimento» le animazioni sono spente.
 - **Elenco** sotto la mappa: luoghi visitati e sentiti nominare, con le note (anche quelli senza coordinate).
-- **Telefono**: sotto i 760 px la carta resta larga 720 px, scorre di lato e si apre centrata su «sei qui».
+- **Cornice**: bordino dorato (`#c8a84b`, lo stesso oro del gioco) e angoli arrotondati.
+- **Sempre dentro lo schermo**: la carta è larga quanto possibile ma mai più della finestra (meno il margine) né più alta dello spazio sotto il titolo (`width: min(100%, 1000px, (100dvh − 150px) × 1,43)`, perché la carta è 10:7). Su telefono resta a 16 px dai bordi.
 - Si chiude con ✕, Esc o un clic fuori; apre con il fruscio di `sfxPageTurn`.
 
 ## Le altre schermate
@@ -86,7 +89,8 @@ Un pulsante 🗺️ a sinistra dello zaino apre la mappa di Arklow a tutto scher
 | `TitleScreen` | «MEMENTO» in gotico, sottotitolo «I DIAVOLI DI ARKLOW», voci del menu che compaiono una dopo l'altra |
 | `SettingsScreen` | volume della musica (0–100), effetti sonori sì/no, velocità del testo. «Salva» le passa ad `App`; «Annulla» le scarta |
 | `CreditsScreen` | autori, tecnologie, font |
-| `SideMenu` | pannello laterale in partita: «Riavvia capitolo», «Menu principale» |
+| `SideMenu` | pannello laterale in partita: «Salva / carica», «Riavvia capitolo», «Menu principale» |
+| `SavesPanel` | tre slot di salvataggio manuali: salva (con conferma per sovrascrivere), carica, elimina. Dal menu iniziale («Carica partita») solo caricamento. Dettagli in [IndexedDB](04-salvataggi-indexeddb.md#gli-slot-manuali) |
 
 ## Lo sfondo: `Background`
 
@@ -94,7 +98,7 @@ Un `<canvas>` a tutto schermo, sempre montato, ridisegnato a ogni frame (`reques
 
 1. sfumatura verticale con i tre colori del tema (`sky`, `fog`, `mist`);
 2. vignettatura scura ai bordi;
-3. 60 «banchi di nebbia» (gradienti radiali) che salgono lentamente e respirano; con `haze` (tema `fog`) sono fino a 3,5 volte più densi;
+3. 60 «banchi di nebbia» che salgono lentamente e respirano; con `haze` (tema `fog`) sono fino a 3,5 volte più densi. Ogni banco è lo stesso «timbro» (un gradiente radiale disegnato una volta su un canvas fuori schermo e ridisegnato solo quando cambia il colore), copiato con `drawImage` e `globalAlpha`: niente gradienti nuovi a ogni frame;
 4. una fascia di foschia in basso che pulsa;
 5. **pioggia**, solo per i temi con `rain` (oggi `street`): strisce oblique disegnate tutte in un unico percorso e un solo `stroke()`, quindi costano quasi come una linea sola. Su touch le gocce sono la metà.
 
@@ -115,4 +119,6 @@ I colori stanno in `themes.js`, separati dal componente perché il validatore li
 - La schermata di gioco scorre, con scorrimento automatico verso l'ultimo elemento.
 - Il titolo «MEMENTO» usa `font-size: clamp(34px, 10.5vw, 120px)`: il gotico è largo (circa 8 em per la parola intera) e deve stare in uno schermo da 360 px.
 - I dispositivi senza hover (`(hover: none)`) hanno il ventaglio a tocco + conferma, metà gocce di pioggia e la musica in modalità leggera (vedi [Audio](06-audio.md)).
+- Sfondo più leggero sui touch: metà banchi di nebbia e metà gocce, ridisegno a 30 fotogrammi al secondo (i movimenti sono raddoppiati, quindi la velocità apparente resta la stessa). Con «riduci movimento» nebbia e pioggia restano ferme.
+- Il controllo «touch» e «riduci movimento» sta in un solo posto: `src/device.js`.
 - Testato in emulazione a 360×640 e 390×844; da verificare su telefoni reali.

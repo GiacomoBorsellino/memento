@@ -11,7 +11,7 @@
 //
 // The drawing underneath is ArklowBase (SVG), or story.json "map.image".
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { mapProgress } from "../../engine.js";
 import { sfxPageTurn, sfxClick } from "../audio.js";
 import ArklowBase from "./ArklowBase.jsx";
@@ -68,19 +68,6 @@ export default function TownMap({ story, state, nodeId }) {
   const places = visited.filter((l) => !l.transit); // named places only
   const heard = progress.heard.filter(onMap).map(place);
   const here = progress.current && onMap(progress.current) ? place(progress.current) : null;
-
-  // On narrow screens the chart is wider than the window (min-width in CSS)
-  // and scrolls sideways: start centred on "you are here".
-  const frameRef = useRef(null);
-  const hereX = here?.x;
-  useEffect(() => {
-    const frame = frameRef.current;
-    if (!open || !frame || hereX == null) return;
-    const overflow = frame.scrollWidth - frame.clientWidth;
-    if (overflow > 0) {
-      frame.scrollLeft = (hereX / map.width) * frame.scrollWidth - frame.clientWidth / 2;
-    }
-  }, [open, hereX, map.width]);
   const anim = (key) => (fresh.has(key) ? " town-map--fresh" : "");
 
   return (
@@ -104,7 +91,7 @@ export default function TownMap({ story, state, nodeId }) {
             </button>
           </div>
 
-          <div className="town-map__frame" ref={frameRef}>
+          <div className="town-map__frame">
             <svg
               viewBox={`0 0 ${map.width} ${map.height}`}
               className="town-map__svg"

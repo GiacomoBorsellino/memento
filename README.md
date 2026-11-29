@@ -48,7 +48,7 @@ Seguendo quello che hai in tasca ricostruirai la notte appena passata: una rissa
 - **Risolvi gli enigmi.** La soluzione è sempre nella storia, per chi sa dove guardare.
 - **Ricostruisci la mappa.** Arklow è avvolta nella nebbia della tua memoria: ogni luogo che visiti torna a inchiostro sulla carta, quelli di cui senti parlare restano a matita.
 
-La partita si salva da sola a ogni scena: puoi chiudere e riprendere più tardi con «Continua».
+La partita si salva da sola a ogni scena: puoi chiudere e riprendere più tardi con «Continua». Dal menu puoi anche salvare in tre slot e ricaricarli quando vuoi.
 
 ## L'atmosfera
 
@@ -84,5 +84,5 @@ Tutta la documentazione tecnica è in **[`docs/`](docs/README.md)**: architettur
 
 ## Licenza
 
-Progetto personale — tutti i diritti riservati.
-Le illustrazioni delle carte sono opere originali dell'autore.
+Progetto personale — tutti i diritti riservati (vedi [`LICENSE`](LICENSE)).
+Le illustrazioni delle carte sono opere originali dell'autore. Il font dei titoli resta sotto la sua licenza (SIL Open Font License).

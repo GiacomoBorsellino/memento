@@ -1,6 +1,7 @@
 {
   "name": "memento",
   "private": true,
+  "license": "UNLICENSED",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
@@ -8,6 +9,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "validate": "node scripts/validate-story.js",
+    "test": "node --test tests/*.test.js",
+    "prebuild": "npm run validate && npm test",
     "preview": "vite preview"
   },
   "dependencies": {

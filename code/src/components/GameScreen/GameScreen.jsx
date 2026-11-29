@@ -8,6 +8,7 @@ import PinPad from "../PinPad/PinPad.jsx";
 import SideMenu from "../SideMenu/SideMenu.jsx";
 import InventoryModal from "../InventoryModal/InventoryModal.jsx";
 import TownMap from "../TownMap/TownMap.jsx";
+import SavesPanel from "../SavesPanel/SavesPanel.jsx";
 import { sfxTextReveal, sfxTransition, sfxMenuOpen, sfxClue } from "../audio.js";
 import { playMusic, stopMusic } from "../music.js";
 import { saveGame } from "../../db.js";
@@ -50,8 +51,12 @@ export default function GameScreen({
   const [cardLocked, setCardLocked] = useState(false);
   const [diceOutcome, setDiceOutcome] = useState(null); // { rule, state }
   const [menuOpen, setMenuOpen] = useState(false);
+  const [savesOpen, setSavesOpen] = useState(false);
   const [fadeOut, setFadeOut] = useState(false);
   const [key, setKey] = useState(0);
+  // State on arrival in the current node (what the autosave and the manual
+  // saves store): loading a save replays the scene from its beginning.
+  const [entryState, setEntryState] = useState(() => initialState ?? freshStart(story));
 
   // Latest game state, readable from timers/callbacks without stale closures.
   const gameRef = useRef(game);
@@ -107,14 +112,25 @@ export default function GameScreen({
   }, [node?.theme, onThemeChange]);
 
   // Resets the per-node UI state (called together with every node switch)
-  const resetNodeUI = () => {
-    setShownTexts([]);
-    setTextCursor(0);
-    setShowChoices(false);
-    setCardLocked(false);
-    setDiceOutcome(null);
-    setFadeOut(false);
-  };
+  // Shows node `id` with `state` (its onEnter already applied): resets the
+  // per-node UI, picks the visible texts, autosaves. Used by every node
+  // switch, by the chapter restart and by loading a save.
+  const showNode = useCallback(
+    (id, state) => {
+      setShownTexts([]);
+      setTextCursor(0);
+      setShowChoices(false);
+      setCardLocked(false);
+      setDiceOutcome(null);
+      setFadeOut(false);
+      setGame(state);
+      setEntryState(state);
+      setNodeTexts(visibleTexts(story.nodes.get(id), state));
+      setNodeId(id);
+      saveGame("autosave", { nodeId: id, ...state }).catch(console.error);
+    },
+    [story],
+  );
 
   // Moves to node `id`. `state` is the game state to carry over (defaults to
   // the current one); the target's onEnter effects are applied on arrival.
@@ -122,16 +138,9 @@ export default function GameScreen({
     (id, state) => {
       sfxTransition();
       setFadeOut(true);
-      later(() => {
-        const next = enterNode(story, id, state ?? gameRef.current);
-        resetNodeUI();
-        setGame(next);
-        setNodeTexts(visibleTexts(story.nodes.get(id), next));
-        setNodeId(id);
-        saveGame("autosave", { nodeId: id, ...next }).catch(console.error);
-      }, FADE_MS);
+      later(() => showNode(id, enterNode(story, id, state ?? gameRef.current)), FADE_MS);
     },
-    [later, story],
+    [later, story, showNode],
   );
 
   // Sequential text reveal
@@ -185,13 +194,17 @@ export default function GameScreen({
   const restart = () => {
     clearTimers();
     setMenuOpen(false);
-    resetNodeUI();
-    const fresh = freshStart(story);
-    setGame(fresh);
-    setNodeTexts(visibleTexts(story.nodes.get(story.start), fresh));
-    setNodeId(story.start);
+    showNode(story.start, freshStart(story));
     setKey((k) => k + 1);
-    saveGame("autosave", { nodeId: story.start, ...fresh }).catch(console.error);
+  };
+
+  // A manual save: { slot, nodeId, inventory, flags, timestamp }
+  const loadSave = (record) => {
+    clearTimers();
+    setSavesOpen(false);
+    setMenuOpen(false);
+    showNode(record.nodeId, { inventory: record.inventory ?? [], flags: record.flags ?? [] });
+    setKey((k) => k + 1);
   };
 
   if (!node) return null;
@@ -228,6 +241,7 @@ export default function GameScreen({
       <SideMenu
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
+        onSaves={() => setSavesOpen(true)}
         onRestart={restart}
         onMainMenu={() => {
           setMenuOpen(false);
@@ -238,6 +252,15 @@ export default function GameScreen({
       {/* ── Inventory and map: buttons + modals ────────────── */}
       <InventoryModal inventory={game.inventory} />
       {story.map && <TownMap story={story} state={game} nodeId={nodeId} />}
+
+      {savesOpen && (
+        <SavesPanel
+          story={story}
+          current={{ nodeId, ...entryState }}
+          onLoad={loadSave}
+          onClose={() => setSavesOpen(false)}
+        />
+      )}
 
       {/* ── Main content ──────────────────────────────────── */}
       <div key={key} className="game-screen__content">

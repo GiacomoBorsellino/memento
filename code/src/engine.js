@@ -188,37 +188,29 @@ export function nodeKind(node) {
   return "none";
 }
 
+// How an exit is named in paths ("percorso più breve", validator reports)
+const PATH_LABEL = {
+  card: (ex) => `carta "${ex.label}"`,
+  dice: (ex) => `dado ${ex.label}`,
+  pin: () => "PIN corretto",
+  leave: (ex) => ex.label.charAt(0).toLowerCase() + ex.label.slice(1),
+  continue: () => "continua",
+};
+
 /**
  * Every way out of `node` given `state`: [{ to, state, label }].
- * Dice: every rule is possible. PIN: the success exit, plus `pin.leave`
- * (put the phone away) when the node offers it.
+ * Derived from staticExits (the one place that knows the mechanics): keep
+ * the exits whose conditions hold, apply the effects of the card or dice
+ * rule. Dice: every rule is possible. PIN: the success exit, plus `pin.leave`.
  */
 export function exits(node, state) {
-  switch (nodeKind(node)) {
-    case "cards":
-      return visibleCards(node, state).map((c) => ({
-        to: c.nextNode,
-        state: applyEffects(state, c),
-        label: `carta "${c.textCard}"`,
-      }));
-    case "dice":
-      return node.dice.map((r) => ({
-        to: r.nextNode,
-        state: applyEffects(state, r),
-        label: `dado ${r.range[0]}-${r.range[1]}`,
-      }));
-    case "pin":
-      return [
-        { to: node.pin.nextNode, state, label: "PIN corretto" },
-        ...(node.pin.leave
-          ? [{ to: node.pin.leave.nextNode, state, label: "rimetti via il telefono" }]
-          : []),
-      ];
-    case "continue":
-      return [{ to: node.nextNode, state, label: "continua" }];
-    default:
-      return [];
-  }
+  return staticExits(node)
+    .filter((ex) => meetsConditions(ex.conditions, state))
+    .map((ex) => ({
+      to: ex.to,
+      state: applyEffects(state, ex.source),
+      label: PATH_LABEL[ex.kind](ex),
+    }));
 }
 
 // ── Static view (no game state) ───────────────────────────────
@@ -241,9 +233,9 @@ export function staticExits(node) {
         source: c,
       }));
     case "dice":
-      return node.dice.map((r) => ({
+      return node.dice.map(({ range: [a, b] = [], ...r }) => ({
         to: r.nextNode,
-        label: r.range[0] === r.range[1] ? `${r.range[0]}` : `${r.range[0]}–${r.range[1]}`,
+        label: a === b ? `${a}` : `${a}–${b}`,
         kind: "dice",
         conditions: {},
         source: r,

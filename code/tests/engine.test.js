@@ -1,0 +1,179 @@
+// tests/engine.test.js — Unit tests for src/engine.js (node --test, no deps).
+// Run with: npm test
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  EMPTY_STATE,
+  applyEffects,
+  buildStory,
+  enterNode,
+  exits,
+  explore,
+  mapProgress,
+  meetsConditions,
+  staticExits,
+  visibleCards,
+  visibleTexts,
+} from "../src/engine.js";
+
+const item = (id, extra = {}) => ({ id, name: id, ...extra });
+const state = (inventory = [], flags = []) => ({ inventory, flags });
+
+// ── Story ─────────────────────────────────────────────────────
+
+test("buildStory indexes nodes by id and rejects broken stories", () => {
+  const story = buildStory({ start: "A", nodes: [{ id: "A" }, { id: "B" }] });
+  assert.equal(story.start, "A");
+  assert.equal(story.nodes.get("B").id, "B");
+  assert.throws(() => buildStory({ nodes: [{ id: "A" }, { id: "A" }] }), /duplicate/);
+  assert.throws(() => buildStory({ start: "X", nodes: [{ id: "A" }] }), /not found/);
+  assert.throws(() => buildStory({}), /expected/);
+});
+
+// ── Effects ───────────────────────────────────────────────────
+
+test("stackable items add up, unique items are not duplicated", () => {
+  let s = applyEffects(EMPTY_STATE, { addToInventory: item("fiammiferi", { quantity: 2 }) });
+  s = applyEffects(s, { addToInventory: item("fiammiferi", { quantity: 1 }) });
+  assert.equal(s.inventory[0].quantity, 3);
+
+  let u = applyEffects(EMPTY_STATE, { addToInventory: item("tessera") });
+  u = applyEffects(u, { addToInventory: item("tessera") });
+  assert.equal(u.inventory.length, 1);
+});
+
+test("removeFromInventory: by id removes, with quantity decrements", () => {
+  const s = state([item("fiammiferi", { quantity: 2 }), item("tessera")]);
+  const one = applyEffects(s, { removeFromInventory: { id: "fiammiferi", quantity: 1 } });
+  assert.equal(one.inventory.find((i) => i.id === "fiammiferi").quantity, 1);
+  const none = applyEffects(one, { removeFromInventory: { id: "fiammiferi", quantity: 1 } });
+  assert.equal(none.inventory.some((i) => i.id === "fiammiferi"), false);
+  const gone = applyEffects(s, { removeFromInventory: "tessera" });
+  assert.equal(gone.inventory.some((i) => i.id === "tessera"), false);
+});
+
+test("effects order: remove, then add, then flags; no change returns the same object", () => {
+  const s = applyEffects(state([item("a")]), {
+    removeFromInventory: "a",
+    addToInventory: item("a"),
+    setFlags: ["x", "x"],
+  });
+  assert.deepEqual(s.inventory.map((i) => i.id), ["a"]);
+  assert.deepEqual(s.flags, ["x"]);
+  const same = state([], ["x"]);
+  assert.equal(applyEffects(same, { setFlags: "x" }), same);
+  assert.equal(applyEffects(same, null), same);
+});
+
+// ── Conditions and texts ──────────────────────────────────────
+
+test("conditions: requires*/hideIf* on items and flags, all must hold", () => {
+  const s = state([item("tessera")], ["tadhg"]);
+  assert.equal(meetsConditions({ requiresItem: "tessera" }, s), true);
+  assert.equal(meetsConditions({ hideIfItem: "tessera" }, s), false);
+  assert.equal(meetsConditions({ requiresFlag: "tadhg", hideIfFlag: "liam" }, s), true);
+  assert.equal(meetsConditions({ requiresFlag: "tadhg", hideIfFlag: "tadhg" }, s), false);
+  const node = { cards: [{ textCard: "a" }, { textCard: "b", requiresFlag: "no" }] };
+  assert.deepEqual(visibleCards(node, s).map((c) => c.textCard), ["a"]);
+});
+
+test("visibleTexts keeps strings and the conditional texts that apply", () => {
+  const node = {
+    texts: ["uno", { text: "ferito", requiresFlag: "mano_ferita" }, { text: "illeso", hideIfFlag: "mano_ferita" }],
+  };
+  assert.deepEqual(visibleTexts(node, state([], ["mano_ferita"])), ["uno", "ferito"]);
+  assert.deepEqual(visibleTexts(node, EMPTY_STATE), ["uno", "illeso"]);
+});
+
+// ── Exits ─────────────────────────────────────────────────────
+
+test("exits = staticExits filtered by conditions, with the card's effects applied", () => {
+  const node = {
+    cards: [
+      { textCard: "Prendi", nextNode: "B", addToInventory: item("chiave") },
+      { textCard: "Apri", nextNode: "C", requiresItem: "chiave" },
+    ],
+  };
+  assert.equal(staticExits(node).length, 2);
+  const out = exits(node, EMPTY_STATE);
+  assert.deepEqual(out.map((e) => e.to), ["B"]);
+  assert.equal(out[0].state.inventory[0].id, "chiave");
+  assert.equal(out[0].label, 'carta "Prendi"');
+  assert.deepEqual(exits(node, state([item("chiave")])).map((e) => e.to), ["B", "C"]);
+});
+
+test("dice, PIN and continue exits", () => {
+  const dice = { dice: [{ range: [1, 3], nextNode: "A" }, { range: [4, 6], nextNode: "B" }] };
+  assert.deepEqual(exits(dice, EMPTY_STATE).map((e) => e.label), ["dado 1–3", "dado 4–6"]);
+  const pin = { pin: { code: "1", nextNode: "OK", leave: { label: "Rimetti via", nextNode: "PUB" } } };
+  assert.deepEqual(exits(pin, EMPTY_STATE).map((e) => e.to), ["OK", "PUB"]);
+  assert.equal(exits(pin, EMPTY_STATE)[1].label, "rimetti via");
+  assert.deepEqual(exits({ nextNode: "Z" }, EMPTY_STATE).map((e) => e.label), ["continua"]);
+  assert.deepEqual(exits({ isEnd: true }, EMPTY_STATE), []);
+});
+
+// ── Map ───────────────────────────────────────────────────────
+
+test("enterNode adds place flags; mapProgress keeps the order of discovery", () => {
+  const story = buildStory({
+    start: "A",
+    map: { locations: [{ id: "hotel", name: "H" }, { id: "pub", name: "P" }] },
+    nodes: [
+      { id: "A", location: "hotel", reveals: "pub", onEnter: { setFlags: "x" } },
+      { id: "B", location: "pub" },
+      { id: "C" },
+    ],
+  });
+  let s = enterNode(story, "A", EMPTY_STATE);
+  assert.deepEqual(s.flags, ["x", "visitato:hotel", "sentito:pub"]);
+  assert.deepEqual(mapProgress(story, s, "A"), { visited: ["hotel"], heard: ["pub"], current: "hotel" });
+  s = enterNode(story, "B", s);
+  assert.deepEqual(mapProgress(story, s, "B"), { visited: ["hotel", "pub"], heard: [], current: "pub" });
+  assert.equal(mapProgress(story, s, "C").current, "pub"); // no location: last visited
+});
+
+// ── Exploration ───────────────────────────────────────────────
+
+test("explore finds every game state, endings, dead ends", () => {
+  const story = buildStory({
+    start: "A",
+    nodes: [
+      { id: "A", cards: [{ textCard: "x", nextNode: "B", setFlags: "f" }, { textCard: "y", nextNode: "B" }] },
+      { id: "B", cards: [{ textCard: "fine", nextNode: "E", requiresFlag: "f" }] },
+      { id: "E", isEnd: true },
+    ],
+  });
+  const { states, endKeys, deadEnds, truncated } = explore(story);
+  assert.equal(truncated, false);
+  assert.equal(states.size, 4); // A, B with f, B without f, E
+  assert.equal(endKeys.length, 1);
+  // B without the flag has no card left: a dead end
+  assert.equal(deadEnds.length, 1);
+  assert.equal(states.get(deadEnds[0]).id, "B");
+});
+
+test("explore marks the first state of a node as reached by a shortest path", () => {
+  const story = buildStory({
+    start: "A",
+    nodes: [
+      { id: "A", cards: [{ textCard: "lungo", nextNode: "L" }, { textCard: "corto", nextNode: "E" }] },
+      { id: "L", nextNode: "E" },
+      { id: "E", isEnd: true },
+    ],
+  });
+  const { states } = explore(story);
+  const firstE = [...states.values()].find((s) => s.id === "E");
+  assert.equal(firstE.via, 'carta "corto"');
+});
+
+test("explore stops at maxStates and reports it", () => {
+  // Each lap adds a stackable item: endless distinct states
+  const story = buildStory({
+    start: "A",
+    nodes: [{ id: "A", cards: [{ textCard: "giro", nextNode: "A", addToInventory: item("m", { quantity: 1 }) }] }],
+  });
+  const { states, truncated } = explore(story, 50);
+  assert.equal(truncated, true);
+  assert.equal(states.size, 50);
+});

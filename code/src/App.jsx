@@ -6,8 +6,9 @@ import TitleScreen from "./components/TitleScreen/TitleScreen.jsx";
 import SettingsScreen from "./components/SettingsScreen/SettingsScreen.jsx";
 import CreditsScreen from "./components/CreditsScreen/CreditsScreen.jsx";
 import GameScreen from "./components/GameScreen/GameScreen.jsx";
+import SavesPanel from "./components/SavesPanel/SavesPanel.jsx";
 import { setAudioSettings } from "./components/audio.js";
-import { loadGame, clearAllSaves } from "./db.js";
+import { loadGame, listSaves, deleteSave, loadSettings, saveSettings } from "./db.js";
 import { buildStory } from "./engine.js";
 import "./App.css";
 
@@ -24,6 +25,21 @@ export default function App() {
   const [storyError, setStoryError] = useState(null);
   const [bgTheme,    setBgTheme]    = useState("title");
   const [save,       setSave]       = useState(null); // autosave record
+  const [hasSlots,   setHasSlots]   = useState(false); // any manual save?
+  const [resume,     setResume]     = useState(null); // record the game starts from
+
+  // Settings saved in IndexedDB (DB v3). Merged over the defaults, so a
+  // setting added in a later version still gets a value.
+  useEffect(() => {
+    loadSettings()
+      .then((saved) => saved && setSettings({ ...DEFAULT_SETTINGS, ...saved }))
+      .catch(() => {});
+  }, []);
+
+  const changeSettings = (next) => {
+    setSettings(next);
+    saveSettings(next).catch(console.error);
+  };
 
   // Load and index story.json
   useEffect(() => {
@@ -56,6 +72,11 @@ export default function App() {
       .catch(() => {
         if (!cancelled) setSave(null);
       });
+    listSaves()
+      .then((all) => {
+        if (!cancelled) setHasSlots(all.some((r) => r.slot !== "autosave"));
+      })
+      .catch(() => {});
     return () => { cancelled = true; };
   }, [screen]);
 
@@ -71,16 +92,23 @@ export default function App() {
     setScreen("menu");
   }, []);
 
+  // New game: only the autosave goes; manual save slots are kept.
   const startNewGame = () => {
-    clearAllSaves().catch(() => {});
+    deleteSave("autosave").catch(() => {});
     setSave(null);
+    setResume(null);
     setScreen("game");
   };
 
-  const continueGame = () => setScreen("game-continue");
+  // Resume from the autosave ("Continua") or from a manual slot ("Carica")
+  const resumeFrom = (record) => {
+    setResume(record);
+    setScreen("game-continue");
+  };
 
   const inGame = screen === "game" || screen === "game-continue";
-  const resuming = screen === "game-continue" && canContinue;
+  const resuming =
+    screen === "game-continue" && !!story && !!resume && story.nodes.has(resume.nodeId);
 
   return (
     <div className="app">
@@ -89,17 +117,29 @@ export default function App() {
       {screen === "menu" && (
         <TitleScreen
           hasSave={canContinue}
+          hasSlots={hasSlots && !!story}
           onStart={startNewGame}
-          onContinue={continueGame}
+          onContinue={() => resumeFrom(save)}
+          onLoad={() => setScreen("load")}
           onSettings={() => setScreen("settings")}
           onCredits={() => setScreen("credits")}
+        />
+      )}
+
+      {/* Load a manual save from the title screen (load only, no saving) */}
+      {screen === "load" && (
+        <SavesPanel
+          story={story}
+          current={null}
+          onLoad={resumeFrom}
+          onClose={() => setScreen("menu")}
         />
       )}
 
       {screen === "settings" && (
         <SettingsScreen
           settings={settings}
-          onSave={setSettings}
+          onSave={changeSettings}
           onBack={() => setScreen("menu")}
         />
       )}
@@ -115,10 +155,10 @@ export default function App() {
           settings={settings}
           onMenu={goToMenu}
           onThemeChange={handleThemeChange}
-          initialNodeId={resuming ? save.nodeId : undefined}
+          initialNodeId={resuming ? resume.nodeId : undefined}
           initialState={
             resuming
-              ? { inventory: save.inventory ?? [], flags: save.flags ?? [] }
+              ? { inventory: resume.inventory ?? [], flags: resume.flags ?? [] }
               : undefined
           }
         />
