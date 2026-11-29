@@ -190,8 +190,8 @@
         "Ti avvicini. Uomini con il volto coperto attaccano a bastonate i soldati inglesi di re Giorgio III.",
         "Sotto, una targhetta: «Society of United Irishmen sfida la gabbia inglese – J. Moonshine 1798».",
         "È un dipinto inquietante. Il rosso tinge la tela in modo ruvido, e sembra sangue. Molti dei personaggi hanno vistose ferite e mutilazioni.",
-        "Uno solo, stranamente intonso, sembra guardarti intensamente, come a scrutarti. Ha i capelli rossi.",
-        "Sul volto, un sorriso bianco e affascinante. Ma gli occhi non sembrano seguire quel sorriso."
+        "Uno solo, stranamente intonso, come se la battaglia non lo toccasse, sembra guardarti intensamente, come a scrutarti. Ha i capelli rossi.",
+        "Sul volto, un sorriso bianco e splendente. Ma gli occhi, freddi e distaccati, non sembrano seguire quel sorriso."
       ],
       "nextNode": "S04C",
       "continueLabel": "Vai al Maisie Kelly"
@@ -835,10 +835,12 @@
         },
         "Stai per chiederle come ti chiami, ma ti trattieni. Te la immagini già: «Ma la tessera non è sua? Per caso non ricorda il suo nome?» E poi una telefonata alla sicurezza.",
         "Tina aggrotta la fronte. «C'è un prestito a suo nome. Un libro un po' particolare.»",
-        "È un volume esoterico sui patti stretti durante la Rivolta irlandese del 1798. Le pagine rimandano alla St. Saviour's Church e alla tomba di un certo John Moonshine.",
-        "Sfogli, e ti trovi davanti un'illustrazione: capelli rossi, pizzetto, un sorriso bianco e affascinante. Sotto, una didascalia: Glen Bootleg. Il respiro ti si ferma.",
-        "Il diavolo, secondo alcuni; un folletto, secondo altri. Nel '98 alcuni capi della Society of United Irishmen andarono a cercarlo a un incrocio, di notte: volevano la vittoria, e strinsero un patto. Persero lo stesso. Glen dà sempre qualcosa di diverso da ciò che la gente vuole.",
-        "Quel viso, quel pizzetto, quello sguardo. Qualcosa in fondo alla tua memoria si contrae: era con te ieri sera, al pub. Ne sei certo, anche se non ricordi altro.",
+        "È un volume esoterico sui patti stretti durante la Rivolta irlandese del 1798. Parla di un pittore, John Moonshine, membro della Society of United Irishmen; le pagine rimandano alla St. Saviour's Church, dove si trova la sua tomba.",
+        "E parla di un certo Glen Bootleg. Il diavolo, secondo alcuni; un folletto, secondo altri. Nel '98 alcuni capi della Society andarono a cercarlo a un incrocio, di notte: volevano la vittoria, e strinsero un patto. Persero lo stesso. Glen dà sempre qualcosa di diverso da ciò che la gente vuole. E Moonshine, a leggere tra le righe, lo conosceva bene.",
+        "Moonshine morì in modo orribile: dissanguato, come se avesse usato il suo stesso sangue per dipingere le sue ultime tele.",
+        "Volti pagina, e ti trovi davanti la riproduzione di un autoritratto di Moonshine: un volto giovane, i capelli già bianchi, gli occhi vitrei.",
+        "Alle sue spalle, quasi nascosto nell'ombra, un uomo dai capelli rossi sorride. Sotto, la didascalia: «Autoritratto con G. B., 1798». Il respiro ti si ferma.",
+        "Quel viso, quel pizzetto, quel sorriso che non arriva agli occhi. Qualcosa in fondo alla tua memoria si contrae: era con te ieri sera, al pub. Ne sei certo, anche se non ricordi altro.",
         "Un brivido ti corre lungo la schiena. Cosa significa quel volto... e chi eri tu, accanto a lui?"
       ],
       "isEnd": true,
