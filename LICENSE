@@ -1,21 +1,24 @@
-MIT License
+Copyright (c) 2023-2026 Giacomo Borsellino. Tutti i diritti riservati.
 
-Copyright (c) 2023 Giacomo Borsellino
+Il codice, la storia, i testi, le illustrazioni e ogni altro contenuto di
+questo repository sono di proprietà dell'autore. Senza il suo permesso
+scritto non è consentito copiarli, modificarli, distribuirli, pubblicarli o
+usarli, in tutto o in parte, per qualunque scopo.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Fanno eccezione i componenti di terze parti, che restano soggetti alle
+rispettive licenze: il font Elementary Gothic Bookhand di Bill Roach (SIL
+Open Font License 1.1, testo in code/src/assets/fonts/) e le dipendenze npm
+elencate in code/package.json.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+---
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Copyright (c) 2023-2026 Giacomo Borsellino. All rights reserved.
+
+The code, story, texts, artwork and all other content of this repository are
+the property of the author. No part of it may be copied, modified,
+distributed, published or used for any purpose without the author's prior
+written permission.
+
+Third-party components remain under their own licenses: the Elementary
+Gothic Bookhand font by Bill Roach (SIL Open Font License 1.1, text in
+code/src/assets/fonts/) and the npm dependencies listed in code/package.json.
