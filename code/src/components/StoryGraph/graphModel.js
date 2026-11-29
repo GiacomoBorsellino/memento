@@ -23,6 +23,8 @@ export const MECHANICS = {
   cards: { icon: "🃏", label: "carte" },
   dice: { icon: "🎲", label: "dado" },
   pin: { icon: "🔢", label: "PIN" },
+  dial: { icon: "🗝", label: "chiavistello" },
+  astro: { icon: "✴", label: "orologio astronomico" },
   continue: { icon: "¶", label: "testo" },
   end: { icon: "⚑", label: "finale" },
   none: { icon: "⚠", label: "nessuna uscita" },
@@ -45,7 +47,7 @@ export function category(node, story) {
     case "continue":
       return "text";
     default:
-      return "special"; // pin today, any future mechanic tomorrow
+      return "special"; // PIN, dial lock, astronomical clock, future mechanics
   }
 }
 
@@ -92,6 +94,7 @@ const CONDITION_TEXT = {
   hideIfItem: (v) => `sparisce se hai «${v}»`,
   requiresFlag: (v) => `serve il flag ${v}`,
   hideIfFlag: (v) => `sparisce col flag ${v}`,
+  minFlags: (v) => `almeno ${v.count} tra ${(v.of ?? []).join(", ")}`,
 };
 
 /** Human-readable conditions of an exit, item ids replaced by names. */

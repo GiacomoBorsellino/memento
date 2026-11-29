@@ -104,3 +104,31 @@ export const sfxPinError = () => {
 export const sfxPinSuccess = () => {
   [659, 880, 1319].forEach((f, i) => tone(f, 0.25, "sine", 0.1, i * 0.09));
 };
+
+// ── Old mechanisms: dial lock, astronomical clock ─────────────
+
+export const sfxTick = () => {
+  // a notch of a brass wheel
+  tone(1800, 0.03, "square", 0.03);
+  tone(900, 0.04, "triangle", 0.05, 0.01);
+};
+
+export const sfxLatch = () => {
+  // "scatto": two dry metallic clicks
+  tone(1400, 0.05, "square", 0.06);
+  tone(700, 0.08, "triangle", 0.12, 0.05);
+};
+
+export const sfxThud = () => {
+  // "tonfo": the mechanism falls back
+  tone(90, 0.35, "sine", 0.3);
+  tone(70, 0.45, "triangle", 0.18, 0.06);
+  tone(240, 0.08, "square", 0.04, 0.02);
+};
+
+export const sfxUnlock = () => {
+  // heavy bolt, then a low resonance
+  tone(120, 0.25, "triangle", 0.25);
+  tone(1100, 0.06, "square", 0.05, 0.18);
+  [196, 247, 294].forEach((f, i) => tone(f, 0.9, "sine", 0.08, 0.3 + i * 0.15));
+};

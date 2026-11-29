@@ -1,0 +1,169 @@
+/* DialLock.css — brass lock with a numbered dial, pendulum clock beside it */
+
+.dial-lock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 8px auto 0;
+  padding: 20px 24px 24px;
+  width: 280px;
+  max-width: 100%;
+  border: 1px solid rgba(180, 160, 110, 0.25);
+  border-radius: 14px;
+  background: rgba(8, 6, 4, 0.6);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.dial-lock__pendulum {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.dial-lock__hour {
+  max-width: 140px;
+  color: #a89870;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* The lock: a brass plate with a window and two knobs */
+.dial-lock__plate {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border: 1px solid rgba(200, 168, 75, 0.45);
+  border-radius: 40px;
+  background: radial-gradient(circle at 40% 30%, rgba(200, 168, 75, 0.18), rgba(20, 16, 11, 0.9) 70%);
+}
+
+.dial-lock__turn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(180, 160, 110, 0.35);
+  background: rgba(180, 160, 110, 0.06);
+  color: #e8dfc8;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.dial-lock__turn:hover {
+  border-color: rgba(200, 168, 75, 0.7);
+}
+
+.dial-lock__turn:active {
+  background: rgba(180, 160, 110, 0.22);
+}
+
+.dial-lock__window {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid #a89870;
+  background: #14100b;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.8);
+  color: #c8a84b;
+  font-family: var(--font-title), Georgia, serif;
+  font-size: 30px;
+}
+
+.dial-lock--error .dial-lock__plate {
+  animation: dialShake 0.45s ease;
+}
+
+.dial-lock--error .dial-lock__window {
+  border-color: #a0503c;
+  color: #c07a62;
+}
+
+.dial-lock--success .dial-lock__window {
+  border-color: #c8a84b;
+  box-shadow: 0 0 14px rgba(200, 168, 75, 0.6), inset 0 0 12px rgba(0, 0, 0, 0.8);
+}
+
+.dial-lock__try {
+  padding: 9px 22px;
+  border: 1px solid rgba(200, 168, 75, 0.5);
+  border-radius: 2px;
+  background: transparent;
+  color: #e8dfc8;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dial-lock__try:hover:not(:disabled) {
+  background: rgba(200, 168, 75, 0.14);
+}
+
+.dial-lock__try:disabled {
+  opacity: 0.5;
+}
+
+.dial-lock__message {
+  min-height: 34px;
+  max-width: 240px;
+  color: #a89870;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.dial-lock--error .dial-lock__message {
+  color: #c07a62;
+}
+
+.dial-lock__leave {
+  margin-top: 2px;
+  padding: 6px 0;
+  border: none;
+  border-bottom: 1px solid rgba(180, 160, 110, 0.25);
+  border-radius: 0;
+  background: transparent;
+  color: #7a6a50;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.dial-lock__leave:hover {
+  color: #e8dfc8;
+  border-bottom-color: rgba(180, 160, 110, 0.6);
+}
+
+.dial-lock :focus-visible {
+  outline: 2px solid #c8a84b;
+  outline-offset: 2px;
+}
+
+@keyframes dialShake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  50%      { transform: translateX(5px); }
+  75%      { transform: translateX(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial-lock--error .dial-lock__plate {
+    animation: none;
+  }
+}

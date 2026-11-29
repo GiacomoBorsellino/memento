@@ -17,7 +17,7 @@ Se `story.json` non si carica, al posto del gioco compare il messaggio d'errore.
 Il componente più ricco. Per ogni nodo:
 
 1. **Testi**: si scelgono all'arrivo nel nodo (i testi condizionati con lo stato di quel momento, in `nodeTexts`) e compaiono uno alla volta. Il primo dopo 700 ms, i successivi dopo 2,2 / 1,5 / 0,9 s (velocità Lento / Normale / Veloce). Il paragrafo più recente è chiaro, quelli precedenti si scuriscono; il primo ha un **capolettera** in carattere gotico.
-2. **Scelte**: 500 ms dopo l'ultimo testo, con un accordo, compare la meccanica del nodo: `CardFan`, `Dice`, `PinPad`, un pulsante «Continua» o la scritta di fine capitolo.
+2. **Scelte**: 500 ms dopo l'ultimo testo, con un accordo, compare la meccanica del nodo: `CardFan`, `Dice`, `PinPad`, `DialLock`, `AstroClock`, un pulsante «Continua» o la scritta di fine capitolo.
 3. **Transizione**: dissolvenza di 700 ms, poi il nodo nuovo (vedi [Architettura](01-architettura.md#una-partita-passo-per-passo)).
 
 Altri compiti:
@@ -30,7 +30,7 @@ Altri compiti:
 
 Piccoli componenti interni: `EndCard` (fine capitolo), `Clue` (riquadro «Indizio» dopo un dado), `ContinueBtn`.
 
-## Le tre meccaniche
+## Le meccaniche
 
 ### `CardFan`: il ventaglio di carte
 
@@ -60,6 +60,18 @@ Il blocco schermo di un telefono: pallini, messaggio, tastiera 3×4 con cancella
 - Errore: vibrazione (dove supportata), suono, pallini svuotati dopo 650 ms. Dopo `hintAfter` errori il messaggio diventa il suggerimento.
 - **Un ref come fonte di verità.** Le cifre inserite stanno sia nello stato React (per disegnare) sia in `inputRef` (per decidere). Il motivo: React applica gli aggiornamenti di stato più tardi, quindi due tasti premuti nello stesso istante (digitazione veloce, ripetizione del tasto, test automatici) leggerebbero entrambi il valore vecchio. Il ref è aggiornato subito.
 - Allo stesso modo il listener della tastiera viene registrato una volta sola e chiama sempre la versione più recente di `press` tramite `pressRef`.
+
+### `DialLock`: il chiavistello della sagrestia
+
+Una piastra d'ottone con la finestrella del numero e due manopole (‹ ›, il quadrante gira in tondo), il pulsante «Gira la maniglia» e, accanto, l'orologio a pendolo con la sua didascalia. L'ora del pendolo si sceglie una volta sola, con lo stato d'arrivo (`dialSetting`). Errore: tonfo, piastra che trema, numero rosso e la riflessione del protagonista; riuscita: chiavistello che si ritira e, dopo 1,5 s, il nodo successivo. Come nel `PinPad`, lo stato «in corso» sta in un ref, così due clic nello stesso istante non provano due volte.
+
+### `AstroClock`: l'orologio astronomico
+
+Quattro riquadri (due colonne anche su telefono), uno per disco: nome in gotico, disegno, rotelle con ‹ › e la leva «Fissa». Il disco fissato si illumina d'oro e si blocca; un errore fa tremare tutto, sblocca tutti i dischi (che restano però sui valori impostati) e mostra il suggerimento successivo. La verifica di ogni passo è `astroStep` del motore.
+
+I disegni sono in `MechanismFaces/`: piccoli SVG disegnati in codice (`ClockFace`, `SunArc`, `MoonPhase`, `ZodiacSign`), usati anche per il pendolo del chiavistello. La luna è disegnata come la si vede dall'emisfero nord (crescente illuminata a destra): un semicerchio per il bordo illuminato più un'ellisse per il terminatore. I simboli zodiacali hanno il selettore di variante `U+FE0E`, perché il sistema li mostri come caratteri e non come emoji colorate.
+
+Suoni (in `audio.js`): `sfxTick` (una tacca della rotella), `sfxLatch` (lo scatto), `sfxThud` (il tonfo), `sfxUnlock` (il meccanismo che si apre).
 
 ## Inventario: `InventoryModal`
 

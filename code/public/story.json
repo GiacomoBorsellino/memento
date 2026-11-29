@@ -734,13 +734,13 @@
       },
       "texts": [
         "«Scusi!» Tina ha lasciato il banco ed è già alle tue spalle. Ti ha visto armeggiare con il totem.",
-        "Sfila la tessera dal lettore e la legge. «Patrick Dunn. Non mi sembra lei.»",
+        "Sfila la tessera dal lettore e la legge. Sobbalza. «Patrick Dunn…» La voce le si incrina. «Il signor Dunn è morto. Qualche settimana fa.»",
         {
           "text": "La tiene con due dita, fissando la banda sporca di sangue. Poi guarda le tue mani.",
           "requiresFlag": "mano_ferita"
         },
-        "Improvvisi: l'hai trovata per strada, volevi solo capire di chi fosse per restituirla. Tina non ci crede, si vede.",
-        "«Ci penso io a restituirla al signor Dunn.» Se la infila nella tasca del cardigan. «E se la rivedo armeggiare con le tessere degli altri, chiamo la sicurezza.»"
+        "Avevi in tasca la tessera di un morto. Improvvisi: l'hai trovata per strada, volevi solo capire di chi fosse per restituirla. Tina non ci crede, si vede.",
+        "«La tengo io. La restituirò alla famiglia.» Se la infila nella tasca del cardigan, senza staccarti gli occhi di dosso. «E se la rivedo armeggiare con le tessere degli altri, chiamo la sicurezza.»"
       ],
       "cards": [
         {
@@ -845,6 +845,168 @@
       ],
       "isEnd": true,
       "endLabel": "Fine Capitolo 1"
+    },
+    {
+      "id": "S2_STRADE",
+      "title": "Per le strade di Arklow (bozza)",
+      "theme": "street",
+      "texts": [
+        "Sei di nuovo in strada. Arklow ti sembra più piccola di stamattina, e più stretta.",
+        "Dove vai?"
+      ],
+      "cards": [
+        {
+          "textCard": "La sagrestia",
+          "effectCard": "St. Saviour's: la porta dell'archivio",
+          "cardPath": "./assets/cards/card_inventore.png",
+          "hideIfItem": "chiave_ormonde",
+          "nextNode": "S2_SAGRESTIA"
+        },
+        {
+          "textCard": "L'orologio astronomico",
+          "effectCard": "St. Saviour's: l'alcova",
+          "cardPath": "./assets/cards/card_libraio.png",
+          "nextNode": "S2_ALCOVA"
+        }
+      ]
+    },
+    {
+      "id": "S2_SAGRESTIA",
+      "title": "Il chiavistello dell'archivio",
+      "location": "chiesa",
+      "theme": "legend",
+      "texts": [
+        "La sagrestia odora di cera e di legno vecchio. In fondo, la porta dell'archivio: al posto della serratura, un chiavistello d'ottone con un quadrante numerato e due manopole.",
+        "Accanto è appiccicato un foglio, scritto a mano:",
+        "«Un semplice quadrante regge due lancette, e com'è naturale, quella più lunga compie il suo giro più rapido dell'altra. Ove il cerchio qui mostrato segua il suo ritmo perfetto, sapresti dire quante volte le due lancette si incontreranno tra l'ora che il pendolo ti mostra e il momento in cui tornerà a segnarla?»",
+        "Sulla parete, un vecchio orologio a pendolo scandisce i secondi."
+      ],
+      "dial": {
+        "min": 0,
+        "max": 12,
+        "hours": [
+          {
+            "hour": 14,
+            "answer": 11,
+            "minFlags": { "count": 2, "of": ["frammento_patto", "frammento_colpa", "frammento_caduta"] },
+            "label": "Il pendolo segna le due del pomeriggio.",
+            "hints": [
+              "Niente. Ci ripensi: le lancette si sovrappongono più o meno una volta all'ora… ma non proprio ogni ora.",
+              "La lunga deve raggiungere la corta, che intanto è andata avanti: ci mette un po' più di un'ora.",
+              "Alle due la lunga è sulle dodici e la corta sulle due: si incontreranno la prima volta poco dopo le due e dieci. Contali uno a uno, finché il pendolo non tornerà a segnare le due."
+            ]
+          },
+          {
+            "hour": 12,
+            "answer": 10,
+            "label": "Il pendolo segna mezzogiorno.",
+            "hints": [
+              "Niente. Ci ripensi: le lancette si sovrappongono più o meno una volta all'ora… ma non proprio ogni ora.",
+              "La lunga deve raggiungere la corta, che intanto è andata avanti: ci mette un po' più di un'ora.",
+              "A mezzogiorno sono già una sull'altra: quell'incontro c'è già stato. Contano solo quelli che verranno, prima che il pendolo torni a segnare le dodici."
+            ]
+          }
+        ],
+        "prompt": "Gira il quadrante sul numero giusto, poi la maniglia.",
+        "tryLabel": "Gira la maniglia",
+        "successText": "Un clic secco, poi il cigolio del chiavistello che si ritira.",
+        "nextNode": "S2_ARCHIVIO",
+        "leave": { "label": "Torna in strada", "nextNode": "S2_STRADE" }
+      }
+    },
+    {
+      "id": "S2_ARCHIVIO",
+      "title": "L'archivio",
+      "location": "chiesa",
+      "theme": "legend",
+      "onEnter": {
+        "addToInventory": {
+          "id": "chiave_ormonde",
+          "name": "Chiave «Ormonde»",
+          "description": "Una chiave di ferro con una targhetta di tessuto. Apre la teca della tomba di Brian di Ormonde.",
+          "icon": "🗝"
+        }
+      },
+      "texts": [
+        "La porta si apre su una stanza stretta, piena di fogli e di registri impolverati.",
+        "Appesa a un chiodo c'è una chiave con una targhetta di tessuto. Sopra, a mano: «Ormonde»."
+      ],
+      "nextNode": "S2_STRADE",
+      "continueLabel": "Prendi la chiave ed esci"
+    },
+    {
+      "id": "S2_ALCOVA",
+      "title": "L'orologio astronomico",
+      "location": "chiesa",
+      "theme": "legend",
+      "onEnter": { "setFlags": "frammento_caduta" },
+      "texts": [
+        "Padre Sean è uscito per le benedizioni: la chiesa è deserta.",
+        "In un'alcova della navata, dietro una grata socchiusa, c'è un orologio astronomico: quattro dischi d'ottone e smalto incastrati l'uno nell'altro, come quello di Praga.",
+        "L'orologio, il sole, la luna, lo zodiaco. Ogni disco ha le sue manopole e una piccola leva per fissarlo.",
+        "Sotto l'orologio c'è un testo a sbalzo:",
+        "«Un pezzo dei 4 della via dove Ormonde pagò con la testa la sua mancanza di veglia, e una sterlina in pegno, un prezzo sempre crescente, come scherno e giubilo del diavolo dal sorriso acceso come ossa spolpate. La luna fu al 22° giorno, ma ultimo fu per Brian.»"
+      ],
+      "astroClock": {
+        "rings": [
+          {
+            "id": "orologio",
+            "label": "Orologio",
+            "type": "clock",
+            "wheels": [
+              ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"],
+              ["00", "15", "30", "45"]
+            ]
+          },
+          {
+            "id": "sole",
+            "label": "Sole",
+            "type": "sun",
+            "wheels": [["0", "¼", "½", "¾", "1"]]
+          },
+          {
+            "id": "luna",
+            "label": "Luna",
+            "type": "moon",
+            "wheels": [["Luna nuova", "Falce crescente", "Primo quarto", "Gibbosa crescente", "Luna piena", "Gibbosa calante", "Ultimo quarto", "Falce calante"]]
+          },
+          {
+            "id": "zodiaco",
+            "label": "Zodiaco",
+            "type": "zodiac",
+            "wheels": [["Ariete", "Toro", "Gemelli", "Cancro", "Leone", "Vergine", "Bilancia", "Scorpione", "Sagittario", "Capricorno", "Acquario", "Pesci"]]
+          }
+        ],
+        "solution": [
+          { "ring": "sole", "value": "¾" },
+          { "ring": "orologio", "value": ["18", "45"] },
+          { "ring": "zodiaco", "value": "Scorpione" },
+          { "ring": "luna", "value": "Ultimo quarto" }
+        ],
+        "prompt": "Quattro dischi, un solo ordine.",
+        "stepText": "Scatto. Il disco resta fermo.",
+        "hints": [
+          "Il meccanismo torna indietro con un tonfo. Non basta il valore giusto: conta anche l'ordine in cui fissi i dischi.",
+          "Quattro racconti, e in ognuno una moneta. Forse l'ordine sta lì.",
+          "Il libro di numismatica: dal valore più piccolo al più grande."
+        ],
+        "successText": "L'ultimo scatto rimbomba nella navata. Sotto il pavimento, una lastra di pietra si muove.",
+        "nextNode": "S2_CRIPTA",
+        "leave": { "label": "Allontanati dall'orologio", "nextNode": "S2_STRADE" }
+      }
+    },
+    {
+      "id": "S2_CRIPTA",
+      "title": "La cripta (bozza)",
+      "location": "chiesa",
+      "theme": "legend",
+      "texts": [
+        "Il meccanismo scoccò con un colpo secco e l'aria venne risucchiata dentro la lastra di pietra socchiusa.",
+        "Scosti la porta e una serie di scalini piccoli e abbozzati ti si parano davanti, scendendo verso il basso. L'aria sembra ferma da secoli, umida e stantia.",
+        "Ti accingi a scendere, ma il buio non ti permette di scorgere i tuoi stessi passi."
+      ],
+      "isEnd": true,
+      "endLabel": "Fine della prova (Capitolo 2 in scrittura)"
     }
   ]
 }

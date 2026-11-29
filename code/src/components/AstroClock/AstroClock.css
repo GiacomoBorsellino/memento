@@ -1,0 +1,212 @@
+/* AstroClock.css — four brass rings of the astronomical clock */
+
+.astro-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 8px auto 0;
+  padding: 18px;
+  width: 520px;
+  max-width: 100%;
+  border: 1px solid rgba(180, 160, 110, 0.25);
+  border-radius: 14px;
+  background: rgba(8, 6, 4, 0.6);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.astro-clock__rings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.astro-clock--error .astro-clock__rings {
+  animation: astroShake 0.5s ease;
+}
+
+.astro-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border: 1px solid rgba(180, 160, 110, 0.22);
+  border-radius: 10px;
+  background: rgba(20, 16, 11, 0.6);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.astro-ring--fixed {
+  border-color: #c8a84b;
+  box-shadow: 0 0 14px rgba(200, 168, 75, 0.35);
+}
+
+.astro-clock--error .astro-ring {
+  border-color: rgba(160, 80, 60, 0.7);
+}
+
+.astro-ring__label {
+  margin: 0;
+  color: #c8a84b;
+  font-family: var(--font-title), Georgia, serif;
+  font-size: 17px;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+
+.astro-ring__wheels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.astro-ring__wheel {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.astro-ring__turn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(180, 160, 110, 0.3);
+  background: rgba(180, 160, 110, 0.05);
+  color: #e8dfc8;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.astro-ring__turn:hover:not(:disabled) {
+  border-color: rgba(200, 168, 75, 0.7);
+}
+
+.astro-ring__turn:active:not(:disabled) {
+  background: rgba(180, 160, 110, 0.22);
+}
+
+.astro-ring__turn:disabled {
+  opacity: 0.3;
+}
+
+.astro-ring__value {
+  min-width: 34px;
+  color: #e8dfc8;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  text-align: center;
+}
+
+.astro-ring__fix {
+  padding: 6px 16px;
+  border: 1px solid rgba(200, 168, 75, 0.45);
+  border-radius: 2px;
+  background: transparent;
+  color: #e8dfc8;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.astro-ring__fix:hover:not(:disabled) {
+  background: rgba(200, 168, 75, 0.14);
+}
+
+.astro-ring__fix:disabled {
+  opacity: 0.6;
+}
+
+.astro-ring--fixed .astro-ring__fix {
+  border-color: transparent;
+  color: #c8a84b;
+  opacity: 1;
+}
+
+.astro-clock__message {
+  min-height: 34px;
+  max-width: 360px;
+  color: #a89870;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.astro-clock--error .astro-clock__message {
+  color: #c07a62;
+}
+
+.astro-clock__leave {
+  padding: 6px 0;
+  border: none;
+  border-bottom: 1px solid rgba(180, 160, 110, 0.25);
+  border-radius: 0;
+  background: transparent;
+  color: #7a6a50;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.astro-clock__leave:hover {
+  color: #e8dfc8;
+  border-bottom-color: rgba(180, 160, 110, 0.6);
+}
+
+.astro-clock :focus-visible {
+  outline: 2px solid #c8a84b;
+  outline-offset: 2px;
+}
+
+@keyframes astroShake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  50%      { transform: translateX(5px); }
+  75%      { transform: translateX(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astro-clock--error .astro-clock__rings {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .astro-clock {
+    padding: 12px 10px;
+  }
+
+  .astro-clock__rings {
+    gap: 8px;
+  }
+
+  .astro-ring {
+    padding: 10px 4px;
+  }
+
+  .astro-ring .mech-face {
+    width: 76px;
+    height: 76px;
+  }
+
+  .astro-ring__turn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .astro-ring__value {
+    min-width: 28px;
+    font-size: 12px;
+  }
+}

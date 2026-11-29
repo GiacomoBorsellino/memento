@@ -52,7 +52,7 @@ Per ogni errore di gioco stampa l'inventario, i flag e il percorso che ci porta.
 
 Con `npm run dev` aperto: **http://localhost:5173/grafo**.
 
-- **Nodi** colorati per categoria: inizio/fine (oro), carte (verde), dado (blu), solo testo (sabbia), interazione speciale (rosa: il PIN e le meccaniche future). Inizio e fine prevalgono sul colore, ma un'icona dice sempre la meccanica (🃏 🎲 🔢 ¶ ⚑).
+- **Nodi** colorati per categoria: inizio/fine (oro), carte (verde), dado (blu), solo testo (sabbia), interazione speciale (rosa: PIN, chiavistello, orologio astronomico e le meccaniche future). Inizio e fine prevalgono sul colore, ma un'icona dice sempre la meccanica (🃏 🎲 🔢 🗝 ✴ ¶ ⚑).
 - **Frecce** con l'etichetta della scelta. **Tratteggiate** se la carta ha una condizione (🔒) o se è l'uscita dal PIN. Più frecce tra gli stessi due nodi diventano una sola con le etichette unite.
 - **Testi condizionati**: i nodi che ne hanno mostrano il segno 🔒¶; nel pannello ogni testo condizionato è segnato da un bordo tratteggiato e dalla sua condizione («🔒 solo se: serve il flag mano_ferita»).
 - **Problemi**: bordo rosso per nodi irraggiungibili, vicoli ciechi, uscite verso nodi inesistenti (che compaiono come nodi segnaposto rossi). Il conteggio è in alto a sinistra.
@@ -62,7 +62,7 @@ Con `npm run dev` aperto: **http://localhost:5173/grafo**.
   - uscite, con condizioni ed effetti scritti per esteso;
   - percorso più breve dall'inizio;
   - inventario e flag all'arrivo;
-  - **▶ Gioca da qui**: scrive l'autosave con quello stato e apre il gioco in un'altra scheda, dove basta premere «Continua».
+  - **▶ Gioca da qui**: scrive l'autosave con quello stato e apre il gioco in un'altra scheda, dove basta premere «Continua». Funziona anche sui nodi non ancora collegati alla storia (per esempio il Capitolo 2 in scrittura): partono con inventario e flag vuoti, più il loro `onEnter`.
 - Pulsanti: orizzontale/verticale, «↻ Ricarica» (rilegge `story.json` senza cache), «Apri il gioco». Zoom e spostamento con mouse o con i controlli in basso; minimappa in basso a destra.
 
 ### Come funziona

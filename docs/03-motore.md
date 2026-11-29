@@ -53,13 +53,23 @@ Regole sugli oggetti (funzioni interne `addItem` / `removeItem`):
 
 | Funzione | Cosa fa |
 | -------- | ------- |
-| `meetsConditions(obj, state)` | Verifica `requiresItem`, `hideIfItem`, `requiresFlag`, `hideIfFlag` su una carta o un testo (`isCardVisible` è lo stesso, col vecchio nome) |
+| `meetsConditions(obj, state)` | Verifica `requiresItem`, `hideIfItem`, `requiresFlag`, `hideIfFlag`, `minFlags` su una carta, un testo o un'ora del chiavistello (`isCardVisible` è lo stesso, col vecchio nome) |
+| `countFlags(state, flags)` | Quanti di quei flag sono impostati (per `minFlags`) |
 | `conditionsOf(obj)` | Le condizioni impostate, come `{ chiave: valore }` |
 | `visibleCards(node, state)` | Le carte del nodo che il giocatore vede in quello stato |
 | `visibleTexts(node, state)` | I paragrafi che il giocatore legge in quello stato, come stringhe (i testi condizionati filtrati) |
 | `textOf(t)`, `isConditionalText(t)` | Il testo di un paragrafo (stringa o oggetto) e se ha condizioni |
 | `findDiceRule(node, roll)` | La regola del dado il cui intervallo contiene il risultato |
-| `nodeKind(node)` | La meccanica del nodo: `"end"`, `"cards"`, `"dice"`, `"pin"`, `"continue"` o `"none"` (nessuna uscita: errore) |
+| `nodeKind(node)` | La meccanica del nodo: `"end"`, `"cards"`, `"dice"`, `"pin"`, `"dial"`, `"astro"`, `"continue"` o `"none"` (nessuna uscita: errore) |
+
+### Enigmi
+
+PIN, chiavistello e orologio astronomico sono **enigmi**: un campo che li descrive (`PUZZLES` dice quale: `pin`, `dial`, `astroClock`), un `nextNode` per quando sono risolti e un `leave` facoltativo. Per il motore hanno tutti le stesse uscite; la parte di gioco vera e propria sta nei componenti, ma le regole che si possono verificare sono qui, così si testano senza browser:
+
+| Funzione | Cosa fa |
+| -------- | ------- |
+| `dialSetting(dial, state)` | L'ora del pendolo (e quindi la risposta) per quello stato: la prima voce di `hours` le cui condizioni valgono |
+| `astroStep(clock, done, ring, values)` | Dopo `done` passi giusti, il giocatore fissa `ring` su `values`: `"ok"`, `"solved"` (era l'ultimo) o `"wrong"` (disco o valore sbagliato) |
 
 ### Uscite: due punti di vista
 
@@ -68,7 +78,7 @@ Regole sugli oggetti (funzioni interne `addItem` / `removeItem`):
 | `exits(node, state)` | Dove può andare il giocatore **adesso**, con questo inventario e questi flag? Restituisce `[{ to, state, label }]` con lo stato già aggiornato dagli effetti della scelta. È **derivata da `staticExits`**: filtra le uscite con `meetsConditions` e applica gli effetti della carta o della regola del dado | `explore` (validatore, grafo) |
 | `staticExits(node)` | Quali uscite **esistono** nel nodo, ignorando le condizioni? Restituisce `[{ to, label, kind, conditions, source }]` | il grafo, per disegnare tutte le frecce |
 
-Per il dado `exits` restituisce **tutte** le regole: ogni risultato è possibile. Per il PIN, l'uscita «corretta» più, se c'è, l'uscita `leave`.
+Per il dado `exits` restituisce **tutte** le regole: ogni risultato è possibile. Per gli enigmi (PIN, chiavistello, orologio astronomico), l'uscita «risolto» più, se c'è, l'uscita `leave`.
 
 ### Esplorare tutte le partite: `explore(story, maxStates = 50000)`
 

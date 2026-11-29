@@ -6,12 +6,15 @@ import assert from "node:assert/strict";
 import {
   EMPTY_STATE,
   applyEffects,
+  astroStep,
   buildStory,
+  dialSetting,
   enterNode,
   exits,
   explore,
   mapProgress,
   meetsConditions,
+  nodeKind,
   staticExits,
   visibleCards,
   visibleTexts,
@@ -111,6 +114,53 @@ test("dice, PIN and continue exits", () => {
   assert.equal(exits(pin, EMPTY_STATE)[1].label, "rimetti via");
   assert.deepEqual(exits({ nextNode: "Z" }, EMPTY_STATE).map((e) => e.label), ["continua"]);
   assert.deepEqual(exits({ isEnd: true }, EMPTY_STATE), []);
+});
+
+// ── Puzzles ───────────────────────────────────────────────────
+
+test("minFlags: at least N of a list of flags", () => {
+  const card = { minFlags: { count: 2, of: ["a", "b", "c"] } };
+  assert.equal(meetsConditions(card, state([], ["a"])), false);
+  assert.equal(meetsConditions(card, state([], ["a", "c"])), true);
+  assert.equal(meetsConditions(card, state([], ["a", "x", "y"])), false);
+});
+
+test("dial lock: the hour (and the answer) depends on the game state", () => {
+  const dial = {
+    hours: [
+      { hour: 14, answer: 11, minFlags: { count: 2, of: ["p1", "p2", "p3"] } },
+      { hour: 12, answer: 10 },
+    ],
+    nextNode: "OPEN",
+    leave: { label: "Torna in strada", nextNode: "STREET" },
+  };
+  assert.equal(dialSetting(dial, state([], ["p1"])).answer, 10);
+  assert.equal(dialSetting(dial, state([], ["p1", "p3"])).hour, 14);
+  assert.equal(nodeKind({ dial }), "dial");
+  assert.deepEqual(exits({ dial }, EMPTY_STATE).map((e) => [e.to, e.label]), [
+    ["OPEN", "chiavistello aperto"],
+    ["STREET", "torna in strada"],
+  ]);
+});
+
+test("astronomical clock: right rings, right values, right order", () => {
+  const clock = {
+    rings: [],
+    solution: [
+      { ring: "sole", value: "¾" },
+      { ring: "orologio", value: ["18", "45"] },
+      { ring: "luna", value: "Ultimo quarto" },
+    ],
+    nextNode: "CRYPT",
+  };
+  assert.equal(astroStep(clock, 0, "sole", ["¾"]), "ok");
+  assert.equal(astroStep(clock, 0, "orologio", ["18", "45"]), "wrong"); // right value, wrong order
+  assert.equal(astroStep(clock, 1, "orologio", ["18", "30"]), "wrong");
+  assert.equal(astroStep(clock, 1, "orologio", ["18", "45"]), "ok");
+  assert.equal(astroStep(clock, 2, "luna", "Ultimo quarto"), "solved");
+  assert.equal(astroStep(clock, 3, "luna", "Ultimo quarto"), "wrong"); // nothing left to fix
+  assert.equal(nodeKind({ astroClock: clock }), "astro");
+  assert.deepEqual(staticExits({ astroClock: clock }).map((e) => e.kind), ["astro"]);
 });
 
 // ── Map ───────────────────────────────────────────────────────

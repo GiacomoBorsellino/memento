@@ -1,0 +1,84 @@
+/* MechanismFaces.css — brass and enamel for the small SVG dials */
+
+.mech-face {
+  display: block;
+  overflow: visible;
+}
+
+.mech-face__rim {
+  fill: none;
+  stroke: #a89870;
+  stroke-width: 2.5;
+}
+
+.mech-face__plate {
+  fill: #14100b;
+  stroke: rgba(200, 168, 75, 0.35);
+  stroke-width: 0.8;
+}
+
+.mech-face__tick,
+.mech-face__horizon {
+  stroke: #a89870;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.mech-face__hand {
+  stroke: #e8dfc8;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  transition: all 0.25s ease;
+}
+
+.mech-face__hand--hour {
+  stroke: #c8a84b;
+  stroke-width: 3;
+}
+
+.mech-face__pin {
+  fill: #c8a84b;
+}
+
+.mech-face__path {
+  fill: none;
+  stroke: rgba(168, 152, 112, 0.35);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+
+.mech-face__notch {
+  fill: #a89870;
+}
+
+.mech-face__sun {
+  fill: #c8a84b;
+  stroke: #c8a84b;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  transition: transform 0.3s ease;
+}
+
+.mech-face__moon-dark {
+  fill: #2a241b;
+  stroke: rgba(168, 152, 112, 0.4);
+  stroke-width: 0.6;
+}
+
+.mech-face__moon-lit {
+  fill: #e8dfc8;
+}
+
+.mech-face__ring {
+  fill: none;
+  stroke: rgba(168, 152, 112, 0.4);
+  stroke-width: 0.8;
+}
+
+.mech-face__glyph {
+  fill: #c8a84b;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols", "DejaVu Sans", serif;
+  font-size: 34px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}

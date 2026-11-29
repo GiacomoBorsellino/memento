@@ -5,6 +5,8 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import CardFan from "../CardFan/CardFan.jsx";
 import Dice from "../Dice/Dice.jsx";
 import PinPad from "../PinPad/PinPad.jsx";
+import DialLock from "../DialLock/DialLock.jsx";
+import AstroClock from "../AstroClock/AstroClock.jsx";
 import SideMenu from "../SideMenu/SideMenu.jsx";
 import InventoryModal from "../InventoryModal/InventoryModal.jsx";
 import TownMap from "../TownMap/TownMap.jsx";
@@ -320,6 +322,23 @@ export default function GameScreen({
                 pin={node.pin}
                 onSuccess={() => goTo(node.pin.nextNode)}
                 onLeave={node.pin.leave ? () => goTo(node.pin.leave.nextNode) : undefined}
+              />
+            )}
+
+            {kind === "dial" && (
+              <DialLock
+                dial={node.dial}
+                state={entryState}
+                onSuccess={() => goTo(node.dial.nextNode)}
+                onLeave={node.dial.leave ? () => goTo(node.dial.leave.nextNode) : undefined}
+              />
+            )}
+
+            {kind === "astro" && (
+              <AstroClock
+                clock={node.astroClock}
+                onSuccess={() => goTo(node.astroClock.nextNode)}
+                onLeave={node.astroClock.leave ? () => goTo(node.astroClock.leave.nextNode) : undefined}
               />
             )}
 

@@ -19,8 +19,10 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import {
+  EMPTY_STATE,
   buildStory,
   conditionsOf,
+  enterNode,
   isConditionalText,
   staticExits,
   textOf,
@@ -130,7 +132,11 @@ function DetailPanel({ story, analysis, id, onSelect, onClose }) {
   const items = analysis.items;
   const path = pathTo(analysis, id);
   const firstKey = analysis.firstKey.get(id);
-  const arrival = firstKey ? analysis.states.get(firstKey).state : null;
+  // A node not linked to the story yet (e.g. a chapter being written) can
+  // still be tried: it starts from an empty state (only its own onEnter).
+  const arrival = firstKey
+    ? analysis.states.get(firstKey).state
+    : enterNode(story, id, EMPTY_STATE);
 
   const playFromHere = async () => {
     try {
@@ -141,7 +147,9 @@ function DetailPanel({ story, analysis, id, onSelect, onClose }) {
       setMessage(
         id === story.start
           ? "È il nodo iniziale: nel gioco usa «Nuova partita»."
-          : "Autosave scritto: nel gioco premi «Continua».",
+          : firstKey
+            ? "Autosave scritto: nel gioco premi «Continua»."
+            : "Nodo non ancora collegato: parte con inventario e flag vuoti. Nel gioco premi «Continua».",
       );
     } catch (e) {
       setMessage(`Errore nel salvataggio: ${e.message}`);
@@ -166,7 +174,7 @@ function DetailPanel({ story, analysis, id, onSelect, onClose }) {
         {node.reveals && <> · fa scoprire {[].concat(node.reveals).join(", ")}</>}
       </p>
 
-      <button className="graph-panel__play" onClick={playFromHere} disabled={!arrival}>
+      <button className="graph-panel__play" onClick={playFromHere}>
         ▶ Gioca da qui
       </button>
       {message && <p className="graph-panel__message">{message}</p>}

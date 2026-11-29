@@ -17,8 +17,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   buildStory,
+  conditionsOf,
   explore,
   nodeKind,
+  PUZZLES,
   staticExits,
   isConditionalText,
   visibleTexts,
@@ -53,6 +55,66 @@ const publicAsset = (p) => existsSync(path.join(root, "public", p.replace(/^\.?\
 
 const itemsAdded = new Set();
 
+// Dial lock: every hour needs an answer the dial can show, and the last hour
+// must have no conditions, or in some game state the lock has no answer.
+function checkDial(where, dial) {
+  const min = dial.min ?? 0;
+  const max = dial.max ?? 12;
+  if (!Array.isArray(dial.hours) || !dial.hours.length) {
+    errors.push(`${where} dial: "hours" mancante o vuoto`);
+    return;
+  }
+  dial.hours.forEach((h, i) => {
+    if (!Number.isInteger(h.hour) || h.hour < 0 || h.hour > 23) {
+      errors.push(`${where} dial: ora ${i + 1} non valida (${h.hour}): serve un intero da 0 a 23`);
+    }
+    if (!Number.isInteger(h.answer) || h.answer < min || h.answer > max) {
+      errors.push(`${where} dial: la risposta ${h.answer} dell'ora ${h.hour} non si può impostare (${min}–${max})`);
+    }
+  });
+  if (Object.keys(conditionsOf(dial.hours.at(-1))).length) {
+    errors.push(`${where} dial: l'ultima ora deve essere senza condizioni (vale quando nessun'altra vale)`);
+  }
+}
+
+// Astronomical clock: rings with values, a solution made of existing rings
+// (each at most once) and values that the ring's wheels can actually show.
+function checkAstroClock(where, clock) {
+  const rings = new Map((clock.rings ?? []).map((r) => [r.id, r]));
+  if (!rings.size) errors.push(`${where} astroClock: "rings" mancante o vuoto`);
+  for (const r of clock.rings ?? []) {
+    if (!r.id) errors.push(`${where} astroClock: un disco non ha "id"`);
+    if (!Array.isArray(r.wheels) || !r.wheels.length || r.wheels.some((w) => !Array.isArray(w) || !w.length)) {
+      errors.push(`${where} astroClock: il disco "${r.id}" ha "wheels" vuoto o non valido`);
+    }
+  }
+  if (rings.size !== (clock.rings ?? []).length) errors.push(`${where} astroClock: id dei dischi duplicati`);
+  if (!Array.isArray(clock.solution) || !clock.solution.length) {
+    errors.push(`${where} astroClock: "solution" mancante o vuota`);
+    return;
+  }
+  const used = new Set();
+  for (const step of clock.solution) {
+    const ring = rings.get(step.ring);
+    if (!ring) {
+      errors.push(`${where} astroClock: la soluzione usa il disco "${step.ring}", che non esiste`);
+      continue;
+    }
+    if (used.has(step.ring)) errors.push(`${where} astroClock: il disco "${step.ring}" compare due volte nella soluzione`);
+    used.add(step.ring);
+    const values = toArray(step.value).map(String);
+    if (values.length !== ring.wheels.length) {
+      errors.push(`${where} astroClock: il disco "${step.ring}" ha ${ring.wheels.length} rotelle, la soluzione dà ${values.length} valori`);
+    } else {
+      values.forEach((v, i) => {
+        if (!ring.wheels[i].map(String).includes(v)) {
+          errors.push(`${where} astroClock: il valore "${v}" non c'è sul disco "${step.ring}"`);
+        }
+      });
+    }
+  }
+}
+
 function checkItems(where, source) {
   for (const item of toArray(source?.addToInventory)) {
     if (!item.id || !item.name) errors.push(`${where} oggetto senza id o name`);
@@ -81,9 +143,11 @@ for (const node of story.nodes.values()) {
   if (!node.theme) warnings.push(`${where} nessun "theme"`);
   else if (!THEMES[node.theme]) errors.push(`${where} tema sconosciuto "${node.theme}"`);
 
-  const mechanics = ["cards", "dice", "pin"].filter((k) => node[k]);
+  const mechanics = ["cards", "dice", ...Object.values(PUZZLES)].filter((k) => node[k]);
   if (mechanics.length > 1) errors.push(`${where} più meccaniche insieme: ${mechanics.join(", ")}`);
-  if (kind === "none") errors.push(`${where} nessuna uscita: servono cards, dice, pin, nextNode o isEnd`);
+  if (kind === "none") {
+    errors.push(`${where} nessuna uscita: servono cards, dice, pin, dial, astroClock, nextNode o isEnd`);
+  }
   if (mechanics.length && node.nextNode != null) {
     warnings.push(`${where} "nextNode" ignorato: il nodo usa ${mechanics[0]}`);
   }
@@ -122,6 +186,9 @@ for (const node of story.nodes.values()) {
     if (!/^\d+$/.test(String(node.pin.code ?? ""))) errors.push(`${where} PIN mancante o non numerico`);
   }
 
+  if (node.dial) checkDial(where, node.dial);
+  if (node.astroClock) checkAstroClock(where, node.astroClock);
+
   // Destinations: the same staticExits the engine and the story graph use,
   // so a new mechanic only has to be described once (in engine.js).
   for (const ex of staticExits(node)) {
@@ -146,6 +213,7 @@ for (const node of story.nodes.values()) {
     ...(node.texts ?? [])
       .map((t, i) => [`il testo ${i + 1}`, t])
       .filter(([, t]) => isConditionalText(t)),
+    ...(node.dial?.hours ?? []).map((h) => [`l'ora ${h.hour} del chiavistello`, h]),
   ];
   for (const [what, obj] of conditioned) {
     for (const id of [obj.requiresItem, obj.hideIfItem]) {
@@ -153,7 +221,10 @@ for (const node of story.nodes.values()) {
         errors.push(`[${node.id}] ${what} usa l'oggetto "${id}", che nessun nodo dà`);
       }
     }
-    for (const f of [obj.requiresFlag, obj.hideIfFlag]) {
+    if (obj.minFlags && !(Array.isArray(obj.minFlags.of) && Number.isInteger(obj.minFlags.count))) {
+      errors.push(`[${node.id}] ${what}: "minFlags" vuole { "count": numero, "of": [flag…] }`);
+    }
+    for (const f of [obj.requiresFlag, obj.hideIfFlag, ...toArray(obj.minFlags?.of)]) {
       if (f && !flagsSet.has(f)) warnings.push(`[${node.id}] ${what} usa il flag "${f}", che nessun nodo imposta`);
     }
   }

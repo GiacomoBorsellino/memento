@@ -38,7 +38,7 @@ La storia è un unico file, `code/public/story.json`. Il motore lo legge all'avv
 | `theme` | consigliato | Atmosfera: colori dello sfondo e musica (vedi [Temi](#temi)) |
 | `texts` | sì | Paragrafi mostrati uno alla volta; il primo ha il capolettera. Ogni paragrafo è una stringa o un **testo condizionato** (vedi sotto) |
 | `onEnter` | no | Effetti applicati appena si entra nel nodo (vedi [Effetti](#effetti)) |
-| una meccanica | sì | Esattamente **una** tra `cards`, `dice`, `pin`, `nextNode`, `isEnd` |
+| una meccanica | sì | Esattamente **una** tra `cards`, `dice`, `pin`, `dial`, `astroClock`, `nextNode`, `isEnd` |
 
 ### Testi condizionati
 
@@ -54,7 +54,7 @@ Un paragrafo può comparire solo in certe situazioni, con le stesse condizioni d
 
 I paragrafi visibili si decidono **all'arrivo nel nodo**, con lo stato di quel momento: una scelta fatta nel nodo non fa comparire né sparire testi a metà scena. Nel grafo i nodi con testi condizionati hanno il segno 🔒¶, e nel pannello ogni testo condizionato mostra la sua condizione. Il validatore controlla che in nessuna situazione un nodo resti senza paragrafi.
 
-Se per errore un nodo ha più meccaniche, vale quest'ordine: `isEnd` → `cards` → `dice` → `pin` → `nextNode`. Il validatore lo segnala comunque come errore.
+Se per errore un nodo ha più meccaniche, vale quest'ordine: `isEnd` → `cards` → `dice` → `pin` → `dial` → `astroClock` → `nextNode`. Il validatore lo segnala comunque come errore.
 
 ## Le meccaniche
 
@@ -86,7 +86,7 @@ Il giocatore sceglie una carta dal ventaglio.
 | `cardPath` | Immagine della carta, relativa a `public/`. Senza immagine la carta è disegnata in CSS con il nome e due ornamenti |
 | `nextNode` | Dove porta |
 | effetti | `addToInventory`, `removeFromInventory`, `setFlags`, applicati al momento della scelta |
-| condizioni | `requiresItem`, `hideIfItem`, `requiresFlag`, `hideIfFlag` (vedi [Condizioni](#condizioni)) |
+| condizioni | `requiresItem`, `hideIfItem`, `requiresFlag`, `hideIfFlag`, `minFlags` (vedi [Condizioni](#condizioni)) |
 
 Le illustrazioni attuali hanno un significato: `card_inventore` = agire, `card_caput_mundi` = parlare con qualcuno, `card_libraio` = leggere o cercare.
 
@@ -136,7 +136,74 @@ Un tastierino numerico (anche da tastiera fisica).
 | `successText` | Messaggio di sblocco (predefinito «Sbloccato») |
 | `leave` | Facoltativo: un pulsante sotto il tastierino per andarsene e tornare più tardi |
 
-Attenzione: `story.json` è un file pubblico del sito, quindi chi lo apre vede il codice. Per un librogame va bene, ma non è un segreto.
+Attenzione: `story.json` è un file pubblico del sito, quindi chi lo apre vede il codice. Per un librogame va bene, ma non è un segreto. Lo stesso vale per le soluzioni dei due enigmi qui sotto.
+
+### Chiavistello a quadrante (`dial`)
+
+Il chiavistello dell'archivio nella sagrestia (Capitolo 2): un quadrante numerato da girare con due manopole, un pulsante per provare ad aprire e, accanto, un orologio a pendolo. **La risposta dipende dall'ora del pendolo, e l'ora dipende dallo stato di gioco**: la prima voce di `hours` le cui condizioni valgono vince.
+
+```json
+"dial": {
+  "min": 0,
+  "max": 12,
+  "hours": [
+    { "hour": 14, "answer": 11, "minFlags": { "count": 2, "of": ["frammento_patto", "frammento_colpa", "frammento_caduta"] },
+      "label": "Il pendolo segna le due del pomeriggio.", "hints": ["…", "…"] },
+    { "hour": 12, "answer": 10, "label": "Il pendolo segna mezzogiorno.", "hints": ["…", "…"] }
+  ],
+  "prompt": "Gira il quadrante sul numero giusto, poi la maniglia.",
+  "tryLabel": "Gira la maniglia",
+  "successText": "Un clic secco…",
+  "nextNode": "S2_ARCHIVIO",
+  "leave": { "label": "Torna in strada", "nextNode": "S2_STRADE" }
+}
+```
+
+| Campo | Significato |
+| ----- | ----------- |
+| `min`, `max` | I numeri del quadrante (predefiniti 0 e 12); girando oltre l'ultimo si ricomincia dal primo |
+| `hours` | Le ore possibili: `hour` (0–23, disegnata sull'orologio), `answer` (il numero che apre), `label` (didascalia), `hints` facoltativi e le solite condizioni. L'ora si sceglie **all'arrivo nel nodo**. L'ultima voce deve essere senza condizioni |
+| `hints` | Una riflessione del protagonista per ogni errore (l'ultima si ripete). Quelli dell'ora hanno la precedenza su quelli del chiavistello |
+| `prompt`, `errorText`, `successText`, `tryLabel` | Messaggi e pulsante |
+| `leave` | Facoltativo: per andarsene e tornare più tardi |
+
+### Orologio astronomico (`astroClock`)
+
+L'orologio che apre la cripta (Capitolo 2): alcuni **dischi**, ciascuno con una o più rotelle da girare e una leva «Fissa». I dischi vanno fissati **nell'ordine giusto**, ognuno sul valore giusto: un passo giusto fa **scatto** e il disco resta fermo; uno sbagliato fa tornare indietro tutto il meccanismo con un **tonfo**, e si ricomincia.
+
+```json
+"astroClock": {
+  "rings": [
+    { "id": "orologio", "label": "Orologio", "type": "clock", "wheels": [["00", "01", "…", "23"], ["00", "15", "30", "45"]] },
+    { "id": "sole", "label": "Sole", "type": "sun", "wheels": [["0", "¼", "½", "¾", "1"]] },
+    { "id": "luna", "label": "Luna", "type": "moon", "wheels": [["Luna nuova", "…", "Ultimo quarto", "Falce calante"]] },
+    { "id": "zodiaco", "label": "Zodiaco", "type": "zodiac", "wheels": [["Ariete", "…", "Pesci"]] }
+  ],
+  "solution": [
+    { "ring": "sole", "value": "¾" },
+    { "ring": "orologio", "value": ["18", "45"] },
+    { "ring": "zodiaco", "value": "Scorpione" },
+    { "ring": "luna", "value": "Ultimo quarto" }
+  ],
+  "prompt": "Quattro dischi, un solo ordine.",
+  "stepText": "Scatto. Il disco resta fermo.",
+  "hints": ["…", "…", "…"],
+  "successText": "L'ultimo scatto rimbomba nella navata…",
+  "nextNode": "S2_CRIPTA",
+  "leave": { "label": "Allontanati dall'orologio", "nextNode": "S2_STRADE" }
+}
+```
+
+| Campo | Significato |
+| ----- | ----------- |
+| `rings` | I dischi, mostrati in quest'ordine (che **non** è l'ordine della soluzione). `wheels` è un array di rotelle, ognuna con i suoi valori |
+| `type` | Il disegno del disco: `clock` (lancette, dalle rotelle ore e minuti), `sun` (il sole sul suo arco, dall'alba a sinistra al tramonto a destra), `moon` (la fase: i valori vanno dalla luna nuova in poi, a passi uguali), `zodiac` (il simbolo del segno, dal nome italiano). Un altro tipo mostra solo i valori |
+| `solution` | I passi in ordine: `ring` e `value` (una stringa, o un array con un valore per rotella) |
+| `hints` | Un messaggio per ogni errore (l'ultimo si ripete) |
+| `prompt`, `stepText`, `errorText`, `successText`, `fixLabel` | Messaggi e pulsante |
+| `leave` | Facoltativo: per andarsene e tornare più tardi |
+
+Il validatore controlla che la soluzione usi dischi esistenti, ciascuno una volta sola, con valori che le sue rotelle possono mostrare.
 
 ### Continua
 
@@ -192,8 +259,9 @@ Si mettono sulle **carte** (una carta che non le soddisfa non compare) e sui **t
 | `hideIfItem` | **non** hai l'oggetto |
 | `requiresFlag` | il flag è impostato |
 | `hideIfFlag` | il flag **non** è impostato |
+| `minFlags` | almeno `count` flag tra quelli di `of` sono impostati: `{ "count": 2, "of": ["frammento_patto", "frammento_colpa", "frammento_caduta"] }` |
 
-Si possono combinare: devono valere tutte.
+Si possono combinare: devono valere tutte. `minFlags` serve a misurare i progressi senza contatori, per esempio quanti pezzi di una storia il giocatore ha già trovato (è così che il pendolo della sagrestia passa da mezzogiorno alle due).
 
 ### Schemi utili (dal Capitolo 1)
 

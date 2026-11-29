@@ -137,17 +137,24 @@ export function mapProgress(story, state, nodeId) {
 
 // ── Conditions ────────────────────────────────────────────────
 
-export const CONDITION_KEYS = ["requiresItem", "hideIfItem", "requiresFlag", "hideIfFlag"];
+export const CONDITION_KEYS = ["requiresItem", "hideIfItem", "requiresFlag", "hideIfFlag", "minFlags"];
+
+/** How many of `flags` are set (minFlags: "at least N of these"). */
+export const countFlags = (state, flags) => toArray(flags).filter((f) => hasFlag(state, f)).length;
 
 /**
- * requiresItem / hideIfItem / requiresFlag / hideIfFlag, all must hold.
- * Used by cards and by conditional texts.
+ * requiresItem / hideIfItem / requiresFlag / hideIfFlag / minFlags, all must
+ * hold. Used by cards, conditional texts and the dial lock's hours.
+ *   minFlags: { count: 2, of: ["frammento_patto", "frammento_colpa", …] }
+ *   → at least `count` of those flags (a way to measure progress, e.g. how
+ *     many pieces of a story the player has found, without counters)
  */
 export function meetsConditions(obj, state) {
   if (obj.requiresItem && !hasItem(state, obj.requiresItem)) return false;
   if (obj.hideIfItem && hasItem(state, obj.hideIfItem)) return false;
   if (obj.requiresFlag && !hasFlag(state, obj.requiresFlag)) return false;
   if (obj.hideIfFlag && hasFlag(state, obj.hideIfFlag)) return false;
+  if (obj.minFlags && countFlags(state, obj.minFlags.of) < (obj.minFlags.count ?? 1)) return false;
   return true;
 }
 
@@ -178,12 +185,43 @@ export const visibleTexts = (node, state) =>
 export const findDiceRule = (node, roll) =>
   (node.dice ?? []).find((r) => roll >= r.range[0] && roll <= r.range[1]);
 
+// ── Puzzles ───────────────────────────────────────────────────
+// A puzzle node has one field describing it, a "nextNode" for when it is
+// solved and an optional "leave": { label, nextNode } to walk away and come
+// back later. kind (nodeKind) → field in story.json
+export const PUZZLES = { pin: "pin", dial: "dial", astro: "astroClock" };
+const SOLVED_LABEL = { pin: "PIN corretto", dial: "chiavistello aperto", astro: "orologio impostato" };
+
+/**
+ * Dial lock: which hour the clock beside it shows, and so which answer opens
+ * it. "hours" is a list of { hour, answer, label?, hints?, …conditions }:
+ * the first entry whose conditions hold wins (the last one should have none).
+ */
+export const dialSetting = (dial, state) =>
+  (dial.hours ?? []).find((h) => meetsConditions(h, state)) ?? null;
+
+/**
+ * Astronomical clock: the player fixes the rings one at a time; the solution
+ * is an ordered list of { ring, value } (value: one string per wheel of the
+ * ring, or a single string for a one-wheel ring).
+ * Fixing `ring` at `values` after `done` correct steps gives
+ *   "ok" (right ring, right value, more to go) | "solved" | "wrong".
+ */
+export function astroStep(clock, done, ring, values) {
+  const want = clock.solution?.[done];
+  if (!want || want.ring !== ring) return "wrong";
+  const expected = toArray(want.value).map(String);
+  const given = toArray(values).map(String);
+  if (expected.length !== given.length || expected.some((v, i) => v !== given[i])) return "wrong";
+  return done + 1 === clock.solution.length ? "solved" : "ok";
+}
+
 /** What the player is asked to do on this node. */
 export function nodeKind(node) {
   if (node.isEnd) return "end";
   if (node.cards) return "cards";
   if (node.dice) return "dice";
-  if (node.pin) return "pin";
+  for (const [kind, field] of Object.entries(PUZZLES)) if (node[field]) return kind;
   if (node.nextNode != null) return "continue";
   return "none";
 }
@@ -192,7 +230,9 @@ export function nodeKind(node) {
 const PATH_LABEL = {
   card: (ex) => `carta "${ex.label}"`,
   dice: (ex) => `dado ${ex.label}`,
-  pin: () => "PIN corretto",
+  pin: (ex) => ex.label,
+  dial: (ex) => ex.label,
+  astro: (ex) => ex.label,
   leave: (ex) => ex.label.charAt(0).toLowerCase() + ex.label.slice(1),
   continue: () => "continua",
 };
@@ -201,7 +241,8 @@ const PATH_LABEL = {
  * Every way out of `node` given `state`: [{ to, state, label }].
  * Derived from staticExits (the one place that knows the mechanics): keep
  * the exits whose conditions hold, apply the effects of the card or dice
- * rule. Dice: every rule is possible. PIN: the success exit, plus `pin.leave`.
+ * rule. Dice: every rule is possible. Puzzles (PIN, dial, astronomical
+ * clock): the "solved" exit, plus `leave` if there is one.
  */
 export function exits(node, state) {
   return staticExits(node)
@@ -241,12 +282,17 @@ export function staticExits(node) {
         source: r,
       }));
     case "pin":
+    case "dial":
+    case "astro": {
+      const kind = nodeKind(node);
+      const p = node[PUZZLES[kind]];
       return [
-        { to: node.pin.nextNode, label: "PIN corretto", kind: "pin", conditions: {}, source: null },
-        ...(node.pin.leave
-          ? [{ to: node.pin.leave.nextNode, label: node.pin.leave.label ?? "esci", kind: "leave", conditions: {}, source: null }]
+        { to: p.nextNode, label: SOLVED_LABEL[kind], kind, conditions: {}, source: null },
+        ...(p.leave
+          ? [{ to: p.leave.nextNode, label: p.leave.label ?? "esci", kind: "leave", conditions: {}, source: null }]
           : []),
       ];
+    }
     case "continue":
       return [{ to: node.nextNode, label: node.continueLabel ?? "continua", kind: "continue", conditions: {}, source: null }];
     default:
