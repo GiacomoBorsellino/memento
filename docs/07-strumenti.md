@@ -33,7 +33,7 @@ Esempio di uscita:
 
 ```
 Storia: public\story.json
-  35 nodi · 1183 stati di gioco esplorati · finali raggiungibili: S14
+  78 nodi · 26291 stati di gioco esplorati · finali raggiungibili: S14B, S2_FINE
 
 ✔ Nessun errore.
 ```

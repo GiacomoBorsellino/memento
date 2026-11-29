@@ -41,6 +41,8 @@ Le carte sono disposte a ventaglio: l'angolo dipende dalla posizione e dal numer
 | Anteprima | passando il mouse: la carta si alza e mostra nome ed `effectCard` | primo tocco: la carta si alza e compare il pulsante «Scegli» |
 | Scelta | clic | «Scegli»; un tocco sullo sfondo chiude l'anteprima |
 
+**Molte carte** (5 o più, per esempio lo snodo «Per le strade di Arklow», con una carta per ogni luogo conosciuto): il ventaglio diventa una **mano**. Le carte ruotano meno (8° invece di 26°) e si distanziano di lato (`--fan-step`: 68 px, 28 px su telefono); le carte di solo testo hanno il titolo in alto a sinistra, la parte che la carta successiva non copre. Fino a 4 carte non cambia niente.
+
 Si ascolta solo `onClick` e non `onTouchEnd`: sui touchscreen il browser genera comunque un clic dopo il tocco, e gestirli entrambi selezionerebbe la carta due volte. Una carta con `cardPath` mostra l'immagine; senza, una faccia disegnata in CSS con il nome tra due ornamenti.
 
 **Tastiera e lettori di schermo**: ogni carta ha `role="button"`, `tabIndex` e un `aria-label` («nome: sottotitolo»). Con Tab si passa da una carta all'altra (il focus fa da anteprima, come il mouse, con un contorno dorato), con Invio o Spazio si sceglie.

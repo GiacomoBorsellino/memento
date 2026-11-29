@@ -1,6 +1,7 @@
 /* CardFan.css */
 
 .card-fan {
+  --fan-step: 0px; /* sideways spacing between cards: only for many cards */
   position: relative;
   height: 310px;
   display: flex;
@@ -223,5 +224,36 @@
 
   .card-fan__text-card-title {
     font-size: 11px;
+  }
+}
+
+/* Many cards (5+): a hand instead of a fan. Each card is covered on its
+   right by the next one, so a text card shows its title top left, where
+   it stays visible. */
+.card-fan--many {
+  --fan-step: 68px;
+}
+
+.card-fan--many .card-fan__text-card {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.card-fan--many .card-fan__text-card-title {
+  max-width: 80px;
+  margin: 0;
+  text-align: left;
+}
+
+@media (max-width: 480px) {
+  .card-fan--many {
+    --fan-step: 28px;
+  }
+
+  .card-fan--many .card-fan__text-card-title {
+    max-width: 52px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
   }
 }

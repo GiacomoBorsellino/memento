@@ -148,6 +148,9 @@ for (const node of story.nodes.values()) {
   if (kind === "none") {
     errors.push(`${where} nessuna uscita: servono cards, dice, pin, dial, astroClock, nextNode o isEnd`);
   }
+  if (node.nextChapter && !node.isEnd) {
+    warnings.push(`${where} "nextChapter" ignorato: vale solo su un nodo con "isEnd"`);
+  }
   if (mechanics.length && node.nextNode != null) {
     warnings.push(`${where} "nextNode" ignorato: il nodo usa ${mechanics[0]}`);
   }

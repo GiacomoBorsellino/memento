@@ -19,7 +19,12 @@ export default function CardFan({ cards, onSelect, locked }) {
   const [activeIdx, setActiveIdx] = useState(null); // hovered/previewed card
 
   const n = cards.length;
-  const spread = n <= 2 ? 18 : n === 3 ? 22 : 26;
+  // Up to 4 cards: a fan, every card rotating around the same point. From 5
+  // on (e.g. the streets of Arklow, one card per known place) the cards would
+  // cover each other: they become a hand, less rotated and spaced sideways
+  // (--fan-step in CSS), so every title stays readable.
+  const many = n >= 5;
+  const spread = many ? 8 : n <= 2 ? 18 : n === 3 ? 22 : 26;
 
   // ── Desktop: hover handlers ────────────────────────────────
   const handleMouseEnter = (i) => {
@@ -84,9 +89,10 @@ export default function CardFan({ cards, onSelect, locked }) {
         <div className="card-fan__backdrop" onClick={() => setActiveIdx(null)} />
       )}
 
-      <div className={`card-fan${isTouchDevice ? " card-fan--touch" : ""}`}>
+      <div className={`card-fan${isTouchDevice ? " card-fan--touch" : ""}${many ? " card-fan--many" : ""}`}>
         {cards.map((card, i) => {
-          const angle = (i - (n - 1) / 2) * spread;
+          const offset = i - (n - 1) / 2; // −…+, 0 in the middle
+          const angle = offset * spread;
           const isActive = activeIdx === i;
           const yBase =
             Math.pow(Math.abs(angle) / Math.max(spread, 1), 1.4) * 18;
@@ -104,7 +110,7 @@ export default function CardFan({ cards, onSelect, locked }) {
                 .filter(Boolean)
                 .join(" ")}
               style={{
-                transform: `rotate(${angle}deg) translateY(${yShift}px) scale(${scale})`,
+                transform: `translateX(calc(var(--fan-step) * ${offset})) rotate(${angle}deg) translateY(${yShift}px) scale(${scale})`,
                 transformOrigin: "bottom center",
                 zIndex: isActive ? 100 : 10 + i,
               }}

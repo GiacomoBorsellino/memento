@@ -235,6 +235,7 @@ const PATH_LABEL = {
   astro: (ex) => ex.label,
   leave: (ex) => ex.label.charAt(0).toLowerCase() + ex.label.slice(1),
   continue: () => "continua",
+  chapter: (ex) => ex.label,
 };
 
 /**
@@ -295,6 +296,11 @@ export function staticExits(node) {
     }
     case "continue":
       return [{ to: node.nextNode, label: node.continueLabel ?? "continua", kind: "continue", conditions: {}, source: null }];
+    case "end":
+      // End of a chapter that goes on: "nextChapter": { label, nextNode }
+      return node.nextChapter
+        ? [{ to: node.nextChapter.nextNode, label: node.nextChapter.label ?? "capitolo successivo", kind: "chapter", conditions: {}, source: null }]
+        : [];
     default:
       return [];
   }
@@ -307,12 +313,58 @@ export const stateKey = (id, st) =>
   `${id}|${st.inventory.map((i) => `${i.id}:${i.quantity ?? 1}`).sort().join(",")}` +
   `|${[...st.flags].sort().join(",")}`;
 
+/** Flags and items that the conditions of `node` look at (cards, texts, dial hours). */
+function referenced(node) {
+  const flags = new Set();
+  const items = new Set();
+  const conditioned = [
+    ...(node.cards ?? []),
+    ...(node.texts ?? []).filter((t) => typeof t === "object" && t !== null),
+    ...(node.dial?.hours ?? []),
+  ];
+  for (const c of conditioned) {
+    for (const f of [c.requiresFlag, c.hideIfFlag, ...toArray(c.minFlags?.of)]) if (f) flags.add(f);
+    for (const i of [c.requiresItem, c.hideIfItem]) if (i) items.add(i);
+  }
+  return { flags, items };
+}
+
+/**
+ * Live flags and items: for each node, what some condition on that node OR
+ * on any node reachable from it will ever look at ("live variables", as in
+ * a compiler). Everything else can no longer change what the player sees or
+ * can do, so two states that differ only there behave the same from here on.
+ * Map<id, { flags: Set, items: Set }>
+ */
+export function liveSets(story) {
+  const live = new Map([...story.nodes].map(([id, n]) => [id, referenced(n)]));
+  const next = new Map([...story.nodes].map(([id, n]) => [id, staticExits(n).map((e) => e.to).filter((to) => live.has(to))]));
+  // Fixed point: keep propagating backwards until nothing changes
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const [id, own] of live) {
+      for (const to of next.get(id)) {
+        for (const kind of ["flags", "items"]) {
+          for (const v of live.get(to)[kind]) {
+            if (!own[kind].has(v)) {
+              own[kind].add(v);
+              changed = true;
+            }
+          }
+        }
+      }
+    }
+  }
+  return live;
+}
+
 /**
  * Breadth-first search over EVERY reachable game state, with the same rules
  * as the game. Returns:
  *   states:    Map<key, { id, state, parent, via }>  (parent/via = how we got here)
  *   edges:     Map<key, key[]>  (state graph, for the trap analysis)
- *   endKeys:   states on a final node
+ *   endKeys:   states on a final node (an end with "nextChapter" also
+ *              leads on to the next chapter)
  *   deadEnds:  states on a non-final node with no available choice
  *   truncated: true if maxStates was hit (results are partial)
  * Breadth-first means the first state recorded for a node is one reached by
@@ -325,8 +377,20 @@ export function explore(story, maxStates = 50000) {
   const deadEnds = [];
   let truncated = false;
 
+  // Situations are told apart only by what still matters from that node on
+  // (liveSets): a flag of Chapter 1 that no later scene checks does not
+  // multiply every situation of Chapter 2. The state stored is a real one.
+  const live = liveSets(story);
+  const keyOf = (id, st) => {
+    const l = live.get(id);
+    return stateKey(id, {
+      inventory: st.inventory.filter((i) => l.items.has(i.id)),
+      flags: st.flags.filter((f) => l.flags.has(f)),
+    });
+  };
+
   const startState = enterNode(story, story.start, EMPTY_STATE);
-  const startKey = stateKey(story.start, startState);
+  const startKey = keyOf(story.start, startState);
   states.set(startKey, { id: story.start, state: startState, parent: null, via: null });
   const queue = [startKey];
 
@@ -339,15 +403,17 @@ export function explore(story, maxStates = 50000) {
     edges.set(k, next);
 
     if (node.isEnd) {
+      // An ending counts as an ending even when the story goes on to the
+      // next chapter: the play-through then carries on from there.
       endKeys.push(k);
-      continue;
+      if (!node.nextChapter) continue;
     }
     const outs = exits(node, state).filter((o) => story.nodes.has(o.to));
     if (outs.length === 0) deadEnds.push(k);
 
     for (const o of outs) {
       const st = enterNode(story, o.to, o.state);
-      const k2 = stateKey(o.to, st);
+      const k2 = keyOf(o.to, st);
       next.push(k2);
       if (!states.has(k2)) {
         if (states.size >= maxStates) {

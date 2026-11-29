@@ -184,6 +184,16 @@
   color: #e8dfc8;
 }
 
+/* The story goes on: the main way forward, in gold */
+.end-card__btn--next {
+  border-color: rgba(200, 168, 75, 0.6);
+  color: #c8a84b;
+}
+
+.end-card__btn--next + .end-card__btn {
+  margin-top: -8px;
+}
+
 /* Continue button (nodes with a single way forward, dice clue) */
 .continue-btn {
   display: flex;

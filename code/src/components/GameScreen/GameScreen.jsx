@@ -290,7 +290,14 @@ export default function GameScreen({
         {showChoices && (
           <div className="game-screen__choices">
             {kind === "end" && (
-              <EndCard label={node.endLabel} onMenu={onMenu} />
+              <EndCard
+                label={node.endLabel}
+                onMenu={onMenu}
+                next={node.nextChapter}
+                // inventory and flags carry over to the next chapter
+                onNext={node.nextChapter ? () => goTo(node.nextChapter.nextNode) : undefined}
+                disabled={fadeOut}
+              />
             )}
 
             {kind === "cards" && (
@@ -359,12 +366,17 @@ export default function GameScreen({
   );
 }
 
-function EndCard({ label, onMenu }) {
+function EndCard({ label, onMenu, next, onNext, disabled }) {
   return (
     <div className="end-card">
       <div className="end-card__divider" />
       <p className="end-card__label">{label ?? "Fine Capitolo"}</p>
-      <button className="end-card__btn" onClick={onMenu}>
+      {onNext && (
+        <button className="end-card__btn end-card__btn--next" onClick={onNext} disabled={disabled}>
+          {next.label ?? "Capitolo successivo"} ›
+        </button>
+      )}
+      <button className="end-card__btn" onClick={onMenu} disabled={disabled}>
         Menu Principale
       </button>
     </div>

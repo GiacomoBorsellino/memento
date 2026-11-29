@@ -12,6 +12,7 @@ import {
   enterNode,
   exits,
   explore,
+  liveSets,
   mapProgress,
   meetsConditions,
   nodeKind,
@@ -116,6 +117,22 @@ test("dice, PIN and continue exits", () => {
   assert.deepEqual(exits({ isEnd: true }, EMPTY_STATE), []);
 });
 
+test("end of a chapter that goes on: an ending, and a way to the next chapter", () => {
+  const story = buildStory({
+    start: "A",
+    nodes: [
+      { id: "A", onEnter: { setFlags: "meringata" }, isEnd: true, nextChapter: { label: "Capitolo 2", nextNode: "B" } },
+      { id: "B", isEnd: true },
+    ],
+  });
+  const end = story.nodes.get("A");
+  assert.deepEqual(exits(end, EMPTY_STATE).map((e) => [e.to, e.label]), [["B", "Capitolo 2"]]);
+  const { endKeys, states } = explore(story);
+  assert.deepEqual(endKeys.map((k) => states.get(k).id), ["A", "B"]);
+  // flags carry over to the next chapter
+  assert.ok(states.get(endKeys[1]).state.flags.includes("meringata"));
+});
+
 // ── Puzzles ───────────────────────────────────────────────────
 
 test("minFlags: at least N of a list of flags", () => {
@@ -218,12 +235,53 @@ test("explore marks the first state of a node as reached by a shortest path", ()
 });
 
 test("explore stops at maxStates and reports it", () => {
-  // Each lap adds a stackable item: endless distinct states
+  // Each lap adds a stackable item that a card looks at: endless distinct states
   const story = buildStory({
     start: "A",
-    nodes: [{ id: "A", cards: [{ textCard: "giro", nextNode: "A", addToInventory: item("m", { quantity: 1 }) }] }],
+    nodes: [
+      {
+        id: "A",
+        cards: [
+          { textCard: "giro", nextNode: "A", addToInventory: item("m", { quantity: 1 }) },
+          { textCard: "con m", nextNode: "A", requiresItem: "m" },
+        ],
+      },
+    ],
   });
   const { states, truncated } = explore(story, 50);
   assert.equal(truncated, true);
   assert.equal(states.size, 50);
+});
+
+test("explore ignores flags that no later scene checks (live sets)", () => {
+  // "dipinto" is checked only in A; "pista" is checked in C, after B.
+  const story = buildStory({
+    start: "A",
+    nodes: [
+      {
+        id: "A",
+        cards: [
+          { textCard: "guarda", nextNode: "B", setFlags: ["dipinto", "pista"] },
+          { textCard: "tira dritto", nextNode: "B", hideIfFlag: "dipinto" },
+        ],
+      },
+      { id: "B", nextNode: "C" },
+      {
+        id: "C",
+        cards: [
+          { textCard: "segui la pista", nextNode: "E", requiresFlag: "pista" },
+          { textCard: "torna", nextNode: "E" },
+        ],
+      },
+      { id: "E", isEnd: true },
+    ],
+  });
+  const live = liveSets(story);
+  assert.deepEqual([...live.get("B").flags], ["pista"]); // "dipinto" is dead after A
+  const { states } = explore(story);
+  // B and C: with and without "pista" (2 + 2), plus A and E
+  assert.equal(states.size, 6);
+  // the stored state is still the real one, "dipinto" included
+  const b = [...states.values()].find((s) => s.id === "B" && s.state.flags.length);
+  assert.deepEqual(b.state.flags, ["dipinto", "pista"]);
 });

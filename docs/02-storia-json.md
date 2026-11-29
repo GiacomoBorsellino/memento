@@ -218,10 +218,19 @@ Con `"autoAdvance": true` il nodo passa avanti da solo dopo l'ultimo testo, senz
 ### Fine
 
 ```json
-{ "id": "S14", "texts": ["..."], "isEnd": true, "endLabel": "Fine Capitolo 1" }
+{ "id": "S14B", "texts": ["..."], "isEnd": true, "endLabel": "Fine Capitolo 1" }
 ```
 
 Mostra la scritta `endLabel` (predefinita «Fine Capitolo») e il pulsante per il menu.
+
+Se la storia prosegue, `nextChapter` aggiunge sopra il pulsante per il capitolo successivo; inventario e flag passano al nuovo capitolo così come sono (fiammiferi, `meringata`, `totem_fallito`…):
+
+```json
+{ "id": "S14B", "texts": ["..."], "isEnd": true, "endLabel": "Fine Capitolo 1",
+  "nextChapter": { "label": "Capitolo 2", "nextNode": "S2_STRADE" } }
+```
+
+Per il validatore il nodo resta un finale (il Capitolo 1 si può finire), ma l'esplorazione prosegue nel capitolo successivo.
 
 ## Effetti
 
