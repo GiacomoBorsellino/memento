@@ -261,6 +261,28 @@ for (const id of map?.locations.keys() ?? []) {
   if (!placesUsed.has(id)) warnings.push(`[mappa] il luogo "${id}" non è usato da nessun nodo`);
 }
 
+// Notes: well formed, and every "addNotes" points to an existing one
+const notesTaken = new Set();
+for (const [id, n] of story.notes) {
+  if (!id || !n.title || !n.text) errors.push(`[appunti] l'appunto "${id ?? "?"}" ha bisogno di id, title e text`);
+}
+for (const node of story.nodes.values()) {
+  const sources = [
+    ["onEnter", node.onEnter],
+    ...(node.cards ?? []).map((c) => [`carta "${c.textCard}"`, c]),
+    ...(node.dice ?? []).map((r) => [`dado ${r.range?.join("-")}`, r]),
+  ];
+  for (const [what, s] of sources) {
+    for (const id of toArray(s?.addNotes)) {
+      notesTaken.add(id);
+      if (!story.notes.has(id)) errors.push(`[${node.id}] ${what}: l'appunto "${id}" non esiste in "notes"`);
+    }
+  }
+}
+for (const id of story.notes.keys()) {
+  if (!notesTaken.has(id)) warnings.push(`[appunti] l'appunto "${id}" non viene mai preso`);
+}
+
 // ── 2. Play-through exploration ───────────────────────────────
 
 // Same BFS the story graph page uses (src/engine.js → explore)

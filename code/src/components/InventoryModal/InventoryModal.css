@@ -81,13 +81,80 @@
   padding: 0 24px 28px;
 }
 
-.inventory-modal__title {
-  color: #e8dfc8;
+/* Tabs: Inventario | Appunti */
+.inventory-modal__tabs {
+  display: flex;
+  gap: 22px;
+}
+
+.inventory-modal__tab {
+  position: relative;
+  padding: 2px 0 6px;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #6a5c44;
   font-family: var(--font-title);
-  font-size: 26px;
+  font-size: 24px;
   letter-spacing: 2px;
-  font-weight: normal;
-  margin: 0;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.inventory-modal__tab:hover {
+  color: #a89870;
+}
+
+.inventory-modal__tab--active {
+  color: #e8dfc8;
+  border-bottom-color: #c8a84b;
+}
+
+.inventory-modal__tab-count {
+  margin-left: 6px;
+  color: #a89870;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  vertical-align: super;
+}
+
+.inventory-modal__tab:focus-visible,
+.inventory-modal__close:focus-visible {
+  outline: 2px solid #c8a84b;
+  outline-offset: 3px;
+}
+
+/* New notes: dot on the bag button (top left; the item count is top right) */
+.inventory-btn__news {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #c8a84b;
+  box-shadow: 0 0 8px rgba(200, 168, 75, 0.8);
+  animation: imNews 1.8s ease-in-out infinite;
+}
+
+@keyframes imNews {
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inventory-btn__news {
+    animation: none;
+  }
+}
+
+.inventory-modal__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .inventory-modal__close {
@@ -251,4 +318,95 @@
   color: #a89870;
   font-size: 13px;
   letter-spacing: 1px;
+}
+
+/* ── Notes: a notebook page ── */
+
+.inventory-modal__panel--notes {
+  max-width: 500px;
+  max-height: min(62vh, 620px);
+  max-height: min(62dvh, 620px);
+  overflow-y: auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180, 160, 110, 0.3) transparent;
+}
+
+.notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.notes-list__item {
+  padding: 14px 0 16px;
+  border-bottom: 1px solid rgba(180, 160, 110, 0.14);
+  animation: imItemIn 0.4s ease both;
+}
+
+.notes-list__item:last-child {
+  border-bottom: none;
+}
+
+.notes-list__title {
+  margin: 0 0 4px;
+  color: #c8a84b;
+  font-family: var(--font-title);
+  font-size: 19px;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+
+.notes-list__new {
+  margin-left: 10px;
+  padding: 1px 6px;
+  border: 1px solid rgba(200, 168, 75, 0.5);
+  border-radius: 2px;
+  color: #c8a84b;
+  font-family: Georgia, serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.notes-list__source {
+  margin: 0 0 8px;
+  color: #7a6a50;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+.notes-list__text {
+  margin: 0 0 6px;
+  color: #d8ccb0;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .inventory-modal__header {
+    padding: 0 16px 22px;
+  }
+
+  .inventory-modal__tabs {
+    gap: 16px;
+  }
+
+  .inventory-modal__tab {
+    font-size: 20px;
+  }
+
+  .inventory-modal__panel--notes {
+    padding: 0 16px;
+  }
+
+  .notes-list__text {
+    font-size: 13px;
+  }
 }

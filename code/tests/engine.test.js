@@ -16,6 +16,7 @@ import {
   mapProgress,
   meetsConditions,
   nodeKind,
+  notesOf,
   staticExits,
   visibleCards,
   visibleTexts,
@@ -198,6 +199,27 @@ test("enterNode adds place flags; mapProgress keeps the order of discovery", () 
   s = enterNode(story, "B", s);
   assert.deepEqual(mapProgress(story, s, "B"), { visited: ["hotel", "pub"], heard: [], current: "pub" });
   assert.equal(mapProgress(story, s, "C").current, "pub"); // no location: last visited
+});
+
+test("addNotes writes notes down as flags; notesOf lists them in the order taken", () => {
+  const story = buildStory({
+    start: "A",
+    notes: [
+      { id: "luna", title: "Il calendario lunare", text: "22" },
+      { id: "sole", title: "Il cammino del sole", text: "¾" },
+    ],
+    nodes: [
+      { id: "A", onEnter: { addNotes: "sole" } },
+      { id: "B", onEnter: { addNotes: ["luna", "sole"] } },
+    ],
+  });
+  let s = enterNode(story, "A", EMPTY_STATE);
+  assert.deepEqual(s.flags, ["appunto:sole"]);
+  s = enterNode(story, "B", s); // "sole" again: not duplicated
+  assert.deepEqual(s.flags, ["appunto:sole", "appunto:luna"]);
+  assert.deepEqual(notesOf(story, s).map((n) => n.id), ["sole", "luna"]);
+  // a note id the story no longer has (old save) is skipped
+  assert.deepEqual(notesOf(story, state([], ["appunto:vecchio", "appunto:luna"])).map((n) => n.id), ["luna"]);
 });
 
 // ── Exploration ───────────────────────────────────────────────

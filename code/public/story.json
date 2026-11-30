@@ -11,11 +11,168 @@
       { "id": "cartomante", "name": "Lady Trish D., la cartomante", "note": "Tarocchi e chiromanzia" },
       { "id": "cimitero", "name": "Il cimitero di St. Saviour's", "x": 748, "y": 418, "note": "Ingresso da Emoclew Road" },
       { "id": "pasticceria", "name": "La pasticceria", "note": "La meringata al limone" },
+      { "id": "parco", "name": "Il parchetto", "x": 560, "y": 358, "note": "Una panchina e una croce di pietra" },
       { "id": "strada_nebbia", "name": "Nella nebbia", "x": 405, "y": 438, "transit": true },
       { "id": "strada_collin", "name": "Verso Collin Street", "x": 602, "y": 495, "transit": true },
       { "id": "strada_biblioteca", "name": "Verso la biblioteca", "x": 575, "y": 440, "transit": true }
     ]
   },
+  "notes": [
+    {
+      "id": "dipinto",
+      "title": "Il dipinto della hall",
+      "source": "Albergo, nella hall",
+      "text": [
+        "«Society of United Irishmen sfida la gabbia inglese – J. Moonshine 1798».",
+        "Uno solo dei personaggi è intonso, come se la battaglia non lo toccasse: capelli rossi, un sorriso bianco e splendente, occhi freddi e distaccati."
+      ]
+    },
+    {
+      "id": "sconosciuto",
+      "title": "Lo sconosciuto di ieri sera",
+      "source": "Tadhg McSeagull, al Maisie Kelly",
+      "text": [
+        "«Eri con un tizio. Capelli rossi, un pizzetto curato, un sorriso bianco che incantava tutti.» Stamattina nessuno si ricorda di lui.",
+        "«Gente che ti aspetta agli incroci, di notte, e ti offre quello che desideri. Basta una stretta di mano...»"
+      ]
+    },
+    {
+      "id": "sms_ellyn",
+      "title": "Il messaggio di Ellyn",
+      "source": "SMS, sul tuo cellulare",
+      "text": "«Non credo di poterci essere, vai tu, Collin St 6. Denise ti saprà dare una mano, lei ha il libro che cerchi.»"
+    },
+    {
+      "id": "meringata",
+      "title": "La meringata al limone",
+      "source": "Il prestito di Patrick Dunn: «Forky's – Dolci di casa»",
+      "text": "Una pagina piegata all'angolo, sulla meringata al limone. Forky's: la stessa serie delle riviste nella cassetta di Denise."
+    },
+    {
+      "id": "libro_1798",
+      "title": "Il libro del 1798",
+      "source": "Arklow Library",
+      "text": [
+        "John Moonshine: pittore, membro della Society of United Irishmen. Morì dissanguato. La sua tomba è alla St. Saviour's Church.",
+        "Glen Bootleg: il diavolo, secondo alcuni; un folletto, secondo altri. Nel '98 alcuni capi della Society strinsero un patto con lui, a un incrocio. Glen dà sempre qualcosa di diverso da ciò che la gente vuole.",
+        "«Autoritratto con G. B., 1798»: alle spalle di Moonshine, l'uomo dai capelli rossi che era con te ieri sera."
+      ]
+    },
+    {
+      "id": "tomba_moonshine",
+      "title": "La tomba di John Moonshine",
+      "source": "Cimitero di St. Saviour's · Mercurio",
+      "text": [
+        "«Bramai la grandezza e volli vedere il sole con i miei occhi, ma rimasi accecato, e persi l'unica cosa che contava.»",
+        "Dalla crepa nella lastra: nessuna bara. La tomba è vuota."
+      ]
+    },
+    {
+      "id": "tomba_ormonde",
+      "title": "La tomba di Brian di Ormonde",
+      "source": "Cimitero di St. Saviour's · il Sole",
+      "text": [
+        "«Fissai l'oceano, ma non fu abbastanza e il sonno mi fece cadere la testa tra le mie braccia.»",
+        "Nell'alcova della tomba, uno scrigno dietro un cancelletto: serve una chiave."
+      ]
+    },
+    {
+      "id": "tomba_mcroey",
+      "title": "La tomba di Vivienne McRoey",
+      "source": "Cimitero di St. Saviour's · Venere",
+      "text": "«L'amore mi toccò e io non ebbi l'ardore di sopportarlo, scelsi la libertà e fu la mia rovina.»"
+    },
+    {
+      "id": "enigma_chiavistello",
+      "title": "Il foglio della sagrestia",
+      "source": "Accanto al chiavistello dell'archivio",
+      "text": "«Un semplice quadrante regge due lancette, e com'è naturale, quella più lunga compie il suo giro più rapido dell'altra. Ove il cerchio qui mostrato segua il suo ritmo perfetto, sapresti dire quante volte le due lancette si incontreranno tra l'ora che il pendolo ti mostra e il momento in cui tornerà a segnarla?»"
+    },
+    {
+      "id": "frammento_amore",
+      "title": "L'amore",
+      "source": "Lettera di Brian di Ormonde a Merilline, nello scrigno della sua tomba",
+      "text": "«La cena era l'unica cosa che mi allietava su questa terra, Merilline: la preparavi dopo la messa, ai 7 rintocchi meno ¼, ti bastavano 2 penny e nulla più. Ma quella sera andai alla locanda e nulla fu più lo stesso.»"
+    },
+    {
+      "id": "wicklow",
+      "title": "Wicklow's bay",
+      "source": "Cronache della ribellione del 1798",
+      "text": "John Moonshine, ritrattista mediocre, salì la gerarchia della Society grazie a un'insolita bravura nella pittura, comparsa all'improvviso. Nelle cerchie della Society: riti misterici, idoli votivi pagani, patti di sangue."
+    },
+    {
+      "id": "numismatica",
+      "title": "Le monete di re Giorgio III",
+      "source": "Numismatica ai tempi di re Giorgio III",
+      "text": [
+        "«1 sterlina = 20 scellini = 240 penny = 960 farthing.»",
+        "«Avere una sterlina in debito equivaleva ad avere un pegno veramente alto.»"
+      ]
+    },
+    {
+      "id": "denise_trish",
+      "title": "Denise e Lady Trish",
+      "source": "Tina, in biblioteca",
+      "text": "Lo Zohar l'ha preso in prestito Denise, settimane fa: «Forse le serviva per Trish, sua sorella.» Lady Trish D., la D. sta per Dawson. Erano legate, tempo fa, ma dopo l'incidente…"
+    },
+    {
+      "id": "indirizzo_trish",
+      "title": "Lady Trish D.",
+      "source": "La cartomante",
+      "text": "Tarocchi e chiromanzia. 3 Griffith Street."
+    },
+    {
+      "id": "dolce_trish",
+      "title": "Il dolce di Lady Trish",
+      "source": "La moglie di Cillian, all'albergo",
+      "text": "La meringata al limone è il dolce preferito di Lady Trish. E lei accetta volentieri un dolce al posto dei soldi."
+    },
+    {
+      "id": "frammento_patto",
+      "title": "Il Patto",
+      "source": "Sefer ha-Zohar, pagina 268: «Il segno del tamburino»",
+      "text": [
+        "«La locanda era tumultuosa, tesa l'aria, intrisa di alcol come la gola del tamburino che da Ormonde fece strada. Un uomo si avvicinò, mellifluo, con un sorriso di perla come ossa sbiancate. Vide il tamburino afflitto, sapeva cosa lo tormentava: “È il sonno, vero? Vuoi che sparisca, e io posso farlo. Solo 7 scellini e te lo toglierò.”»",
+        "«I capelli rossi, e un tatuaggio si intravedeva dal petto dell'uomo: un serpente avvolto su se stesso. Aveva visto già quel simbolo sulle carte di una gitana che passava di lì. Il tamburino non poté opporsi, e il “sì” chiuse il contratto.»"
+      ]
+    },
+    {
+      "id": "accordo_trish",
+      "title": "Il prezzo di Lady Trish",
+      "source": "Lady Trish D., 3 Griffith Street",
+      "text": "Settanta euro per l'aiuto con lo zodiaco. Oppure un dolce, come quelli che le faceva suo marito, Patrick."
+    },
+    {
+      "id": "calendario_lunare",
+      "title": "Il calendario lunare",
+      "source": "In casa di Lady Trish",
+      "text": "Sotto ogni fase della luna, i giorni del mese. Sotto l'ultimo quarto c'è il 22."
+    },
+    {
+      "id": "cammino_sole",
+      "title": "Il cammino del sole",
+      "source": "In casa di Lady Trish",
+      "text": "Il cammino del sole sopra l'orizzonte, segnato in quarti: 0 all'alba, ½ a mezzogiorno, 1 al tramonto."
+    },
+    {
+      "id": "serpente",
+      "title": "Il serpente",
+      "source": "Lady Trish D.",
+      "text": "«Il serpente è uno dei volti dello Scorpione, il segno dell'arcano XIII, la Morte.» Il serpente del tamburino è lo Scorpione, solo con un altro nome."
+    },
+    {
+      "id": "frammento_colpa",
+      "title": "La Colpa",
+      "source": "Il quaderno di Lady Trish",
+      "text": "«Mirava l'oceano scuro come pece, mentre il cielo fosco stava rabbuiandosi. Quando il sole era a ¾, i suoi occhi si chiusero. Era solo un tamburino, pagato a malapena 2 farthing l'ora, nulla più. Ma quando venne svegliato, capì, dall'ira dell'ufficiale, che il suo compito era più alto di quanto pensasse. Alto come il pegno che avrebbe pagato.»"
+    },
+    {
+      "id": "frammento_caduta",
+      "title": "La Caduta",
+      "source": "Inciso sotto l'orologio astronomico",
+      "text": "«Un pezzo dei 4 della via dove Ormonde pagò con la testa la sua mancanza di veglia, e una sterlina in pegno, un prezzo sempre crescente, come scherno e giubilo del diavolo dal sorriso acceso come ossa spolpate. La luna fu al 22° giorno, ma ultimo fu per Brian.»"
+    }
+  ],
   "nodes": [
     {
       "id": "S01",
@@ -187,7 +344,7 @@
       "title": "Il dipinto di J. Moonshine",
       "location": "albergo",
       "theme": "legend",
-      "onEnter": { "setFlags": "dipinto" },
+      "onEnter": { "setFlags": "dipinto", "addNotes": "dipinto" },
       "texts": [
         "Ti avvicini. Uomini con il volto coperto attaccano a bastonate i soldati inglesi di re Giorgio III.",
         "Sotto, una targhetta: «Society of United Irishmen sfida la gabbia inglese – J. Moonshine 1798».",
@@ -316,7 +473,7 @@
       "title": "Tadhg McSeagull",
       "location": "pub",
       "theme": "legend",
-      "onEnter": { "setFlags": "tadhg" },
+      "onEnter": { "setFlags": "tadhg", "addNotes": "sconosciuto" },
       "texts": [
         "Nell'angolo siede il vecchio Tadhg McSeagull, lo svitato del villaggio. Ti fa cenno di sederti, e quando lo fai il chiasso del pub sembra allontanarsi.",
         "«Ieri sera ti ho visto», dice senza preamboli. «Eri con un tizio. Capelli rossi, un pizzetto curato, un sorriso bianco che incantava tutti.»",
@@ -451,6 +608,7 @@
       "location": "pub",
       "reveals": "casa_denise",
       "theme": "pub",
+      "onEnter": { "addNotes": "sms_ellyn" },
       "texts": [
         "Il telefono si sblocca. Ma per capire chi sei resta inutile: niente linea, impossibile inviare messaggi, nessuna app con un nome o un dato tuo.",
         "Restano solo gli SMS di Ellyn. Ora puoi leggere l'ultimo per intero.",
@@ -766,7 +924,7 @@
       "title": "I prestiti di Patrick Dunn",
       "location": "biblioteca",
       "theme": "library",
-      "onEnter": { "setFlags": "meringata" },
+      "onEnter": { "setFlags": "meringata", "addNotes": "meringata" },
       "texts": [
         {
           "text": "Al terzo tentativo il totem accetta la tessera.",
@@ -846,6 +1004,7 @@
       "location": "biblioteca",
       "reveals": "chiesa",
       "theme": "mist",
+      "onEnter": { "addNotes": "libro_1798" },
       "texts": [
         "È un volume esoterico sui patti stretti durante la Rivolta irlandese del 1798. Parla di un pittore, John Moonshine, membro della Society of United Irishmen; le pagine rimandano alla St. Saviour's Church, dove si trova la sua tomba.",
         "E parla di un certo Glen Bootleg. Il diavolo, secondo alcuni; un folletto, secondo altri. Nel '98 alcuni capi della Society andarono a cercarlo a un incrocio, di notte: volevano la vittoria, e strinsero un patto. Persero lo stesso. Glen dà sempre qualcosa di diverso da ciò che la gente vuole. E Moonshine, a leggere tra le righe, lo conosceva bene.",
@@ -884,10 +1043,12 @@
     },
     {
       "id": "S2_STRADE",
-      "title": "Per le strade di Arklow",
-      "theme": "street",
+      "title": "La panchina del parchetto",
+      "location": "parco",
+      "theme": "fog",
       "texts": [
-        "Arklow ti sembra più piccola di stamattina, e più stretta. La pioggia non si decide a smettere.",
+        "Ti siedi su una panchina di un piccolo parco, il legno ancora umido di pioggia. Al centro del prato, su un basamento di pietra, si alza una croce annerita dal tempo.",
+        "Arklow, da qui, ti sembra più piccola di stamattina: tutto quello che cerchi è a pochi passi. Riordini le idee.",
         "Dove vai?"
       ],
       "cards": [
@@ -1002,7 +1163,7 @@
           "requiresFlag": "frammento_caduta",
           "nextNode": "S2_ALCOVA"
         },
-        {"textCard": "Esci dalla chiesa", "effectCard": "Torna in strada", "nextNode": "S2_STRADE"}
+        {"textCard": "Esci dalla chiesa", "effectCard": "Torna al parchetto", "nextNode": "S2_STRADE"}
       ]
     },
     {
@@ -1024,6 +1185,7 @@
       "title": "Il chiavistello dell'archivio",
       "location": "chiesa",
       "theme": "legend",
+      "onEnter": {"addNotes": "enigma_chiavistello"},
       "texts": [
         "La sagrestia odora di cera e di legno vecchio. In fondo, la porta dell'archivio: al posto della serratura, un chiavistello d'ottone con un quadrante numerato e due manopole.",
         "Accanto è appiccicato un foglio, scritto a mano:",
@@ -1100,7 +1262,7 @@
       "title": "L'orologio astronomico",
       "location": "chiesa",
       "theme": "legend",
-      "onEnter": {"setFlags": "frammento_caduta"},
+      "onEnter": {"setFlags": "frammento_caduta", "addNotes": "frammento_caduta"},
       "texts": [
         "Dietro una grata socchiusa c'è un orologio astronomico: quattro dischi d'ottone e smalto incastrati l'uno nell'altro, come quello di Praga.",
         "L'orologio, il sole, la luna, lo zodiaco. Ogni disco ha le sue manopole e una piccola leva per fissarlo.",
@@ -1152,7 +1314,7 @@
         "prompt": "Quattro dischi, un solo ordine.",
         "stepText": "Scatto. Il disco resta fermo.",
         "hints": [
-          "Il meccanismo torna indietro con un tonfo. Non basta il valore giusto: conta anche l'ordine in cui fissi i dischi.",
+          "Il meccanismo torna indietro con un tonfo. Un disco fuori posto, o un valore sbagliato: conta sia cosa imposti, sia l'ordine in cui fissi i dischi.",
           "Quattro racconti, e in ognuno una moneta. Forse l'ordine sta lì.",
           "Il libro di numismatica: dal valore più piccolo al più grande."
         ],
@@ -1244,7 +1406,7 @@
           "cardPath": "./assets/cards/card_libraio.png",
           "nextNode": "S2_TOMBA_MCROEY"
         },
-        {"textCard": "Esci dal cimitero", "effectCard": "Torna in strada", "nextNode": "S2_STRADE"}
+        {"textCard": "Esci dal cimitero", "effectCard": "Torna al parchetto", "nextNode": "S2_STRADE"}
       ]
     },
     {
@@ -1252,6 +1414,7 @@
       "title": "La tomba di John Moonshine",
       "location": "cimitero",
       "theme": "fog",
+      "onEnter": {"addNotes": "tomba_moonshine"},
       "texts": [
         "John Moonshine. Sopra la tomba è inciso il pianeta Mercurio.",
         "Una lastra di pietra crepata, coperta di edera. Sulla lapide, una frase: «Bramai la grandezza e volli vedere il sole con i miei occhi, ma rimasi accecato, e persi l'unica cosa che contava.»",
@@ -1266,7 +1429,7 @@
       "title": "La tomba di Brian di Ormonde",
       "location": "cimitero",
       "theme": "fog",
-      "onEnter": {"setFlags": "tomba_ormonde"},
+      "onEnter": {"setFlags": "tomba_ormonde", "addNotes": "tomba_ormonde"},
       "texts": [
         "Brian di Ormonde. Sopra la tomba è inciso il Sole.",
         "La tomba ha una piccola alcova: dentro, uno scrigno di legno, dietro un cancelletto di ferro battuto arrugginito e vetro. Serve una chiave per aprirlo.",
@@ -1293,7 +1456,7 @@
       "title": "La lettera di Brian",
       "location": "cimitero",
       "theme": "fog",
-      "onEnter": {"setFlags": "frammento_amore"},
+      "onEnter": {"setFlags": "frammento_amore", "addNotes": "frammento_amore"},
       "texts": [
         "La chiave «Ormonde» gira con un cigolio. Il cancelletto si apre.",
         "Nello scrigno c'è una lettera ingiallita, piegata in quattro. È di Brian, per sua moglie.",
@@ -1307,6 +1470,7 @@
       "title": "La tomba di Vivienne McRoey",
       "location": "cimitero",
       "theme": "fog",
+      "onEnter": {"addNotes": "tomba_mcroey"},
       "texts": [
         "Vivienne McRoey. Sopra la tomba è inciso il pianeta Venere.",
         "Sulla lapide leggi: «L'amore mi toccò e io non ebbi l'ardore di sopportarlo, scelsi la libertà e fu la mia rovina.»"
@@ -1359,7 +1523,7 @@
           "hideIfFlag": "totem_provato",
           "nextNode": "S2_TOTEM"
         },
-        {"textCard": "Esci dalla biblioteca", "effectCard": "Torna in strada", "nextNode": "S2_STRADE"}
+        {"textCard": "Esci dalla biblioteca", "effectCard": "Torna al parchetto", "nextNode": "S2_STRADE"}
       ]
     },
     {
@@ -1410,7 +1574,7 @@
       "location": "biblioteca",
       "reveals": "cartomante",
       "theme": "library",
-      "onEnter": {"setFlags": "zohar_denise"},
+      "onEnter": {"setFlags": "zohar_denise", "addNotes": "denise_trish"},
       "texts": [
         {
           "text": "Sefer ha-Zohar: è il libro che hai visto sul tavolo della cucina di Denise.",
@@ -1430,6 +1594,7 @@
       "title": "Wicklow's bay",
       "location": "biblioteca",
       "theme": "library",
+      "onEnter": {"addNotes": "wicklow"},
       "texts": [
         "Wicklow's bay racconta la strage della Society of United Irishmen ad opera delle truppe di Giorgio III.",
         "Tra i membri della Society c'era un certo John Moonshine, un ritrattista mediocre, che però salì la gerarchia grazie anche all'insolita bravura che sviluppò nella pittura, in modo del tutto improvviso.",
@@ -1443,6 +1608,7 @@
       "title": "Numismatica ai tempi di re Giorgio III",
       "location": "biblioteca",
       "theme": "library",
+      "onEnter": {"addNotes": "numismatica"},
       "texts": [
         "«Periodo coloniale e gettoni (XVII–XIX sec.): monete emesse sotto la corona britannica (come farthing, halfpenny e pence, per esempio sotto Carlo I e Giorgio III) e gettoni di Conder tra la fine del Settecento e l'inizio dell'Ottocento.»",
         "«La scala di valori decrescente era principalmente questa: 1 sterlina = 20 scellini = 240 penny = 960 farthing.»",
@@ -1457,7 +1623,7 @@
       "location": "biblioteca",
       "reveals": "cartomante",
       "theme": "library",
-      "onEnter": {"setFlags": "indirizzo_trish"},
+      "onEnter": {"setFlags": "indirizzo_trish", "addNotes": "indirizzo_trish"},
       "texts": [
         "La bacheca è un mosaico di volantini: lezioni di tin whistle, un gatto smarrito, la sagra del porto.",
         "In un angolo, un cartoncino viola scritto a mano: «Lady Trish D. – Tarocchi e chiromanzia – 3 Griffith Street»."
@@ -1494,7 +1660,7 @@
       "title": "I prestiti di Patrick Dunn",
       "location": "biblioteca",
       "theme": "library",
-      "onEnter": {"setFlags": "meringata"},
+      "onEnter": {"setFlags": "meringata", "addNotes": "meringata"},
       "texts": [
         "Lo schermo si illumina: SCHEDA UTENTE – PATRICK DUNN.",
         "Un solo prestito, già restituito: «Forky's – Dolci di casa». Il libro è sullo scaffale accanto al totem.",
@@ -1538,7 +1704,7 @@
           "minFlags": {"count": 1, "of": ["zohar", "zohar_denise"]},
           "nextNode": "S2_DENISE_BIDONE"
         },
-        {"textCard": "Vattene", "effectCard": "Torna in strada", "nextNode": "S2_STRADE"}
+        {"textCard": "Vattene", "effectCard": "Torna al parchetto", "nextNode": "S2_STRADE"}
       ]
     },
     {
@@ -1590,7 +1756,7 @@
       "location": "casa_denise",
       "reveals": "cartomante",
       "theme": "legend",
-      "onEnter": {"setFlags": "frammento_patto"},
+      "onEnter": {"setFlags": "frammento_patto", "addNotes": "frammento_patto"},
       "texts": [
         "Al riparo di una tettoia, in fondo alla strada, apri il libro. A pagina 268 c'è un segnalibro, su un paragrafo intitolato «Il segno del tamburino».",
         "«La locanda era tumultuosa, tesa l'aria, intrisa di alcol come la gola del tamburino che da Ormonde fece strada. Un uomo si avvicinò, mellifluo, con un sorriso di perla come ossa sbiancate. Vide il tamburino afflitto, sapeva cosa lo tormentava: “È il sonno, vero? Vuoi che sparisca, e io posso farlo. Solo 7 scellini e te lo toglierò.”»",
@@ -1598,7 +1764,7 @@
         "Un serpente avvolto su se stesso. Tarocchi, gitane, segni: ti torna in mente la cartomante di cui parlava Cillian. Lady Trish D."
       ],
       "nextNode": "S2_STRADE",
-      "continueLabel": "Torna in strada"
+      "continueLabel": "Torna al parchetto"
     },
     {
       "id": "S2_HALL_MOGLIE",
@@ -1631,7 +1797,7 @@
       "location": "albergo",
       "reveals": "cartomante",
       "theme": "hotel",
-      "onEnter": {"setFlags": ["meringata", "indirizzo_trish"]},
+      "onEnter": {"setFlags": ["meringata", "indirizzo_trish"], "addNotes": ["indirizzo_trish", "dolce_trish"]},
       "texts": [
         "Cogli l'attimo per chiederle come stia dopo la mattinata agitata e accenni alla cartomante di cui ti aveva parlato Cillian.",
         "«È stata una giornata pesante», ammette lei abbassando un po' la voce. «Stamattina avevo bisogno di schiarirmi le idee, così sono passata da lei. A volte serve qualcuno che legga oltre le apparenze.»",
@@ -1702,7 +1868,7 @@
         "Ti scusi e te ne vai."
       ],
       "nextNode": "S2_STRADE",
-      "continueLabel": "Torna in strada"
+      "continueLabel": "Torna al parchetto"
     },
     {
       "id": "S2_TRISH_PREZZO",
@@ -1710,7 +1876,7 @@
       "location": "cartomante",
       "reveals": "pasticceria",
       "theme": "legend",
-      "onEnter": {"setFlags": "accordo_trish"},
+      "onEnter": {"setFlags": "accordo_trish", "addNotes": "accordo_trish"},
       "texts": [
         "Le chiedi aiuto con lo zodiaco: un serpente avvolto su se stesso, un segno che non hai mai sentito nominare.",
         "«Settanta euro», dice. Ne hai cinquanta in tasca: il resto, a quanto pare, se l'è preso l'albergo.",
@@ -1753,14 +1919,18 @@
         "Una meringata al limone: trenta euro. Te ne restano venti, e la sensazione di aver pagato il biglietto per qualcosa."
       ],
       "nextNode": "S2_STRADE",
-      "continueLabel": "Torna in strada"
+      "continueLabel": "Torna al parchetto"
     },
     {
       "id": "S2_TRISH_DOLCE",
       "title": "La meringata",
       "location": "cartomante",
       "theme": "legend",
-      "onEnter": {"removeFromInventory": "meringata_dolce", "setFlags": "dolce_dato"},
+      "onEnter": {
+        "removeFromInventory": "meringata_dolce",
+        "setFlags": "dolce_dato",
+        "addNotes": ["calendario_lunare", "cammino_sole"]
+      },
       "texts": [
         "Le porgi la scatola. Lady Trish la apre e, per un attimo, resta immobile.",
         "«Meringata al limone», mormora. «Patrick me la faceva la domenica.» Si asciuga gli occhi in fretta e sparisce in cucina a tagliarla.",
@@ -1775,6 +1945,7 @@
       "title": "Il serpente",
       "location": "cartomante",
       "theme": "legend",
+      "onEnter": {"addNotes": "serpente"},
       "texts": [
         "Lady Trish torna con due piattini. Mentre mangiate le chiedi dello zodiaco, e di quel serpente che nello zodiaco non hai mai visto.",
         "«Il serpente è uno dei volti dello Scorpione, il segno dell'arcano XIII, la Morte», dice. «È un segno venefico, oscuro: compare solo quando vengono fatte delle scelte sbagliate che portano a conseguenze terribili. Anche con le migliori intenzioni.»",
@@ -1814,7 +1985,7 @@
       "title": "La storia del tamburino",
       "location": "cartomante",
       "theme": "legend",
-      "onEnter": {"setFlags": "frammento_colpa"},
+      "onEnter": {"setFlags": "frammento_colpa", "addNotes": "frammento_colpa"},
       "texts": [
         "Le chiedi della storia del tamburino.",
         {

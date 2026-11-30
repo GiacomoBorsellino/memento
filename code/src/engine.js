@@ -31,7 +31,13 @@ export function buildStory(raw) {
   }
   const start = raw.start ?? raw.nodes[0]?.id;
   if (!nodes.has(start)) throw new Error(`story.json: start node ${start} not found`);
-  return { title: raw.title ?? "", start, nodes, map: buildMap(raw.map) };
+  return {
+    title: raw.title ?? "",
+    start,
+    nodes,
+    map: buildMap(raw.map),
+    notes: new Map((raw.notes ?? []).map((n) => [n.id, n])),
+  };
 }
 
 /**
@@ -81,6 +87,7 @@ function removeItem(inventory, what) {
  *   removeFromInventory: id | {id, quantity} | [...]   (applied first)
  *   addToInventory:      Item | Item[]
  *   setFlags:            string | string[]
+ *   addNotes:            note id | note id[]   (→ flags "appunto:<id>")
  */
 export function applyEffects(state, source) {
   if (!source) return state;
@@ -89,7 +96,8 @@ export function applyEffects(state, source) {
   for (const a of toArray(source.addToInventory)) inventory = addItem(inventory, a);
 
   let flags = state.flags;
-  for (const f of toArray(source.setFlags)) {
+  const newFlags = [...toArray(source.setFlags), ...toArray(source.addNotes).map((id) => NOTE + id)];
+  for (const f of newFlags) {
     if (!flags.includes(f)) flags = [...flags, f];
   }
   return inventory === state.inventory && flags === state.flags
@@ -134,6 +142,22 @@ export function mapProgress(story, state, nodeId) {
   const current = story.nodes.get(nodeId)?.location ?? visited.at(-1) ?? null;
   return { visited, heard, current };
 }
+
+// ── Notes (the player's notebook) ─────────────────────────────
+// story.json "notes": [{ id, title, text, source? }] are the pieces of
+// information worth keeping (a riddle, an inscription, an address). The
+// effect "addNotes": "id" writes one down. Like places, a note taken is just
+// a flag, "appunto:<id>": saved with the game (the IndexedDB record does not
+// change), in the order the notes were taken.
+
+export const NOTE = "appunto:";
+
+/** The notes taken in `state`, in the order they were taken (unknown ids skipped). */
+export const notesOf = (story, state) =>
+  state.flags
+    .filter((f) => f.startsWith(NOTE))
+    .map((f) => story.notes?.get(f.slice(NOTE.length)))
+    .filter(Boolean);
 
 // ── Conditions ────────────────────────────────────────────────
 

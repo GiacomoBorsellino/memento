@@ -16,6 +16,8 @@ La storia è un unico file, `code/public/story.json`. Il motore lo legge all'avv
 | ----- | ------------ | ----------- |
 | `title` | no | Titolo della storia (lo mostra il grafo) |
 | `start` | no | Id del primo nodo; se manca, il primo dell'array |
+| `map` | no | La mappa della città (vedi [La mappa](#la-mappa-della-città)) |
+| `notes` | no | Gli appunti che il giocatore può raccogliere (vedi [Gli appunti](#gli-appunti)) |
 | `nodes` | sì | Elenco dei nodi; l'ordine non conta, contano gli `id` |
 
 ## Il nodo
@@ -227,7 +229,7 @@ Se la storia prosegue, `nextChapter` aggiunge sopra il pulsante per il capitolo 
 
 ```json
 { "id": "S14B", "texts": ["..."], "isEnd": true, "endLabel": "Fine Capitolo 1",
-  "nextChapter": { "label": "Capitolo 2", "nextNode": "S2_STRADE" } }
+  "nextChapter": { "label": "Capitolo 2", "nextNode": "S2_INIZIO" } }
 ```
 
 Per il validatore il nodo resta un finale (il Capitolo 1 si può finire), ma l'esplorazione prosegue nel capitolo successivo.
@@ -241,8 +243,9 @@ Valgono su una carta, su una regola del dado e in `onEnter`.
 | `addToInventory` | un oggetto o un array di oggetti | Aggiunge. Se l'oggetto ha `quantity` ed è già presente, le quantità si sommano; se non ce l'ha, non viene duplicato |
 | `removeFromInventory` | `"id"`, `{ "id": "...", "quantity": 1 }` o un array | Con l'id toglie l'oggetto; con la quantità la decrementa (a zero l'oggetto sparisce) |
 | `setFlags` | `"flag"` o un array | Registra un fatto accaduto. I flag non si cancellano |
+| `addNotes` | `"id"` o un array | Il protagonista prende un appunto (vedi [Gli appunti](#gli-appunti)) |
 
-L'ordine è fisso: prima si tolgono gli oggetti, poi si aggiungono, poi si impostano i flag.
+L'ordine è fisso: prima si tolgono gli oggetti, poi si aggiungono, poi si impostano i flag (appunti compresi).
 
 ### L'oggetto
 
@@ -277,6 +280,32 @@ Si possono combinare: devono valere tutte. `minFlags` serve a misurare i progres
 - **Una scena visitabile una volta sola**: la scena imposta un flag in `onEnter`, la carta che ci porta ha `hideIfFlag` sullo stesso flag (`S08B`, `S08C`, `S08D` con `liam_bis`, `tadhg_bis`, `ubriaco`).
 - **Due scene in ordine libero, entrambe obbligatorie**: dal pub si può andare prima da Liam o prima da Tadhg. In `S07` la carta per Tadhg ha `hideIfFlag: "tadhg"` e quella per il telefono `requiresFlag: "tadhg"`; in `S07B` la carta per Liam ha `hideIfItem: "tessera_g"` e quella per il telefono `requiresItem: "tessera_g"`. Così il telefono compare solo dopo aver fatto entrambe le cose.
 - **Un luogo da cui si esce e si rientra**: `S08A` è un nodo «snodo» con più carte che riportano a sé stesso o al PIN.
+
+## Gli appunti
+
+Facoltativi: le informazioni che vale la pena ritrovare più avanti (un enigma, un'iscrizione, un indirizzo, il calendario lunare di Lady Trish). Il giocatore le rilegge dallo zaino, nella scheda «Appunti».
+
+```json
+"notes": [
+  {
+    "id": "calendario_lunare",
+    "title": "Il calendario lunare",
+    "source": "In casa di Lady Trish",
+    "text": "Sotto ogni fase della luna, i giorni del mese. Sotto l'ultimo quarto c'è il 22."
+  }
+]
+```
+
+| Campo | Significato |
+| ----- | ----------- |
+| `id` | Identificatore usato da `addNotes` |
+| `title` | Titolo dell'appunto |
+| `source` | Facoltativo: da dove viene (una persona, un libro, un luogo) |
+| `text` | Una stringa o un array di paragrafi |
+
+Un nodo lo fa prendere con l'effetto `addNotes`, di solito in `onEnter`: `"onEnter": { "addNotes": ["calendario_lunare", "cammino_sole"] }`. Lo stesso appunto può venire da più scene (l'indirizzo di Lady Trish: la bacheca o la moglie di Cillian): conta la prima.
+
+Come i luoghi della mappa, un appunto preso è solo un flag, `appunto:<id>`: si salva con la partita senza cambiare il record di IndexedDB, e l'ordine dei flag è l'ordine in cui gli appunti sono stati presi. Il testo invece resta in `story.json`: se lo correggi, anche le partite salvate mostrano la versione nuova. Il validatore segnala gli `addNotes` verso appunti che non esistono (errore) e gli appunti che nessuna scena fa prendere (avviso).
 
 ## La mappa della città
 

@@ -31,9 +31,12 @@ La `Map` permette di trovare un nodo per id in tempo costante (`story.nodes.get(
 | -------- | ------- |
 | `hasItem(state, id)` | `true` se l'oggetto è nell'inventario |
 | `hasFlag(state, flag)` | `true` se il flag è impostato |
-| `applyEffects(state, source)` | Applica gli effetti di una carta, di una regola del dado o di un `onEnter`: prima `removeFromInventory`, poi `addToInventory`, poi `setFlags`. Se non cambia niente restituisce **lo stesso oggetto** `state` (utile per confronti rapidi) |
+| `applyEffects(state, source)` | Applica gli effetti di una carta, di una regola del dado o di un `onEnter`: prima `removeFromInventory`, poi `addToInventory`, poi `setFlags` e `addNotes` (gli appunti diventano flag `appunto:<id>`). Se non cambia niente restituisce **lo stesso oggetto** `state` (utile per confronti rapidi) |
 | `enterNode(story, id, state)` | Lo stato dopo l'arrivo nel nodo `id`: prima il suo `onEnter`, poi i flag dei luoghi (`visitato:<location>`, `sentito:<reveals>`) |
 | `mapProgress(story, state, nodeId)` | Per la mappa: luoghi visitati (nell'ordine di scoperta), luoghi solo sentiti nominare, luogo attuale |
+| `notesOf(story, state)` | Per lo zaino: gli appunti presi (oggetti di `story.notes`), nell'ordine in cui sono stati presi. Gli id che la storia non ha più (un salvataggio vecchio) vengono saltati |
+
+Gli **appunti** seguono la stessa idea dei luoghi qui sotto: `NOTE = "appunto:"`, un flag per appunto, nessun campo nuovo nel salvataggio. In `explore` non moltiplicano le situazioni, perché nessuna condizione li guarda (non sono «variabili vive», vedi `liveSets`).
 
 ### I luoghi come flag
 

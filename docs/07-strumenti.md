@@ -42,9 +42,9 @@ Cosa controlla (dettagli in [Il motore](03-motore.md#come-il-validatore-usa-expl
 
 | Tipo | Controlli |
 | ---- | --------- |
-| Errori statici | id duplicati o mancanti, `texts` vuoto, tema sconosciuto, più meccaniche in un nodo, nodo senza uscite, carta senza `textCard`, immagini mancanti, dadi che non coprono 1–6 o si sovrappongono, PIN non numerico, uscite verso nodi inesistenti, condizioni su oggetti che nessun nodo dà |
+| Errori statici | id duplicati o mancanti, `texts` vuoto, tema sconosciuto, più meccaniche in un nodo, nodo senza uscite, carta senza `textCard`, immagini mancanti, dadi che non coprono 1–6 o si sovrappongono, PIN non numerico, uscite verso nodi inesistenti, condizioni su oggetti che nessun nodo dà, appunti senza `title`/`text`, `addNotes` verso appunti inesistenti |
 | Errori di gioco | vicoli ciechi, trappole (situazioni da cui non si arriva a nessun finale), nodi che in qualche situazione restano senza testo, nessun finale raggiungibile |
-| Avvisi | nodo senza tema o senza luogo, `nextNode` ignorato perché il nodo ha un'altra meccanica, flag usati nelle condizioni ma mai impostati, nodi irraggiungibili, esplorazione interrotta al limite |
+| Avvisi | nodo senza tema o senza luogo, `nextNode` ignorato perché il nodo ha un'altra meccanica, flag usati nelle condizioni ma mai impostati, appunti che nessuna scena fa prendere, nodi irraggiungibili, esplorazione interrotta al limite |
 
 Per ogni errore di gioco stampa l'inventario, i flag e il percorso che ci porta. Esce con codice 1 se ci sono errori.
 

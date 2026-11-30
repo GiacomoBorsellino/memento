@@ -26,6 +26,7 @@ import { useEffect, useRef, useState } from "react";
 import { astroStep } from "../../engine.js";
 import { sfxTick, sfxLatch, sfxThud, sfxUnlock } from "../audio.js";
 import { ClockFace, MoonPhase, SunArc, ZodiacSign } from "../MechanismFaces/MechanismFaces.jsx";
+import { dayPeriod } from "../MechanismFaces/dayPeriod.js";
 import "./AstroClock.css";
 
 const ERROR_MS = 900;
@@ -35,8 +36,20 @@ function RingFace({ ring, positions }) {
   const values = ring.wheels.map((w, i) => w[positions[i]]);
   const label = `${ring.label}: ${values.join(":")}`;
   switch (ring.type) {
-    case "clock":
-      return <ClockFace hours={Number(values[0])} minutes={Number(values[1] ?? 0)} label={label} />;
+    case "clock": {
+      // 06:45 and 18:45 have the same hands: say which part of the day it is
+      const period = dayPeriod(Number(values[0]));
+      return (
+        <>
+          <ClockFace
+            hours={Number(values[0])}
+            minutes={Number(values[1] ?? 0)}
+            label={`${label} ${period}`}
+          />
+          <span className="astro-ring__period">{period}</span>
+        </>
+      );
+    }
     case "sun":
       return <SunArc index={positions[0]} count={ring.wheels[0].length} label={label} />;
     case "moon":

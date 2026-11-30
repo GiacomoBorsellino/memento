@@ -116,6 +116,7 @@ export function describeEffects(src, items) {
     out.push(`+ ${a.name}${a.quantity ? ` ×${a.quantity}` : ""}`);
   }
   for (const f of toArray(src?.setFlags)) out.push(`⚑ ${f}`);
+  for (const n of toArray(src?.addNotes)) out.push(`✎ appunto ${n}`);
   return out;
 }
 

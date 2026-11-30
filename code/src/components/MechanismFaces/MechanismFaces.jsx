@@ -2,6 +2,7 @@
 // (the pendulum clock beside it) and the astronomical clock (its four rings).
 // Brass on dark enamel, drawn in code: no images to load.
 
+import { isDaytime } from "./dayPeriod.js";
 import "./MechanismFaces.css";
 
 const R = 40; // every face is drawn in a 100×100 box centred on 0,0
@@ -11,10 +12,16 @@ const polar = (deg, r) => {
   return [Math.cos(a) * r, Math.sin(a) * r];
 };
 
-/** Clock face with hour and minute hands. `hours` 0–23, `minutes` 0–59. */
+/**
+ * Clock face with hour and minute hands. `hours` 0–23, `minutes` 0–59.
+ * A small window above the centre shows a sun by day (6:00–17:59) and a
+ * moon with a star by night, as on old clocks: with hands only, 06:45 and
+ * 18:45 would look the same.
+ */
 export function ClockFace({ hours, minutes = 0, size = 96, label }) {
   const [hx, hy] = polar(((hours % 12) + minutes / 60) * 30, R * 0.5);
   const [mx, my] = polar(minutes * 6, R * 0.78);
+  const day = isDaytime(hours);
   return (
     <svg className="mech-face" viewBox="-50 -50 100 100" width={size} height={size} role="img" aria-label={label}>
       <circle className="mech-face__rim" r={R + 4} />
@@ -24,6 +31,27 @@ export function ClockFace({ hours, minutes = 0, size = 96, label }) {
         const [x2, y2] = polar(i * 30, i % 3 === 0 ? R - 9 : R - 6);
         return <line key={i} className="mech-face__tick" x1={x1} y1={y1} x2={x2} y2={y2} />;
       })}
+      {/* day/night window, at the top as on old clocks (the hour hand
+          covers it only around noon and midnight, when it's obvious anyway) */}
+      <g transform="translate(0 -19)">
+        <circle className={`mech-face__window mech-face__window--${day ? "day" : "night"}`} r="8.5" />
+        {day ? (
+          <g className="mech-face__window-sun">
+            {Array.from({ length: 8 }, (_, i) => {
+              const [x1, y1] = polar(i * 45, 4.2);
+              const [x2, y2] = polar(i * 45, 6.4);
+              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />;
+            })}
+            <circle r="3.2" />
+          </g>
+        ) : (
+          <g>
+            <circle className="mech-face__window-moon" cx="-1" r="4.6" />
+            <circle className="mech-face__window--night" cx="1.4" cy="-1.2" r="4" />
+            <circle className="mech-face__window-moon" cx="4.2" cy="-4" r="0.8" />
+          </g>
+        )}
+      </g>
       <line className="mech-face__hand mech-face__hand--hour" x1="0" y1="0" x2={hx} y2={hy} />
       <line className="mech-face__hand" x1="0" y1="0" x2={mx} y2={my} />
       <circle className="mech-face__pin" r="2.5" />

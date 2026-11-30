@@ -41,7 +41,7 @@ Le carte sono disposte a ventaglio: l'angolo dipende dalla posizione e dal numer
 | Anteprima | passando il mouse: la carta si alza e mostra nome ed `effectCard` | primo tocco: la carta si alza e compare il pulsante «Scegli» |
 | Scelta | clic | «Scegli»; un tocco sullo sfondo chiude l'anteprima |
 
-**Molte carte** (5 o più, per esempio lo snodo «Per le strade di Arklow», con una carta per ogni luogo conosciuto): il ventaglio diventa una **mano**. Le carte ruotano meno (8° invece di 26°) e si distanziano di lato (`--fan-step`: 68 px, 28 px su telefono); le carte di solo testo hanno il titolo in alto a sinistra, la parte che la carta successiva non copre. Fino a 4 carte non cambia niente.
+**Molte carte** (5 o più, per esempio lo snodo del Capitolo 2, la panchina del parchetto, con una carta per ogni luogo conosciuto): il ventaglio diventa una **mano**. Le carte ruotano meno (8° invece di 26°) e si distanziano di lato (`--fan-step`: 68 px, 28 px su telefono); le carte di solo testo hanno il titolo in alto a sinistra, la parte che la carta successiva non copre. Fino a 4 carte non cambia niente.
 
 Si ascolta solo `onClick` e non `onTouchEnd`: sui touchscreen il browser genera comunque un clic dopo il tocco, e gestirli entrambi selezionerebbe la carta due volte. Una carta con `cardPath` mostra l'immagine; senza, una faccia disegnata in CSS con il nome tra due ornamenti.
 
@@ -71,13 +71,19 @@ Una piastra d'ottone con la finestrella del numero e due manopole (‹ ›, il q
 
 Quattro riquadri (due colonne anche su telefono), uno per disco: nome in gotico, disegno, rotelle con ‹ › e la leva «Fissa». Il disco fissato si illumina d'oro e si blocca; un errore fa tremare tutto, sblocca tutti i dischi (che restano però sui valori impostati) e mostra il suggerimento successivo. La verifica di ogni passo è `astroStep` del motore.
 
-I disegni sono in `MechanismFaces/`: piccoli SVG disegnati in codice (`ClockFace`, `SunArc`, `MoonPhase`, `ZodiacSign`), usati anche per il pendolo del chiavistello. La luna è disegnata come la si vede dall'emisfero nord (crescente illuminata a destra): un semicerchio per il bordo illuminato più un'ellisse per il terminatore. I simboli zodiacali hanno il selettore di variante `U+FE0E`, perché il sistema li mostri come caratteri e non come emoji colorate.
+I disegni sono in `MechanismFaces/`: piccoli SVG disegnati in codice (`ClockFace`, `SunArc`, `MoonPhase`, `ZodiacSign`), usati anche per il pendolo del chiavistello. Con le sole lancette 06:45 e 18:45 sarebbero identiche: per questo `ClockFace` ha in alto una **finestrella giorno/notte**, come gli orologi antichi (sole dalle 6:00 alle 17:59, luna con una stella dalle 18:00), e nell'orologio astronomico sotto il quadrante è scritta la parte del giorno («di mattina», «del pomeriggio», «di sera», «di notte»; `dayPeriod.js`). La luna è disegnata come la si vede dall'emisfero nord (crescente illuminata a destra): un semicerchio per il bordo illuminato più un'ellisse per il terminatore. I simboli zodiacali hanno il selettore di variante `U+FE0E`, perché il sistema li mostri come caratteri e non come emoji colorate.
 
 Suoni (in `audio.js`): `sfxTick` (una tacca della rotella), `sfxLatch` (lo scatto), `sfxThud` (il tonfo), `sfxUnlock` (il meccanismo che si apre).
 
-## Inventario: `InventoryModal`
+## Inventario e appunti: `InventoryModal`
 
-Un pulsante con lo zaino 🎒 e un contatore degli oggetti. Apre un pannello a tutto schermo con un **carosello** a scorrimento orizzontale (CSS *scroll-snap*: lo scorrimento si ferma sempre su una scheda). Ogni scheda mostra immagine o icona, nome, quantità (se maggiore di 1) e descrizione. I pallini sotto il carosello seguono lo scorrimento e permettono di saltare a un oggetto. Si chiude con ✕, con un clic fuori o con Esc.
+Un pulsante con lo zaino 🎒 e un contatore degli oggetti. Apre un pannello a tutto schermo con due schede (`role="tablist"`): **Inventario** e **Appunti**, ognuna con il proprio numero accanto.
+
+- **Inventario**: un **carosello** a scorrimento orizzontale (CSS *scroll-snap*: lo scorrimento si ferma sempre su una scheda). Ogni scheda mostra immagine o icona, nome, quantità (se maggiore di 1) e descrizione. I pallini sotto il carosello seguono lo scorrimento e permettono di saltare a un oggetto.
+- **Appunti**: gli appunti presi (`notesOf` del motore), **il più recente in alto**: titolo in gotico, provenienza in corsivo, testo. L'elenco scorre in verticale.
+- **Appunti nuovi**: quando una scena fa prendere un appunto, sul pulsante compare un puntino dorato (in alto a sinistra; a destra c'è il contatore). Alla prima apertura il pannello si apre direttamente sugli appunti, con il fruscio di `sfxPageTurn`, e quelli nuovi hanno l'etichetta «nuovo». Come per la mappa, «già visto» vive solo in memoria; gli appunti già presenti quando la partita viene caricata contano come già letti.
+
+Si chiude con ✕, con un clic fuori o con Esc.
 
 ## La mappa: `TownMap`
 

@@ -20,6 +20,7 @@ import {
   enterNode,
   findDiceRule,
   nodeKind,
+  notesOf,
   visibleCards,
   visibleTexts,
 } from "../../engine.js";
@@ -252,7 +253,7 @@ export default function GameScreen({
       />
 
       {/* ── Inventory and map: buttons + modals ────────────── */}
-      <InventoryModal inventory={game.inventory} />
+      <InventoryModal inventory={game.inventory} notes={notesOf(story, game)} />
       {story.map && <TownMap story={story} state={game} nodeId={nodeId} />}
 
       {savesOpen && (

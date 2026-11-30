@@ -40,6 +40,31 @@
   fill: #c8a84b;
 }
 
+/* Day/night window of the clock face */
+.mech-face__window {
+  stroke: rgba(200, 168, 75, 0.45);
+  stroke-width: 0.8;
+}
+
+.mech-face__window--day {
+  fill: #3a3022;
+}
+
+.mech-face__window--night {
+  fill: #0b0d14;
+}
+
+.mech-face__window-sun {
+  fill: #c8a84b;
+  stroke: #c8a84b;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.mech-face__window-moon {
+  fill: #e8dfc8;
+}
+
 .mech-face__path {
   fill: none;
   stroke: rgba(168, 152, 112, 0.35);
