@@ -244,6 +244,9 @@ if (map) {
     if (hasX && hasY && (l.x < 0 || l.x > map.width || l.y < 0 || l.y > map.height)) {
       errors.push(`[mappa] il luogo "${id}" è fuori dalla mappa (${map.width}×${map.height})`);
     }
+    if (l.requiresFlag && !flagsSet.has(l.requiresFlag)) {
+      warnings.push(`[mappa] il luogo "${id}" compare solo con il flag "${l.requiresFlag}", che nessun nodo imposta`);
+    }
   }
   if (map.image && !publicAsset(map.image)) errors.push(`[mappa] immagine mancante: ${map.image}`);
 }

@@ -330,6 +330,7 @@ Facoltativa: se la storia ha `map`, in partita compare il pulsante 🗺️ accan
 | `locations[].id` | Identificatore usato dai nodi |
 | `locations[].name`, `note` | Nome sulla mappa e nota nell'elenco sotto la mappa |
 | `locations[].x`, `y` | Posizione sulla mappa. Senza coordinate il luogo compare solo nell'elenco (per esempio un indirizzo che non si conosce ancora) |
+| `locations[].requiresFlag` | Facoltativo: il luogo va sulla carta solo quando il flag è impostato (o quando lo visiti); prima resta solo nell'elenco. Serve per i luoghi di cui si sente parlare molto prima di saperne l'indirizzo: la cartomante, nominata da Cillian nel Capitolo 1, compare in Griffith Street solo con `indirizzo_trish` |
 | `locations[].transit` | `true` per un tratto di strada tra due luoghi (gli intermezzi): dirada la nebbia, allunga il percorso e può essere il «sei qui», ma non ha nome sulla carta, non compare nell'elenco e non accende il puntino «novità» |
 
 Sui nodi:

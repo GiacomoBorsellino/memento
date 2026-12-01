@@ -8,7 +8,7 @@
       { "id": "casa_denise", "name": "Casa di Denise", "x": 612, "y": 566, "note": "Collin Street 6" },
       { "id": "biblioteca", "name": "Arklow Library", "x": 540, "y": 436, "note": "7 Main Street" },
       { "id": "chiesa", "name": "St. Saviour's Church", "x": 706, "y": 452, "note": "Il libro del 1798 rimanda qui" },
-      { "id": "cartomante", "name": "Lady Trish D., la cartomante", "note": "Tarocchi e chiromanzia" },
+      { "id": "cartomante", "name": "Lady Trish D., la cartomante", "x": 344, "y": 334, "requiresFlag": "indirizzo_trish", "note": "Tarocchi e chiromanzia" },
       { "id": "cimitero", "name": "Il cimitero di St. Saviour's", "x": 748, "y": 418, "note": "Ingresso da Emoclew Road" },
       { "id": "pasticceria", "name": "La pasticceria", "note": "La meringata al limone" },
       { "id": "parco", "name": "Il parchetto", "x": 560, "y": 358, "note": "Una panchina e una croce di pietra" },

@@ -456,9 +456,24 @@
   stroke-width: 1;
 }
 
+/* The cartouche is drawn above the mist (ArklowTitle): the town's name
+   must always be readable */
+.am__cartouche-shadow {
+  fill: rgba(20, 12, 4, 0.45);
+}
+
 .am__title {
   font-family: var(--font-title);
-  font-size: 46px;
+  font-size: 54px;
+  text-anchor: middle;
+  fill: var(--tm-ink);
+}
+
+.am__subtitle {
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-size: 12.5px;
+  font-style: italic;
+  letter-spacing: 0.5px;
   text-anchor: middle;
   fill: var(--tm-ink);
 }

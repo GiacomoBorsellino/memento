@@ -133,6 +133,11 @@ export function enterNode(story, nodeId, state) {
  *   visited: location ids in the order they were first visited
  *   heard:   ids heard of but not visited yet
  *   current: where the player is (the node's location, else the last visited)
+ *   located: the known places (visited or heard) that can be drawn on the
+ *            map: they have x/y, and the player knows where they are. A
+ *            location with "requiresFlag" (e.g. the fortune teller, heard of
+ *            long before her address) stays in the list only until that flag
+ *            is set or the place is visited.
  */
 export function mapProgress(story, state, nodeId) {
   const ids = (prefix) =>
@@ -140,7 +145,13 @@ export function mapProgress(story, state, nodeId) {
   const visited = ids(VISITED);
   const heard = ids(HEARD).filter((id) => !visited.includes(id));
   const current = story.nodes.get(nodeId)?.location ?? visited.at(-1) ?? null;
-  return { visited, heard, current };
+  const locate = (id) => {
+    const l = story.map?.locations.get(id);
+    if (typeof l?.x !== "number" || typeof l?.y !== "number") return false;
+    return !l.requiresFlag || hasFlag(state, l.requiresFlag) || visited.includes(id);
+  };
+  const located = [...visited, ...heard].filter(locate);
+  return { visited, heard, current, located };
 }
 
 // ── Notes (the player's notebook) ─────────────────────────────

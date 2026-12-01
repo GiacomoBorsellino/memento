@@ -27,6 +27,8 @@ const BLOCKS = [
   // Ferrybank
   [380, 186, 26, 14, 0], [470, 160, 28, 14, 0], [540, 186, 26, 14, 0], [610, 178, 24, 14, 0],
   [470, 214, 22, 16, 0],
+  // Griffith Street
+  [322, 346, 16, 22, -3], [326, 384, 16, 20, -3], [362, 356, 16, 20, -3],
 ];
 
 export default function ArklowBase() {
@@ -101,6 +103,7 @@ export default function ArklowBase() {
         "M 600 434 C 602 500, 610 540, 612 610", // to Collin Street
         "M 520 566 L 706 570", // Collin Street
         "M 350 440 L 352 510", // lane to the hotel
+        "M 351 436 L 344 318", // Griffith Street (Lady Trish D.), across Main Street from the hotel lane
         "M 442 262 L 436 110", // north road, Ferrybank
         "M 300 196 C 420 176, 560 168, 720 190", // Ferrybank street
         "M 230 448 L 40 470", // road west
@@ -119,6 +122,9 @@ export default function ArklowBase() {
         Bridge St.
       </text>
       <text x="630" y="600" className="am__label am__label--small">Collin St.</text>
+      <text x="368" y="404" className="am__label am__label--small" transform="rotate(86 368 404)">
+        Griffith St.
+      </text>
 
       {/* Buildings */}
       {BLOCKS.map(([x, y, w, h, r], i) => (
@@ -156,18 +162,26 @@ export default function ArklowBase() {
         <text y="-56" className="am__compass-n">N</text>
       </g>
 
-      {/* Title cartouche */}
-      <g transform="translate(40 36)">
-        <rect width="250" height="100" className="am__cartouche" />
-        <rect x="6" y="6" width="238" height="88" className="am__cartouche-inner" />
-        <text x="125" y="62" className="am__title">Arklow</text>
-        <text x="125" y="84" className="am__label am__label--small">Contea di Wicklow · Irlanda</text>
-      </g>
-
       {/* Burnt edges and frame */}
       <rect width="1000" height="700" fill="url(#am-burn)" />
       <rect x="12" y="12" width="976" height="676" className="am__frame" />
       <rect x="18" y="18" width="964" height="664" className="am__frame am__frame--thin" />
+    </g>
+  );
+}
+
+/**
+ * The title cartouche, drawn by TownMap ABOVE the mist: the name of the town
+ * is something the player always knows.
+ */
+export function ArklowTitle() {
+  return (
+    <g transform="translate(40 34)" className="am">
+      <rect x="3" y="4" width="270" height="108" className="am__cartouche-shadow" />
+      <rect width="270" height="108" className="am__cartouche" />
+      <rect x="6" y="6" width="258" height="96" className="am__cartouche-inner" />
+      <text x="135" y="68" className="am__title">Arklow</text>
+      <text x="135" y="92" className="am__subtitle">Contea di Wicklow · Irlanda</text>
     </g>
   );
 }

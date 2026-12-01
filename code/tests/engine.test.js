@@ -195,10 +195,34 @@ test("enterNode adds place flags; mapProgress keeps the order of discovery", () 
   });
   let s = enterNode(story, "A", EMPTY_STATE);
   assert.deepEqual(s.flags, ["x", "visitato:hotel", "sentito:pub"]);
-  assert.deepEqual(mapProgress(story, s, "A"), { visited: ["hotel"], heard: ["pub"], current: "hotel" });
+  assert.deepEqual(mapProgress(story, s, "A"), { visited: ["hotel"], heard: ["pub"], current: "hotel", located: [] });
   s = enterNode(story, "B", s);
-  assert.deepEqual(mapProgress(story, s, "B"), { visited: ["hotel", "pub"], heard: [], current: "pub" });
+  assert.deepEqual(mapProgress(story, s, "B"), { visited: ["hotel", "pub"], heard: [], current: "pub", located: [] });
   assert.equal(mapProgress(story, s, "C").current, "pub"); // no location: last visited
+});
+
+test("mapProgress: a place with requiresFlag is on the map only once its address is known", () => {
+  const story = buildStory({
+    start: "A",
+    map: {
+      locations: [
+        { id: "hotel", name: "H", x: 10, y: 10 },
+        { id: "trish", name: "T", x: 20, y: 20, requiresFlag: "indirizzo" },
+      ],
+    },
+    nodes: [
+      { id: "A", location: "hotel", reveals: "trish" }, // heard of, address unknown
+      { id: "B", onEnter: { setFlags: "indirizzo" } }, // the address
+      { id: "C", location: "trish" },
+    ],
+  });
+  let s = enterNode(story, "A", EMPTY_STATE);
+  assert.deepEqual(mapProgress(story, s, "A").located, ["hotel"]); // trish: only in the list
+  s = enterNode(story, "B", s);
+  assert.deepEqual(mapProgress(story, s, "B").located, ["hotel", "trish"]);
+  // visiting a place puts it on the map even without the flag
+  const v = enterNode(story, "C", enterNode(story, "A", EMPTY_STATE));
+  assert.deepEqual(mapProgress(story, v, "C"), { visited: ["hotel", "trish"], heard: [], current: "trish", located: ["hotel", "trish"] });
 });
 
 test("addNotes writes notes down as flags; notesOf lists them in the order taken", () => {

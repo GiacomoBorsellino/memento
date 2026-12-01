@@ -79,7 +79,7 @@ Suoni (in `audio.js`): `sfxTick` (una tacca della rotella), `sfxLatch` (lo scatt
 
 Un pulsante con lo zaino 🎒 e un contatore degli oggetti. Apre un pannello a tutto schermo con due schede (`role="tablist"`): **Inventario** e **Appunti**, ognuna con il proprio numero accanto.
 
-- **Inventario**: un **carosello** a scorrimento orizzontale (CSS *scroll-snap*: lo scorrimento si ferma sempre su una scheda). Ogni scheda mostra immagine o icona, nome, quantità (se maggiore di 1) e descrizione. I pallini sotto il carosello seguono lo scorrimento e permettono di saltare a un oggetto.
+- **Inventario**: un **carosello** a scorrimento orizzontale (CSS *scroll-snap*: lo scorrimento si ferma sempre su una scheda). Ogni scheda mostra immagine o icona, nome, quantità (se maggiore di 1) e descrizione. I pallini sotto il carosello seguono lo scorrimento e permettono di saltare a un oggetto: la scheda attiva è quella il cui centro è più vicino al centro del carosello, misurata sulle schede vere (`offsetLeft`), non calcolata da `scrollLeft / 260`, che dipende dal margine laterale. Il margine `calc(50% - 130px)` è in percentuale della larghezza del pannello: per questo il pannello è largo al massimo 500 px come il carosello (con il pannello a tutto schermo, su computer i pallini andavano avanti di uno).
 - **Appunti**: gli appunti presi (`notesOf` del motore), **il più recente in alto**: titolo in gotico, provenienza in corsivo, testo. L'elenco scorre in verticale.
 - **Appunti nuovi**: quando una scena fa prendere un appunto, sul pulsante compare un puntino dorato (in alto a sinistra; a destra c'è il contatore). Alla prima apertura il pannello si apre direttamente sugli appunti, con il fruscio di `sfxPageTurn`, e quelli nuovi hanno l'etichetta «nuovo». Come per la mappa, «già visto» vive solo in memoria; gli appunti già presenti quando la partita viene caricata contano come già letti.
 
@@ -89,11 +89,11 @@ Si chiude con ✕, con un clic fuori o con Esc.
 
 Un pulsante 🗺️ a sinistra dello zaino apre la mappa di Arklow a tutto schermo. Un puntino dorato sul pulsante segnala che c'è un luogo nuovo da vedere.
 
-- **La carta** (`ArklowBase.jsx`) è un SVG disegnato in codice nello stile di una carta antica color seppia: carta macchiata e bruciata ai bordi, il fiume Avoca che sfocia nel mare d'Irlanda, il ponte, Main Street e Bridge Street, Ferrybank a nord, il porto, Arklow Rock, rosa dei venti e cartiglio con il nome in gotico. È **ispirata** ad Arklow ma stilizzata, non in scala. Con `map.image` in `story.json` si sostituisce con un disegno.
+- **La carta** (`ArklowBase.jsx`) è un SVG disegnato in codice nello stile di una carta antica color seppia: carta macchiata e bruciata ai bordi, il fiume Avoca che sfocia nel mare d'Irlanda, il ponte, Main Street, Bridge Street, Collin Street e Griffith Street, Ferrybank a nord, il porto, Arklow Rock, rosa dei venti. Il **cartiglio con il nome** in gotico (`ArklowTitle`, nello stesso file) è disegnato da `TownMap` **sopra la nebbia**: il nome della città si legge sempre. È **ispirata** ad Arklow ma stilizzata, non in scala. Con `map.image` in `story.json` si sostituisce con un disegno.
 - **Sopra la carta**, un SVG con lo stesso sistema di coordinate:
   - una **nebbia** scura (rumore `feTurbulence`) copre ciò che il protagonista non ricorda; una maschera la apre attorno ai luoghi visitati e la dirada attorno a quelli solo sentiti;
   - luoghi **visitati**: punto a inchiostro e nome;
-  - luoghi **sentiti nominare**: cerchio a matita tratteggiato con «?»;
+  - luoghi **sentiti nominare**: cerchio a matita tratteggiato con «?» (solo se se ne conosce la posizione: un luogo con `requiresFlag` resta nell'elenco finché il flag non c'è, e quando compare sulla carta riaccende il puntino «novità»);
   - **percorso**: linea rossa tratteggiata nell'ordine di scoperta, che passa anche per i tratti di strada degli intermezzi (luoghi `transit`: diradano la nebbia lungo il cammino, ma non hanno nome né voce nell'elenco);
   - **sei qui**: anello rosso che pulsa.
 - **Animazione**: i luoghi scoperti dall'ultima apertura «si inchiostrano» (la nebbia si apre e il nome compare). Con «riduci movimento» le animazioni sono spente.

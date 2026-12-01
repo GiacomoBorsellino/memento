@@ -14,7 +14,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { mapProgress } from "../../engine.js";
 import { sfxPageTurn, sfxClick } from "../audio.js";
-import ArklowBase from "./ArklowBase.jsx";
+import ArklowBase, { ArklowTitle } from "./ArklowBase.jsx";
 import "./TownMap.css";
 
 const REVEAL_R = 120; // radius of the clear area around a visited place
@@ -35,9 +35,12 @@ export default function TownMap({ story, state, nodeId }) {
   // only clear the mist along the way and extend the route: no name, no
   // entry in the list, no "news" dot.
   const isTransit = (id) => !!map.locations.get(id)?.transit;
+  // A place heard of is news twice: when first heard of (list only, if its
+  // address is unknown) and again when it can be pencilled on the map.
+  const heardKey = (id) => `h:${id}${progress.located.includes(id) ? "@" : ""}`;
   const keys = [
     ...progress.visited.filter((id) => !isTransit(id)).map((id) => `v:${id}`),
-    ...progress.heard.map((id) => `h:${id}`),
+    ...progress.heard.map(heardKey),
   ];
   const hasNews = keys.some((k) => !seen.has(k));
 
@@ -63,7 +66,8 @@ export default function TownMap({ story, state, nodeId }) {
   }, [open]);
 
   const place = (id) => map.locations.get(id);
-  const onMap = (id) => typeof place(id)?.x === "number";
+  // has coordinates, and the player knows the address (engine.mapProgress)
+  const onMap = (id) => progress.located.includes(id);
   const visited = progress.visited.filter(onMap).map(place); // route order, transit included
   const places = visited.filter((l) => !l.transit); // named places only
   const heard = progress.heard.filter(onMap).map(place);
@@ -126,7 +130,7 @@ export default function TownMap({ story, state, nodeId }) {
                       cy={l.y}
                       r={HEARD_R}
                       fill="url(#tm-thin)"
-                      className={`town-map__hole${anim(`h:${l.id}`)}`}
+                      className={`town-map__hole${anim(heardKey(l.id))}`}
                     />
                   ))}
                   {visited.map((l) => (
@@ -155,6 +159,9 @@ export default function TownMap({ story, state, nodeId }) {
                 mask="url(#tm-mist-mask)"
               />
 
+              {/* The town's name: always readable, above the mist */}
+              {!map.image && <ArklowTitle />}
+
               {/* Route, in order of discovery */}
               {visited.length > 1 && (
                 <polyline
@@ -164,7 +171,7 @@ export default function TownMap({ story, state, nodeId }) {
               )}
 
               {heard.map((l) => (
-                <g key={l.id} className={`town-map__place town-map__place--heard${anim(`h:${l.id}`)}`}>
+                <g key={l.id} className={`town-map__place town-map__place--heard${anim(heardKey(l.id))}`}>
                   <circle cx={l.x} cy={l.y} r="12" className="town-map__pencil-ring" />
                   <text x={l.x} y={l.y + 5} className="town-map__question">?</text>
                   <text x={l.x} y={l.y + LABEL_DY} className="town-map__label town-map__label--pencil">

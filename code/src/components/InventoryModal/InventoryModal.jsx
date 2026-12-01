@@ -11,8 +11,6 @@ import { useState, useRef, useEffect } from "react";
 import { sfxPageTurn } from "../audio.js";
 import "./InventoryModal.css";
 
-const SLIDE_W = 260; // matches .inventory-modal__slide width
-
 export default function InventoryModal({ inventory = [], notes = [] }) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState("inventory"); // inventory | notes
@@ -45,17 +43,31 @@ export default function InventoryModal({ inventory = [], notes = [] }) {
     setTab(t);
   };
 
+  // The slide centred in the carousel is the one whose centre is closest to
+  // the carousel's centre. Measured on the real slides, not computed from
+  // scrollLeft: that would depend on the side padding, i.e. on the layout.
+  const slideCentres = () => {
+    const el = carouselRef.current;
+    return [...el.children].map((s) => s.offsetLeft + s.offsetWidth / 2 - el.clientWidth / 2);
+  };
+
   // Sync active dot with scroll position
   const handleScroll = () => {
-    if (!carouselRef.current) return;
-    const idx = Math.round(carouselRef.current.scrollLeft / SLIDE_W);
-    setActiveSlide(Math.max(0, Math.min(idx, inventory.length - 1)));
+    const el = carouselRef.current;
+    if (!el) return;
+    const centres = slideCentres();
+    let best = 0;
+    centres.forEach((c, i) => {
+      if (Math.abs(c - el.scrollLeft) < Math.abs(centres[best] - el.scrollLeft)) best = i;
+    });
+    setActiveSlide(best);
   };
 
   // Scroll to a specific slide when dot is clicked
   const scrollTo = (idx) => {
-    if (!carouselRef.current) return;
-    carouselRef.current.scrollTo({ left: idx * SLIDE_W, behavior: "smooth" });
+    const el = carouselRef.current;
+    if (!el) return;
+    el.scrollTo({ left: slideCentres()[idx], behavior: "smooth" });
     setActiveSlide(idx);
   };
 
