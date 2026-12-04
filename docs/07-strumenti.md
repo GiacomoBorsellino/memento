@@ -100,7 +100,7 @@ Il gioco è pensato anche come **PWA** o app **Capacitor**, ma manifest, service
 
 ## Verifiche nel browser senza interfaccia
 
-Per controllare a colpo d'occhio layout e grafo si può usare Chrome headless pilotato tramite il **DevTools Protocol**, con il `WebSocket` integrato in Node 24: si apre la pagina, si clicca con `Runtime.evaluate`, si cattura con `Page.captureScreenshot`. Per arrivare a un nodo preciso del gioco basta scrivere l'autosave in IndexedDB e premere «Continua».
+Per controllare a colpo d'occhio layout e grafo si può usare Chrome headless pilotato tramite il **DevTools Protocol**, con il `WebSocket` integrato in Node 24: si apre la pagina, si clicca con `Runtime.evaluate`, si cattura con `Page.captureScreenshot`. Per arrivare a un nodo preciso del gioco basta scrivere l'autosave in IndexedDB, aprire il gioco con **`?nointro`** (altrimenti c'è prima l'intro di circa 7 secondi) e premere «Continua». Anche «▶ Gioca da qui» e «Apri il gioco» del grafo aprono il gioco con `?nointro`.
 
 Uno script di esempio (screenshot di `/grafo`, clic sui nodi, lettura dell'autosave) è in `.tmp/graph-shots.mjs`, una cartella **non versionata**: se diventa uno strumento stabile, conviene spostarlo in `code/scripts/`.
 

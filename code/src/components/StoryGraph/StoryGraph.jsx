@@ -41,7 +41,8 @@ import {
 import "./StoryGraph.css";
 
 const STORY_URL = `${import.meta.env.BASE_URL}story.json`;
-const GAME_URL = import.meta.env.BASE_URL;
+// ?nointro: straight to the main menu, so "Continua" is there at once
+const GAME_URL = `${import.meta.env.BASE_URL}?nointro`;
 const ARROW = "#8a7d63";
 const ARROW_ACTIVE = "#e8c96b";
 

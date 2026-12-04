@@ -90,7 +90,15 @@ Il giocatore sceglie una carta dal ventaglio.
 | effetti | `addToInventory`, `removeFromInventory`, `setFlags`, applicati al momento della scelta |
 | condizioni | `requiresItem`, `hideIfItem`, `requiresFlag`, `hideIfFlag`, `minFlags` (vedi [Condizioni](#condizioni)) |
 
-Le illustrazioni attuali hanno un significato: `card_inventore` = agire, `card_caput_mundi` = parlare con qualcuno, `card_libraio` = leggere o cercare.
+Le illustrazioni sono arcani disegnati dall'autore, e ognuno ha un significato:
+
+| Immagine | Arcano | Quando |
+| -------- | ------ | ------ |
+| `card_occhio.png` | II · L'Occhio | osservare, esaminare (il dipinto, le tombe, l'orologio, la bacheca) |
+| `card_giullare.png` | III · Il Giullare | inganno e azzardo (il totem con la tessera di un altro, il biliardo con l'ubriaco) |
+| `card_libraio.png` | V · Il Libraio | leggere, cercare |
+| `card_inventore.png` | VI · L'Inventore | agire |
+| `card_caput_mundi.png` | VII · Caput Mundi | parlare con qualcuno |
 
 ### Dado
 

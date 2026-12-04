@@ -106,6 +106,7 @@ Un pulsante 🗺️ a sinistra dello zaino apre la mappa di Arklow a tutto scher
 
 | Componente | Contenuto |
 | ---------- | --------- |
+| `Intro` | All'avvio: il labirinto di Dedalo's Games (`public/assets/logo.png`) che ruota piano al suo posto, il nome che compare con le lettere che si stringono; poi i cinque arcani impilati che si aprono a ventaglio in ordine di numero (II, III, V, VI, VII) e un velo nero che si alza sul menu. Circa 7,4 s (`LOGO_MS` + `CARDS_MS`); si salta con un clic, un tasto o «Salta ›». Muta di proposito: il browser blocca l'audio fino al primo gesto. Con «riduci movimento» solo dissolvenze. `?nointro` nell'indirizzo la salta (lo usano il grafo e i test nel browser) |
 | `TitleScreen` | «MEMENTO» in gotico, sottotitolo «I DIAVOLI DI ARKLOW», voci del menu che compaiono una dopo l'altra |
 | `SettingsScreen` | volume della musica (0–100), effetti sonori sì/no, velocità del testo. «Salva» le passa ad `App`; «Annulla» le scarta |
 | `CreditsScreen` | autori, tecnologie, font |

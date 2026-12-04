@@ -36,7 +36,7 @@ memento/
         └── components/
             ├── audioContext.js, audio.js, music.js
             ├── Background/      canvas atmosferico + themes.js
-            ├── TitleScreen/  SettingsScreen/  CreditsScreen/
+            ├── Intro/  TitleScreen/  SettingsScreen/  CreditsScreen/
             ├── GameScreen/      il loop di gioco
             ├── CardFan/  Dice/  PinPad/      le tre meccaniche di scelta
             ├── InventoryModal/  SideMenu/  SavesPanel/
@@ -52,7 +52,7 @@ Convenzione: ogni componente ha una cartella con `Nome.jsx` e `Nome.css`. Le cla
 flowchart LR
   main[main.jsx] --> App
   App --> Background
-  App --> TitleScreen & SettingsScreen & CreditsScreen
+  App --> Intro & TitleScreen & SettingsScreen & CreditsScreen
   App --> GameScreen
   App --> engine[engine.js]
   App --> db[db.js]

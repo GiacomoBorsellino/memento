@@ -328,7 +328,7 @@
         {
           "textCard": "Osserva il dipinto",
           "effectCard": "Qualcosa ti trattiene",
-          "cardPath": "./assets/cards/card_libraio.png",
+          "cardPath": "./assets/cards/card_occhio.png",
           "nextNode": "S04B"
         },
         {
@@ -551,7 +551,7 @@
         {
           "textCard": "Avvicinati al biliardo",
           "effectCard": "Il tizio con la stecca barcolla",
-          "cardPath": "./assets/cards/card_caput_mundi.png",
+          "cardPath": "./assets/cards/card_giullare.png",
           "hideIfFlag": "ubriaco",
           "nextNode": "S08D"
         }
@@ -790,7 +790,7 @@
         {
           "textCard": "Prova il totem",
           "effectCard": "Con la tessera di Patrick Dunn",
-          "cardPath": "./assets/cards/card_inventore.png",
+          "cardPath": "./assets/cards/card_giullare.png",
           "requiresItem": "tessera_dunn",
           "nextNode": "S12A"
         },
@@ -849,7 +849,7 @@
         {
           "textCard": "Guarda i prestiti",
           "effectCard": "Cosa leggeva Patrick Dunn?",
-          "cardPath": "./assets/cards/card_libraio.png",
+          "cardPath": "./assets/cards/card_occhio.png",
           "hideIfFlag": "mano_ferita",
           "nextNode": "S13"
         }
@@ -974,7 +974,7 @@
         {
           "textCard": "Prova il totem",
           "effectCard": "Con la tessera di Patrick Dunn",
-          "cardPath": "./assets/cards/card_inventore.png",
+          "cardPath": "./assets/cards/card_giullare.png",
           "requiresItem": "tessera_dunn",
           "hideIfFlag": "totem_provato",
           "nextNode": "S12A"
@@ -1152,14 +1152,14 @@
         {
           "textCard": "L'orologio astronomico",
           "effectCard": "Nell'alcova",
-          "cardPath": "./assets/cards/card_libraio.png",
+          "cardPath": "./assets/cards/card_occhio.png",
           "hideIfFlag": "frammento_caduta",
           "nextNode": "S2_ALCOVA_INTRO"
         },
         {
           "textCard": "L'orologio astronomico",
           "effectCard": "Nell'alcova",
-          "cardPath": "./assets/cards/card_libraio.png",
+          "cardPath": "./assets/cards/card_occhio.png",
           "requiresFlag": "frammento_caduta",
           "nextNode": "S2_ALCOVA"
         },
@@ -1391,19 +1391,19 @@
         {
           "textCard": "John Moonshine",
           "effectCard": "Mercurio",
-          "cardPath": "./assets/cards/card_libraio.png",
+          "cardPath": "./assets/cards/card_occhio.png",
           "nextNode": "S2_TOMBA_MOONSHINE"
         },
         {
           "textCard": "Brian di Ormonde",
           "effectCard": "Il Sole",
-          "cardPath": "./assets/cards/card_libraio.png",
+          "cardPath": "./assets/cards/card_occhio.png",
           "nextNode": "S2_TOMBA_ORMONDE"
         },
         {
           "textCard": "Vivienne McRoey",
           "effectCard": "Venere",
-          "cardPath": "./assets/cards/card_libraio.png",
+          "cardPath": "./assets/cards/card_occhio.png",
           "nextNode": "S2_TOMBA_MCROEY"
         },
         {"textCard": "Esci dal cimitero", "effectCard": "Torna al parchetto", "nextNode": "S2_STRADE"}
@@ -1510,7 +1510,7 @@
         {
           "textCard": "Guarda la bacheca",
           "effectCard": "Tina te l'ha consigliata",
-          "cardPath": "./assets/cards/card_libraio.png",
+          "cardPath": "./assets/cards/card_occhio.png",
           "requiresFlag": "tina_libri",
           "hideIfFlag": "indirizzo_trish",
           "nextNode": "S2_BACHECA"
@@ -1518,7 +1518,7 @@
         {
           "textCard": "Prova il totem",
           "effectCard": "Con la tessera di Patrick Dunn",
-          "cardPath": "./assets/cards/card_inventore.png",
+          "cardPath": "./assets/cards/card_giullare.png",
           "requiresItem": "tessera_dunn",
           "hideIfFlag": "totem_provato",
           "nextNode": "S2_TOTEM"

@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import Background from "./components/Background/Background.jsx";
+import Intro from "./components/Intro/Intro.jsx";
 import TitleScreen from "./components/TitleScreen/TitleScreen.jsx";
 import SettingsScreen from "./components/SettingsScreen/SettingsScreen.jsx";
 import CreditsScreen from "./components/CreditsScreen/CreditsScreen.jsx";
@@ -19,7 +20,11 @@ const DEFAULT_SETTINGS = { volume: 70, sfx: true, textSpeed: 1 };
 const STORY_URL = `${import.meta.env.BASE_URL}story.json`;
 
 export default function App() {
-  const [screen,     setScreen]     = useState("menu");
+  // The app opens on the intro (logo, cards), then the main menu.
+  // "?nointro" in the address skips it (story graph, browser tests).
+  const [screen,     setScreen]     = useState(() =>
+    new URLSearchParams(window.location.search).has("nointro") ? "menu" : "intro",
+  );
   const [settings,   setSettings]   = useState(DEFAULT_SETTINGS);
   const [story,      setStory]      = useState(null);
   const [storyError, setStoryError] = useState(null);
@@ -87,6 +92,8 @@ export default function App() {
 
   const handleThemeChange = useCallback((theme) => setBgTheme(theme), []);
 
+  const showMenu = useCallback(() => setScreen("menu"), []);
+
   const goToMenu = useCallback(() => {
     setBgTheme("title");
     setScreen("menu");
@@ -113,6 +120,8 @@ export default function App() {
   return (
     <div className="app">
       <Background theme={bgTheme} />
+
+      {screen === "intro" && <Intro onDone={showMenu} />}
 
       {screen === "menu" && (
         <TitleScreen
