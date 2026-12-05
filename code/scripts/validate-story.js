@@ -169,8 +169,8 @@ for (const node of story.nodes.values()) {
 
   // The scene's picture: the file exists, "after" is one of the paragraphs,
   // and the name follows the rule <titolo>_capitolo_<N>_nodo_<id>
-  if (node.image) {
-    const img = node.image;
+  // "image" is one object or a list of them (several pictures, one at a time)
+  for (const img of toArray(node.image)) {
     if (!img.src) errors.push(`${where} image: manca "src"`);
     else {
       if (!publicAsset(img.src)) errors.push(`${where} image: file mancante: ${img.src}`);

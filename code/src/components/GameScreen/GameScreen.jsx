@@ -1,7 +1,7 @@
 // GameScreen/GameScreen.jsx — Core game loop: text reveal, choices,
 // inventory/flags (via engine.js), music per theme, autosave.
 
-import { Fragment, useState, useEffect, useCallback, useRef } from "react";
+import { Fragment, useState, useEffect, useCallback, useMemo, useRef } from "react";
 import CardFan from "../CardFan/CardFan.jsx";
 import Dice from "../Dice/Dice.jsx";
 import PinPad from "../PinPad/PinPad.jsx";
@@ -59,8 +59,10 @@ export default function GameScreen({
   const [menuOpen, setMenuOpen] = useState(false);
   const [savesOpen, setSavesOpen] = useState(false);
   const [fadeOut, setFadeOut] = useState(false);
-  // The node's picture ("image"): not shown yet | open over the scene | seen
-  const [imageState, setImageState] = useState("none");
+  // The node's pictures ("image"): how many have been seen and closed, and
+  // which one is open over the scene (index, or null)
+  const [imagesSeen, setImagesSeen] = useState(0);
+  const [openImage, setOpenImage] = useState(null);
   const [key, setKey] = useState(0);
   // State on arrival in the current node (what the autosave and the manual
   // saves store): loading a save replays the scene from its beginning.
@@ -131,7 +133,8 @@ export default function GameScreen({
       setCardLocked(false);
       setDiceOutcome(null);
       setFadeOut(false);
-      setImageState("none");
+      setImagesSeen(0);
+      setOpenImage(null);
       setGame(state);
       setEntryState(state);
       setNodeTexts(visibleTexts(story.nodes.get(id), state));
@@ -152,25 +155,40 @@ export default function GameScreen({
     [later, story, showNode],
   );
 
-  // The node's picture comes after paragraph `after` (default: the last one,
-  // before the choices). From that moment until it is closed the texts wait.
-  const image = node?.image;
-  const imageAfter = image ? Math.min(image.after ?? nodeTexts.length, nodeTexts.length) : 0;
-  const imageDue = !!image && imageState === "none" && shownTexts.length >= imageAfter;
-  const textsWait = imageDue || imageState === "open";
+  // The node's pictures ("image": one object, or a list of them). Each comes
+  // after its paragraph `after` (default: the last one, before the choices),
+  // one at a time; from that moment until it is closed the texts wait.
+  const images = useMemo(
+    () =>
+      [node?.image ?? []]
+        .flat()
+        .map((img) => ({ ...img, after: Math.min(img.after ?? nodeTexts.length, nodeTexts.length) }))
+        .sort((a, b) => a.after - b.after),
+    [node, nodeTexts.length],
+  );
+  const nextImage = images[imagesSeen];
+  const imageDue = !!nextImage && openImage === null && shownTexts.length >= nextImage.after;
+  const textsWait = imageDue || openImage !== null;
 
-  // Load the picture as soon as the scene starts, so it is ready in time
+  // Load the pictures as soon as the scene starts, so they are ready in time
   useEffect(() => {
-    if (image?.src) new Image().src = image.src;
-  }, [image]);
+    images.forEach((img) => {
+      if (img.src) new Image().src = img.src;
+    });
+  }, [images]);
 
   useEffect(() => {
     if (!imageDue) return;
-    const t = setTimeout(() => setImageState("open"), IMAGE_PAUSE_MS);
+    const t = setTimeout(() => setOpenImage(imagesSeen), IMAGE_PAUSE_MS);
     return () => clearTimeout(t);
-  }, [imageDue]);
+  }, [imageDue, imagesSeen]);
 
-  const closeImage = useCallback(() => setImageState("seen"), []);
+  // Closing the newest picture counts it as seen; closing one reopened from
+  // its thumbnail changes nothing else.
+  const closeImage = useCallback(() => {
+    if (openImage === imagesSeen) setImagesSeen(imagesSeen + 1);
+    setOpenImage(null);
+  }, [openImage, imagesSeen]);
 
   // Sequential text reveal
   useEffect(() => {
@@ -324,8 +342,12 @@ export default function GameScreen({
                   {txt}
                 </p>
                 {/* once seen, the picture stays here as a thumbnail */}
-                {imageState === "seen" && i + 1 === imageAfter && (
-                  <NodeImageThumb image={image} onOpen={() => setImageState("open")} />
+                {images.map(
+                  (img, k) =>
+                    k < imagesSeen &&
+                    img.after === i + 1 && (
+                      <NodeImageThumb key={k} image={img} onOpen={() => setOpenImage(k)} />
+                    ),
                 )}
               </Fragment>
             ))}
@@ -406,7 +428,10 @@ export default function GameScreen({
         )}
       </div>
 
-      {imageState === "open" && <NodeImageOverlay image={image} onClose={closeImage} />}
+      {openImage !== null && images[openImage] && (
+        // the content div beside it is keyed by a number too: keep the keys apart
+        <NodeImageOverlay key={`image-${openImage}`} image={images[openImage]} onClose={closeImage} />
+      )}
 
       {/* Node indicator */}
       <p className="game-screen__node-indicator">§{nodeId}</p>

@@ -32,7 +32,7 @@ Piccoli componenti interni: `EndCard` (fine capitolo: «Procedi» se la storia p
 
 ### `NodeImage`: l'immagine della scena
 
-`NodeImageOverlay` (immagine su velo scuro, `role="dialog"`, si chiude con tocco, clic o Esc) e `NodeImageThumb` (miniatura sotto il paragrafo, la riapre). `GameScreen` tiene `imageState` (`none` → `open` → `seen`, azzerato a ogni nodo): quando il paragrafo `after` è comparso aspetta `IMAGE_PAUSE_MS` (1,6 s) e apre l'immagine; nel frattempo e finché è aperta la comparsa dei testi è sospesa. L'immagine si scarica all'ingresso nel nodo, così è pronta. Con «riduci movimento» solo dissolvenza.
+`NodeImageOverlay` (immagine su velo scuro, `role="dialog"`, si chiude con tocco, clic o Esc) e `NodeImageThumb` (miniatura sotto il paragrafo, la riapre). `GameScreen` tiene `imagesSeen` (quante immagini del nodo sono già state viste e chiuse) e `openImage` (quella aperta, o `null`), azzerati a ogni nodo. Le immagini (una o un elenco) sono ordinate per `after`: quando il paragrafo della prossima è comparso, aspetta `IMAGE_PAUSE_MS` (1,6 s) e la apre; nel frattempo e finché è aperta la comparsa dei testi è sospesa. Chiudere la più recente la conta come vista; riaprirne una dalla miniatura non cambia altro. Le immagini si scaricano all'ingresso nel nodo, così sono pronte. Attenzione alle chiavi: la sovraimpressione sta accanto al contenitore dei testi, che ha `key={key}` numerica, quindi la sua chiave è `image-N` (con due chiavi uguali React duplicava i paragrafi). Con «riduci movimento» solo dissolvenza.
 
 ### `ChapterTitle`: la presentazione del capitolo
 

@@ -59,10 +59,19 @@ I paragrafi visibili si decidono **all'arrivo nel nodo**, con lo stato di quel m
 
 ### Immagine della scena
 
-Al massimo **una immagine per nodo**. Compare in sovraimpressione dopo il paragrafo numero `after` (se manca, dopo l'ultimo, prima delle scelte):
+Un'immagine compare in sovraimpressione dopo il paragrafo numero `after` (se manca, dopo l'ultimo, prima delle scelte):
 
 ```json
 "image": { "src": "./assets/img/dipinto_libro_capitolo_1_nodo_S14B.png", "alt": "Autoritratto con G. B., 1798", "after": 5 }
+```
+
+Se una scena ne ha più di una, `image` è un elenco: ognuna compare dopo il suo paragrafo, **una alla volta** (come i due poster di Lady Trish in `S2_TRISH_DOLCE`):
+
+```json
+"image": [
+  { "src": "./assets/img/poster_luna_capitolo_2_nodo_S2_TRISH_DOLCE.png", "alt": "Le fasi della luna", "after": 3 },
+  { "src": "./assets/img/poster_sole_capitolo_2_nodo_S2_TRISH_DOLCE.png", "alt": "Il cammino del sole, da 0 a 1", "after": 4 }
+]
 ```
 
 - Mostrato il paragrafo `after`, una pausa di 1,6 s per leggerlo, poi l'immagine sale in dissolvenza su un velo scuro; **i testi aspettano** finché non la si chiude (tocco, clic, Esc o «Tocca per chiudere»).

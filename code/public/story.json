@@ -353,6 +353,7 @@
       "location": "albergo",
       "theme": "legend",
       "onEnter": { "setFlags": "dipinto", "addNotes": "dipinto" },
+      "image": { "src": "./assets/img/dipinto_battaglia_capitolo_1_nodo_S04B.png", "alt": "Society of United Irishmen sfida la gabbia inglese – J. Moonshine 1798", "after": 1 },
       "texts": [
         "Ti avvicini. Uomini con il volto coperto attaccano a bastonate i soldati inglesi di re Giorgio III.",
         "Sotto, una targhetta: «Society of United Irishmen sfida la gabbia inglese – J. Moonshine 1798».",
@@ -1948,6 +1949,10 @@
         "setFlags": "dolce_dato",
         "addNotes": ["calendario_lunare", "cammino_sole"]
       },
+      "image": [
+        { "src": "./assets/img/poster_luna_capitolo_2_nodo_S2_TRISH_DOLCE.png", "alt": "Le fasi della luna", "after": 3 },
+        { "src": "./assets/img/poster_sole_capitolo_2_nodo_S2_TRISH_DOLCE.png", "alt": "Il cammino del sole, da 0 a 1", "after": 4 }
+      ],
       "texts": [
         "Le porgi la scatola. Lady Trish la apre e, per un attimo, resta immobile.",
         "«Meringata al limone», mormora. «Patrick me la faceva la domenica.» Si asciuga gli occhi in fretta e sparisce in cucina a tagliarla.",

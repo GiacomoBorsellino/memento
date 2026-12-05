@@ -192,8 +192,13 @@ function DetailPanel({ story, analysis, id, onSelect, onClose }) {
               ))}
             {textOf(t)}
           </p>
-          {node.image && i + 1 === (node.image.after ?? node.texts.length) && (
-            <p className="graph-panel__text graph-panel__text--cond">🖼 {node.image.src.split("/").pop()}</p>
+          {[node.image ?? []].flat().map(
+            (img) =>
+              i + 1 === (img.after ?? node.texts.length) && (
+                <p key={img.src} className="graph-panel__text graph-panel__text--cond">
+                  🖼 {img.src.split("/").pop()}
+                </p>
+              ),
           )}
         </Fragment>
       ))}
