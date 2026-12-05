@@ -23,7 +23,7 @@
 | -------- | ------- |
 | `buildStory(raw)` | Trasforma il JSON in `{ title, start, nodes: Map<id, nodo> }`. Lancia un errore se manca l'array dei nodi, se un nodo non ha id, se un id è duplicato o se il nodo iniziale non esiste |
 
-La `Map` permette di trovare un nodo per id in tempo costante (`story.nodes.get("S08")`).
+La `Map` permette di trovare un nodo per id in tempo costante (`story.nodes.get("C1_13_pin_telefono")`).
 
 ### Inventario, flag, effetti
 
@@ -89,7 +89,7 @@ Per il dado `exits` restituisce **tutte** le regole: ogni risultato è possibile
 
 ```mermaid
 flowchart TD
-  A["stato iniziale: S01 + onEnter"] --> Q[coda]
+  A["stato iniziale: C1_01_risveglio + onEnter"] --> Q[coda]
   Q --> B{prendi una situazione}
   B -->|nodo finale| E[registra come finale]
   B -->|altrimenti| X["exits(nodo, stato)"]
@@ -101,8 +101,8 @@ flowchart TD
 
 Dettagli:
 
-- **Chiave della situazione**: `stateKey(id, stato)` produce una stringa come `S08|cellulare:1,fiammiferi:2|tadhg`. Oggetti e flag sono ordinati, così lo stesso insieme dà sempre la stessa chiave.
-- **Solo ciò che conta ancora** (`liveSets`): nella chiave entrano solo i flag e gli oggetti che qualche condizione **di quel nodo o di un nodo raggiungibile da lì** controlla ancora. È l'analisi delle «variabili vive» dei compilatori, calcolata una volta sola all'inizio, risalendo il grafo finché non cambia più niente. Due giocatori in `S2_STRADE` che differiscono solo per `dipinto` o `ubriaco` (che nel Capitolo 2 nessuna scena controlla) sono la stessa situazione: da lì in poi vedono e possono fare esattamente le stesse cose. Lo stato memorizzato resta quello vero, completo. Senza questa regola, i 288 finali diversi del Capitolo 1 moltiplicavano tutte le situazioni del Capitolo 2: 1,5 milioni di situazioni e 24 secondi, contro le 26.000 (mezzo secondo) di oggi.
+- **Chiave della situazione**: `stateKey(id, stato)` produce una stringa come `C1_13_pin_telefono|cellulare:1,fiammiferi:2|tadhg`. Oggetti e flag sono ordinati, così lo stesso insieme dà sempre la stessa chiave.
+- **Solo ciò che conta ancora** (`liveSets`): nella chiave entrano solo i flag e gli oggetti che qualche condizione **di quel nodo o di un nodo raggiungibile da lì** controlla ancora. È l'analisi delle «variabili vive» dei compilatori, calcolata una volta sola all'inizio, risalendo il grafo finché non cambia più niente. Due giocatori in `C2_02_panchina_parchetto` che differiscono solo per `dipinto` o `ubriaco` (che nel Capitolo 2 nessuna scena controlla) sono la stessa situazione: da lì in poi vedono e possono fare esattamente le stesse cose. Lo stato memorizzato resta quello vero, completo. Senza questa regola, i 288 finali diversi del Capitolo 1 moltiplicavano tutte le situazioni del Capitolo 2: 1,5 milioni di situazioni e 24 secondi, contro le 26.000 (mezzo secondo) di oggi.
 - **Ricerca in ampiezza (BFS)**: si esplora prima tutto ciò che dista un passo, poi due, e così via. Di conseguenza, la prima volta che si incontra un nodo ci si è arrivati con il **percorso più breve**. Il grafo usa proprio quella situazione per «Gioca da qui».
 - La coda è un array letto con un indice (`head`) invece di `shift()`, che su array lunghi costa O(n) a ogni chiamata.
 - **Limite**: oltre `maxStates` situazioni l'esplorazione si ferma e segnala `truncated: true`. Con i Capitoli 1 e 2 la storia ha 78 nodi e circa 26.000 situazioni. Prima di `liveSets` il Capitolo 1 da solo aveva 35 nodi e 1183 situazioni. Le situazioni crescono molto più in fretta dei nodi: aggiungendo 6 nodi e 3 flag facoltativi (`dipinto`, `mano_ferita`, `zohar`) si era passati da 136 a 621, perché ogni flag che si può avere o non avere moltiplica le combinazioni possibili nei nodi successivi; il totem della biblioteca, con i suoi esiti, le ha quasi raddoppiate. Il limite serve per storie future con molti flag e oggetti cumulabili.

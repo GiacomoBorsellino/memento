@@ -32,11 +32,11 @@ Gravità: **alta** = può rompere una partita; **media** = comportamento sbaglia
 
 #### 1. Il dado lascia timer attivi dopo lo smontaggio — alta (finestra stretta) — ✅ corretto
 
-> **Corretto il 20/11/2026** (branch `fix/dado-timer`): l'animazione è una catena di `setTimeout` tenuta in un ref e cancellata allo smontaggio; un secondo ref impedisce due lanci nello stesso istante. Lo scenario qui sotto è stato rieseguito: dopo il riavvio `S01` non mostra più nessun indizio estraneo.
+> **Corretto il 20/11/2026** (branch `fix/dado-timer`): l'animazione è una catena di `setTimeout` tenuta in un ref e cancellata allo smontaggio; un secondo ref impedisce due lanci nello stesso istante. Lo scenario qui sotto è stato rieseguito: dopo il riavvio `C1_01_risveglio` non mostra più nessun indizio estraneo.
 
 Com'era: `Dice.jsx` non cancellava né l'`setInterval` dell'animazione né il `setTimeout` di 1,4 s che chiama `onResult` quando il componente veniva smontato.
 
-Scenario concreto, **riprodotto con Chrome headless**: in `S10` si lancia il dado e, entro un secondo e mezzo dall'arresto, si apre il menu laterale e si sceglie «Riavvia capitolo». Il timer scatta comunque e chiama la `handleDiceResult` del render vecchio, che conosce ancora `S10`: imposta un esito del dado di `S10` sulla partita appena ricominciata. Quando `S01` (anch'esso un nodo con dado) mostra le scelte, compare l'indizio di `S10` («Pensi soprattutto al rischio di farti notare…») con il pulsante «Alzati», che però porta all'uscita della regola di `S10`, cioè `S11`: metà capitolo saltata. Con «Menu principale» invece l'effetto è solo un suono d'indizio nel menu; ma se una regola del dado non avesse `text`, partirebbe un `goTo` dopo lo smontaggio e un autosave tardivo sovrascriverebbe il salvataggio.
+Scenario concreto, **riprodotto con Chrome headless**: in `C1_20_collin_street_6` si lancia il dado e, entro un secondo e mezzo dall'arresto, si apre il menu laterale e si sceglie «Riavvia capitolo». Il timer scatta comunque e chiama la `handleDiceResult` del render vecchio, che conosce ancora `C1_20_collin_street_6`: imposta un esito del dado di `C1_20_collin_street_6` sulla partita appena ricominciata. Quando `C1_01_risveglio` (anch'esso un nodo con dado) mostra le scelte, compare l'indizio di `C1_20_collin_street_6` («Pensi soprattutto al rischio di farti notare…») con il pulsante «Alzati», che però porta all'uscita della regola di `C1_20_collin_street_6`, cioè `C1_21_cassetta_lettere`: metà capitolo saltata. Con «Menu principale» invece l'effetto è solo un suono d'indizio nel menu; ma se una regola del dado non avesse `text`, partirebbe un `goTo` dopo lo smontaggio e un autosave tardivo sovrascriverebbe il salvataggio.
 
 #### 2. L'animazione del dado non rallentava — bassa — ✅ corretto
 
@@ -60,7 +60,7 @@ Com'era: `setInterval(fn, 55 + ticks * 6)` calcolava il ritardo **una volta sola
 
 #### 6. Le carte non si possono scegliere da tastiera — media — ✅ corretto (Tab, Invio/Spazio, `aria-label`)
 
-`CardFan.jsx:83-100`: ogni carta è un `<div>` con `onClick`, senza `tabIndex`, `role` né gestione dei tasti. Chi usa la tastiera o un lettore di schermo non può scegliere una carta, quindi non va oltre `S03`. Correzione: rendere la carta un `<button>` (o `role="button"`, `tabIndex={0}` e `onKeyDown` per Invio/Spazio), con `aria-label` = `textCard` + `effectCard`.
+`CardFan.jsx:83-100`: ogni carta è un `<div>` con `onClick`, senza `tabIndex`, `role` né gestione dei tasti. Chi usa la tastiera o un lettore di schermo non può scegliere una carta, quindi non va oltre `C1_03_tasche_giacca`. Correzione: rendere la carta un `<button>` (o `role="button"`, `tabIndex={0}` e `onKeyDown` per Invio/Spazio), con `aria-label` = `textCard` + `effectCard`.
 
 #### 7. I testi nuovi non vengono annunciati — bassa
 

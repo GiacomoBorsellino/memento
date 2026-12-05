@@ -9,6 +9,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "validate": "node scripts/validate-story.js",
+    "nuovo-nodo": "node scripts/nuovo-nodo.js",
     "test": "node --test tests/*.test.js",
     "prebuild": "npm run validate && npm test",
     "preview": "vite preview"

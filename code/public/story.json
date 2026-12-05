@@ -1,6 +1,6 @@
 {
   "title": "Memento — Capitolo 1",
-  "start": "CAP1",
+  "start": "C1_00_presentazione",
   "map": {
     "locations": [
       { "id": "albergo", "name": "L'albergo", "x": 352, "y": 470, "note": "Qui ti sei svegliato" },
@@ -175,15 +175,15 @@
   ],
   "nodes": [
     {
-      "id": "CAP1",
+      "id": "C1_00_presentazione",
       "title": "Capitolo 1",
       "theme": "mist",
       "chapter": { "number": 1, "title": "Oltre la sfera del sogno", "cardPath": "./assets/cards/card_giullare.png" },
       "continueLabel": "Inizia",
-      "nextNode": "S01"
+      "nextNode": "C1_01_risveglio"
     },
     {
-      "id": "S01",
+      "id": "C1_01_risveglio",
       "title": "Il risveglio",
       "location": "albergo",
       "theme": "hotel",
@@ -198,18 +198,18 @@
         {
           "range": [1, 2],
           "text": "Una vertigine ti sale dallo stomaco e ti fa sbandare. Ti aggrappi alla testiera del letto finché la stanza smette di girare.",
-          "nextNode": "S02"
+          "nextNode": "C1_02_stanza_quart_ordine"
         },
         {
           "range": [3, 6],
           "text": "Reggi l'urto e metti a fuoco la stanza. Sei ancora vestito, scarpe comprese: su questo letto ci sei crollato, non ti ci sei messo.",
-          "nextNode": "S02"
+          "nextNode": "C1_02_stanza_quart_ordine"
         }
       ],
       "continueLabel": "Alzati"
     },
     {
-      "id": "S02",
+      "id": "C1_02_stanza_quart_ordine",
       "title": "La stanza di quart'ordine",
       "location": "albergo",
       "theme": "hotel",
@@ -228,11 +228,11 @@
         "Ellyn: «Non credo di poterci essere, vai tu, Collin St…»",
         "Chi è Ellyn? E dove dovresti andare? La giacca ti pesa addosso: le tasche sono piene."
       ],
-      "nextNode": "S03",
+      "nextNode": "C1_03_tasche_giacca",
       "continueLabel": "Fruga nella giacca"
     },
     {
-      "id": "S03",
+      "id": "C1_03_tasche_giacca",
       "title": "Le tasche della giacca",
       "location": "albergo",
       "reveals": "pub",
@@ -271,18 +271,18 @@
           "textCard": "Leggi il ritaglio",
           "effectCard": "Perché te lo porti dietro?",
           "cardPath": "./assets/cards/card_libraio.png",
-          "nextNode": "S03B"
+          "nextNode": "C1_04_ritaglio"
         },
         {
           "textCard": "Scendi nella hall",
           "effectCard": "Qualcuno saprà come ci sei arrivato",
           "cardPath": "./assets/cards/card_caput_mundi.png",
-          "nextNode": "S04"
+          "nextNode": "C1_05_hall"
         }
       ]
     },
     {
-      "id": "S03B",
+      "id": "C1_04_ritaglio",
       "title": "Il ritaglio",
       "location": "albergo",
       "theme": "hotel",
@@ -292,11 +292,11 @@
         "Qualcuno ha sottolineato il titolo a penna, due volte. Forse tu.",
         "La tempia ti pulsa ancora, di adrenalina e dolore."
       ],
-      "nextNode": "S04",
+      "nextNode": "C1_05_hall",
       "continueLabel": "Scendi nella hall"
     },
     {
-      "id": "S04",
+      "id": "C1_05_hall",
       "title": "La hall",
       "location": "albergo",
       "reveals": "cartomante",
@@ -314,18 +314,18 @@
         {
           "range": [1, 3],
           "text": "Prendi le parole di Cillian per quello che sembrano: lo sfogo di un marito brontolone.",
-          "nextNode": "S04A"
+          "nextNode": "C1_06_quadro_hall"
         },
         {
           "range": [4, 6],
           "text": "Cogli qualcosa di più: sua moglie non era inquieta solo per la tua notte. Era come se avesse sentito odore di guai.",
-          "nextNode": "S04A"
+          "nextNode": "C1_06_quadro_hall"
         }
       ],
       "continueLabel": "Avviati verso l'uscita"
     },
     {
-      "id": "S04A",
+      "id": "C1_06_quadro_hall",
       "title": "Il quadro nella hall",
       "location": "albergo",
       "theme": "hotel",
@@ -337,23 +337,23 @@
           "textCard": "Osserva il dipinto",
           "effectCard": "Qualcosa ti trattiene",
           "cardPath": "./assets/cards/card_occhio.png",
-          "nextNode": "S04B"
+          "nextNode": "C1_07_dipinto_moonshine"
         },
         {
           "textCard": "Vai al Maisie Kelly",
           "effectCard": "Bridge Street, a due passi da qui",
           "cardPath": "./assets/cards/card_inventore.png",
-          "nextNode": "S04C"
+          "nextNode": "C1_08_nebbia"
         }
       ]
     },
     {
-      "id": "S04B",
+      "id": "C1_07_dipinto_moonshine",
       "title": "Il dipinto di J. Moonshine",
       "location": "albergo",
       "theme": "legend",
       "onEnter": { "setFlags": "dipinto", "addNotes": "dipinto" },
-      "image": { "src": "./assets/img/dipinto_battaglia_capitolo_1_nodo_S04B.png", "alt": "Society of United Irishmen sfida la gabbia inglese – J. Moonshine 1798", "after": 1 },
+      "image": { "src": "./assets/img/dipinto_battaglia_capitolo_1_nodo_07.png", "alt": "Society of United Irishmen sfida la gabbia inglese – J. Moonshine 1798", "after": 1 },
       "texts": [
         "Ti avvicini. Uomini con il volto coperto attaccano a bastonate e colpi di spada i soldati inglesi di re Giorgio III.",
         "Sotto, una targhetta: «Society of United Irishmen sfida la gabbia inglese – J. Moonshine 1798».",
@@ -361,11 +361,11 @@
         "Uno solo, stranamente intonso, come se la battaglia non lo toccasse, sembra guardarti intensamente, come a scrutarti. Ha i capelli rossi.",
         "Sul volto, un sorriso bianco e splendente. Ma gli occhi, freddi e distaccati, non sembrano seguire quel sorriso."
       ],
-      "nextNode": "S04C",
+      "nextNode": "C1_08_nebbia",
       "continueLabel": "Vai al Maisie Kelly"
     },
     {
-      "id": "S04C",
+      "id": "C1_08_nebbia",
       "title": "Nella nebbia",
       "location": "strada_nebbia",
       "theme": "fog",
@@ -380,18 +380,18 @@
         {
           "range": [1, 3],
           "text": "Ti volti di scatto e scruti la nebbia. Niente, solo il gocciolio delle grondaie. Eppure la sensazione non se ne va.",
-          "nextNode": "S05"
+          "nextNode": "C1_09_bridge_street_13"
         },
         {
           "range": [4, 6],
           "text": "Ti volti di scatto. Per un istante, in fondo alla strada, una sagoma ferma, immobile. Sbatti le palpebre: non c'è più nessuno.",
-          "nextNode": "S05"
+          "nextNode": "C1_09_bridge_street_13"
         }
       ],
       "continueLabel": "Entra nel Maisie Kelly"
     },
     {
-      "id": "S05",
+      "id": "C1_09_bridge_street_13",
       "title": "Bridge Street 13: il Maisie Kelly",
       "location": "pub",
       "theme": "pub",
@@ -405,18 +405,18 @@
           "textCard": "Parla con Liam",
           "effectCard": "Cosa è successo ieri sera?",
           "cardPath": "./assets/cards/card_caput_mundi.png",
-          "nextNode": "S06"
+          "nextNode": "C1_10_rissa"
         },
         {
           "textCard": "Avvicinati al vecchio",
           "effectCard": "Sembra conoscerti",
           "cardPath": "./assets/cards/card_inventore.png",
-          "nextNode": "S07B"
+          "nextNode": "C1_12_tadhg_mcseagull"
         }
       ]
     },
     {
-      "id": "S06",
+      "id": "C1_10_rissa",
       "title": "La rissa",
       "location": "pub",
       "theme": "pub",
@@ -431,18 +431,18 @@
         {
           "range": [1, 3],
           "text": "Ti liquida senza aggiungere altro e torna ad asciugare bicchieri.",
-          "nextNode": "S07"
+          "nextNode": "C1_11_bagno"
         },
         {
           "range": [4, 6],
           "text": "Mantieni il sangue freddo e cogli un dettaglio: quando hai lasciato il pub, il tuo compagno di rissa ti teneva un braccio sulle spalle. E rideva.",
-          "nextNode": "S07"
+          "nextNode": "C1_11_bagno"
         }
       ],
       "continueLabel": "Vai a pulire il bagno"
     },
     {
-      "id": "S07",
+      "id": "C1_11_bagno",
       "title": "Il bagno",
       "location": "pub",
       "theme": "pub",
@@ -466,19 +466,19 @@
           "effectCard": "Ti fissa dall'angolo",
           "cardPath": "./assets/cards/card_inventore.png",
           "hideIfFlag": "tadhg",
-          "nextNode": "S07B"
+          "nextNode": "C1_12_tadhg_mcseagull"
         },
         {
           "textCard": "Sblocca il cellulare",
           "effectCard": "Quattro cifre",
           "cardPath": "./assets/cards/card_libraio.png",
           "requiresFlag": "tadhg",
-          "nextNode": "S08"
+          "nextNode": "C1_13_pin_telefono"
         }
       ]
     },
     {
-      "id": "S07B",
+      "id": "C1_12_tadhg_mcseagull",
       "title": "Tadhg McSeagull",
       "location": "pub",
       "theme": "legend",
@@ -496,19 +496,19 @@
           "effectCard": "Ti sta fulminando con lo sguardo",
           "cardPath": "./assets/cards/card_caput_mundi.png",
           "hideIfItem": "tessera_g",
-          "nextNode": "S06"
+          "nextNode": "C1_10_rissa"
         },
         {
           "textCard": "Sblocca il cellulare",
           "effectCard": "Quattro cifre",
           "cardPath": "./assets/cards/card_libraio.png",
           "requiresItem": "tessera_g",
-          "nextNode": "S08"
+          "nextNode": "C1_13_pin_telefono"
         }
       ]
     },
     {
-      "id": "S08",
+      "id": "C1_13_pin_telefono",
       "title": "Il PIN del telefono",
       "location": "pub",
       "theme": "pub",
@@ -523,12 +523,12 @@
         "hint": "Il ritaglio parla di un anniversario. Ogni anniversario conta gli anni da un inizio.",
         "hintAfter": 3,
         "successText": "Sbloccato",
-        "nextNode": "S09",
-        "leave": { "label": "Rimetti via il telefono", "nextNode": "S08A" }
+        "nextNode": "C1_18_sms_ellyn",
+        "leave": { "label": "Rimetti via il telefono", "nextNode": "C1_14_nuovo_pub" }
       }
     },
     {
-      "id": "S08A",
+      "id": "C1_14_nuovo_pub",
       "title": "Di nuovo nel pub",
       "location": "pub",
       "theme": "pub",
@@ -541,33 +541,33 @@
           "textCard": "Riprova con il cellulare",
           "effectCard": "Quattro cifre",
           "cardPath": "./assets/cards/card_libraio.png",
-          "nextNode": "S08"
+          "nextNode": "C1_13_pin_telefono"
         },
         {
           "textCard": "Torna da Liam",
           "effectCard": "Forse ora è più loquace",
           "cardPath": "./assets/cards/card_caput_mundi.png",
           "hideIfFlag": "liam_bis",
-          "nextNode": "S08B"
+          "nextNode": "C1_15_liam_nuovo"
         },
         {
           "textCard": "Torna da Tadhg",
           "effectCard": "La sua storia non ti esce di testa",
           "cardPath": "./assets/cards/card_inventore.png",
           "hideIfFlag": "tadhg_bis",
-          "nextNode": "S08C"
+          "nextNode": "C1_16_tadhg_nuovo"
         },
         {
           "textCard": "Avvicinati al biliardo",
           "effectCard": "Il tizio con la stecca barcolla",
           "cardPath": "./assets/cards/card_giullare.png",
           "hideIfFlag": "ubriaco",
-          "nextNode": "S08D"
+          "nextNode": "C1_17_pescatore"
         }
       ]
     },
     {
-      "id": "S08B",
+      "id": "C1_15_liam_nuovo",
       "title": "Liam, di nuovo",
       "location": "pub",
       "theme": "pub",
@@ -577,11 +577,11 @@
         "Gli chiedi di ieri sera. Sbuffa. «Eri insopportabile. Brindavi ai settantacinque anni dell'Arklow come se la squadra l'avessi messa al mondo tu.»",
         "«E il tuo amico rideva, rideva...» Si ferma, con lo straccio a mezz'aria. «Non ricordo la sua faccia. Ed è strano: io le facce me le ricordo tutte.»"
       ],
-      "nextNode": "S08A",
+      "nextNode": "C1_14_nuovo_pub",
       "continueLabel": "Lascialo ai suoi bicchieri"
     },
     {
-      "id": "S08C",
+      "id": "C1_16_tadhg_nuovo",
       "title": "Tadhg, di nuovo",
       "location": "pub",
       "theme": "legend",
@@ -592,11 +592,11 @@
         "«Sai cosa conta, nei patti? Le date. Il giorno in cui una cosa comincia: lì si firma, e lì si paga.»",
         "Si porta il bicchiere alle labbra e non aggiunge altro."
       ],
-      "nextNode": "S08A",
+      "nextNode": "C1_14_nuovo_pub",
       "continueLabel": "Alzati"
     },
     {
-      "id": "S08D",
+      "id": "C1_17_pescatore",
       "title": "Il pescatore",
       "location": "pub",
       "theme": "pub",
@@ -608,11 +608,11 @@
         "«Belle guanciotte, che dici di farci un giro al porto? Sono un gran pescatore, scommetto che vorresti vedere il mio pesce.»",
         "Lo scosti con due dita, sdegnato. «No, grazie, preferisco la carne...» E ti allontani, scuotendo una scarpa dopo l'altra."
       ],
-      "nextNode": "S08",
+      "nextNode": "C1_13_pin_telefono",
       "continueLabel": "Riprova con il cellulare"
     },
     {
-      "id": "S09",
+      "id": "C1_18_sms_ellyn",
       "title": "Gli SMS di Ellyn",
       "location": "pub",
       "reveals": "casa_denise",
@@ -623,11 +623,11 @@
         "Restano solo gli SMS di Ellyn. Ora puoi leggere l'ultimo per intero.",
         "«Non credo di poterci essere, vai tu, Collin St 6. Denise ti saprà dare una mano, lei ha il libro che cerchi.»"
       ],
-      "nextNode": "S09A",
+      "nextNode": "C1_19_verso_collin_street",
       "continueLabel": "Esci dal pub"
     },
     {
-      "id": "S09A",
+      "id": "C1_19_verso_collin_street",
       "title": "Verso Collin Street",
       "location": "strada_collin",
       "theme": "street",
@@ -637,11 +637,11 @@
         "Un'auto della polizia passa piano all'incrocio. Abbassi la testa e tiri dritto: senza documenti, con quella ferita alla tempia e una rissa alle spalle, sarebbe difficile spiegare.",
         "Solo quando l'auto sparisce dietro l'angolo ti accorgi di aver trattenuto il fiato."
       ],
-      "nextNode": "S10",
+      "nextNode": "C1_20_collin_street_6",
       "continueLabel": "Vai in Collin Street 6"
     },
     {
-      "id": "S10",
+      "id": "C1_20_collin_street_6",
       "title": "Collin Street 6",
       "location": "casa_denise",
       "theme": "street",
@@ -655,18 +655,18 @@
         {
           "range": [1, 2],
           "text": "Pensi soprattutto al rischio di farti notare. Ti guardi alle spalle: la strada è vuota, per ora.",
-          "nextNode": "S11"
+          "nextNode": "C1_21_cassetta_lettere"
         },
         {
           "range": [3, 6],
           "text": "Guardi meglio: il sangue è fresco, e le gocce vanno verso la strada. Qualcuno ha avuto fretta di andarsene.",
-          "nextNode": "S11"
+          "nextNode": "C1_21_cassetta_lettere"
         }
       ],
       "continueLabel": "Controlla la cassetta delle lettere"
     },
     {
-      "id": "S11",
+      "id": "C1_21_cassetta_lettere",
       "title": "La cassetta delle lettere",
       "location": "casa_denise",
       "reveals": "biblioteca",
@@ -681,18 +681,18 @@
           "textCard": "Prova dalla porta sul retro",
           "effectCard": "Forse c'è un'altra entrata",
           "cardPath": "./assets/cards/card_inventore.png",
-          "nextNode": "S11A"
+          "nextNode": "C1_22_porta_retro"
         },
         {
           "textCard": "Vai alla Arklow Library",
           "effectCard": "7 Main Street",
           "cardPath": "./assets/cards/card_libraio.png",
-          "nextNode": "S11E"
+          "nextNode": "C1_26_verso_biblioteca"
         }
       ]
     },
     {
-      "id": "S11A",
+      "id": "C1_22_porta_retro",
       "title": "La porta sul retro",
       "location": "casa_denise",
       "theme": "street",
@@ -706,18 +706,18 @@
           "textCard": "Infila la mano nel vetro",
           "effectCard": "Piano, senza toccare le schegge",
           "cardPath": "./assets/cards/card_inventore.png",
-          "nextNode": "S11B"
+          "nextNode": "C1_23_vetro_rotto"
         },
         {
           "textCard": "Lascia perdere",
           "effectCard": "Vai alla Arklow Library",
           "cardPath": "./assets/cards/card_libraio.png",
-          "nextNode": "S11E"
+          "nextNode": "C1_26_verso_biblioteca"
         }
       ]
     },
     {
-      "id": "S11B",
+      "id": "C1_23_vetro_rotto",
       "title": "Il vetro rotto",
       "location": "casa_denise",
       "theme": "street",
@@ -726,12 +726,12 @@
         "Dall'altra parte della casa, il cane ha smesso di abbaiare."
       ],
       "dice": [
-        { "range": [1, 5], "nextNode": "S11C" },
-        { "range": [6, 6], "nextNode": "S11D" }
+        { "range": [1, 5], "nextNode": "C1_24_taglio" },
+        { "range": [6, 6], "nextNode": "C1_25_cucina" }
       ]
     },
     {
-      "id": "S11C",
+      "id": "C1_24_taglio",
       "title": "Il taglio",
       "location": "casa_denise",
       "theme": "street",
@@ -741,11 +741,11 @@
         "Dentro, il cane si lancia contro la porta, abbaiando furioso.",
         "Ti allontani in fretta, prima che qualcuno si affacci a guardare."
       ],
-      "nextNode": "S11E",
+      "nextNode": "C1_26_verso_biblioteca",
       "continueLabel": "Vai alla Arklow Library"
     },
     {
-      "id": "S11D",
+      "id": "C1_25_cucina",
       "title": "La cucina",
       "location": "casa_denise",
       "theme": "library",
@@ -757,11 +757,11 @@
         "Prima di scappare, lo noti: sul tavolo della cucina ci sono dei libri. Uno spicca, sembra antico.",
         "Copertina bruna, di pelle stinta. Il titolo è in lettere dorate, ormai mezze corrose dal tempo: «Sefer ha-Zohar – La via attraverso i tarocchi»."
       ],
-      "nextNode": "S11E",
+      "nextNode": "C1_26_verso_biblioteca",
       "continueLabel": "Scappa dal retro"
     },
     {
-      "id": "S11E",
+      "id": "C1_26_verso_biblioteca",
       "title": "Verso la biblioteca",
       "location": "strada_biblioteca",
       "theme": "street",
@@ -774,11 +774,11 @@
         },
         "Main Street, numero 7: la Arklow Library."
       ],
-      "nextNode": "S12",
+      "nextNode": "C1_27_arklow_library",
       "continueLabel": "Entra nella biblioteca"
     },
     {
-      "id": "S12",
+      "id": "C1_27_arklow_library",
       "title": "Arklow Library",
       "location": "biblioteca",
       "theme": "library",
@@ -794,25 +794,25 @@
           "effectCard": "Quella con la foto e la G",
           "cardPath": "./assets/cards/card_libraio.png",
           "requiresItem": "tessera_g",
-          "nextNode": "S14"
+          "nextNode": "C1_34_prestito_tuo_nome"
         },
         {
           "textCard": "Prova il totem",
           "effectCard": "Con la tessera di Patrick Dunn",
           "cardPath": "./assets/cards/card_giullare.png",
           "requiresItem": "tessera_dunn",
-          "nextNode": "S12A"
+          "nextNode": "C1_28_totem"
         },
         {
           "textCard": "Chiedi una ristampa",
           "effectCard": "La tua tessera è troppo consumata",
           "cardPath": "./assets/cards/card_caput_mundi.png",
-          "nextNode": "S15"
+          "nextNode": "C1_36_ristampa"
         }
       ]
     },
     {
-      "id": "S12A",
+      "id": "C1_28_totem",
       "title": "Il totem",
       "location": "biblioteca",
       "theme": "library",
@@ -822,17 +822,17 @@
         "Devi aspettare il momento giusto: che si volti, che squilli il telefono, che qualcuno la chiami."
       ],
       "dice": [
-        { "range": [1, 2], "nextNode": "S12F" },
+        { "range": [1, 2], "nextNode": "C1_32_tina_ti_scopre" },
         {
           "range": [3, 6],
           "text": "Il telefono del banco squilla e Tina si volta per rispondere. È il momento.",
           "continueLabel": "Infila la tessera",
-          "nextNode": "S12B"
+          "nextNode": "C1_29_tessera_patrick_dunn"
         }
       ]
     },
     {
-      "id": "S12B",
+      "id": "C1_29_tessera_patrick_dunn",
       "title": "La tessera di Patrick Dunn",
       "location": "biblioteca",
       "theme": "library",
@@ -853,19 +853,19 @@
           "effectCard": "Sbrigati, prima che Tina riattacchi",
           "cardPath": "./assets/cards/card_inventore.png",
           "requiresFlag": "mano_ferita",
-          "nextNode": "S12C"
+          "nextNode": "C1_30_sangue_tessera"
         },
         {
           "textCard": "Guarda i prestiti",
           "effectCard": "Cosa leggeva Patrick Dunn?",
           "cardPath": "./assets/cards/card_occhio.png",
           "hideIfFlag": "mano_ferita",
-          "nextNode": "S13"
+          "nextNode": "C1_33_prestiti_patrick_dunn"
         }
       ]
     },
     {
-      "id": "S12C",
+      "id": "C1_30_sangue_tessera",
       "title": "Il sangue sulla tessera",
       "location": "biblioteca",
       "theme": "library",
@@ -874,12 +874,12 @@
         "I secondi passano, lenti. Alle tue spalle, Tina parla ancora al telefono."
       ],
       "dice": [
-        { "range": [1, 2], "nextNode": "S12F" },
-        { "range": [3, 6], "nextNode": "S12D" }
+        { "range": [1, 2], "nextNode": "C1_32_tina_ti_scopre" },
+        { "range": [3, 6], "nextNode": "C1_31_ancora_tentativo" }
       ]
     },
     {
-      "id": "S12D",
+      "id": "C1_31_ancora_tentativo",
       "title": "Ancora un tentativo",
       "location": "biblioteca",
       "theme": "library",
@@ -888,12 +888,12 @@
         "La voce di Tina si fa più breve, sta per chiudere la telefonata. Strofini con più forza."
       ],
       "dice": [
-        { "range": [1, 2], "nextNode": "S12F" },
-        { "range": [3, 6], "nextNode": "S13" }
+        { "range": [1, 2], "nextNode": "C1_32_tina_ti_scopre" },
+        { "range": [3, 6], "nextNode": "C1_33_prestiti_patrick_dunn" }
       ]
     },
     {
-      "id": "S12F",
+      "id": "C1_32_tina_ti_scopre",
       "title": "Tina ti scopre",
       "location": "biblioteca",
       "theme": "library",
@@ -917,19 +917,19 @@
           "effectCard": "Quella con la foto e la G",
           "cardPath": "./assets/cards/card_libraio.png",
           "requiresItem": "tessera_g",
-          "nextNode": "S14"
+          "nextNode": "C1_34_prestito_tuo_nome"
         },
         {
           "textCard": "Chiedi una ristampa",
           "effectCard": "La tua tessera è troppo consumata",
           "cardPath": "./assets/cards/card_caput_mundi.png",
           "hideIfFlag": "ristampa",
-          "nextNode": "S15"
+          "nextNode": "C1_36_ristampa"
         }
       ]
     },
     {
-      "id": "S13",
+      "id": "C1_33_prestiti_patrick_dunn",
       "title": "I prestiti di Patrick Dunn",
       "location": "biblioteca",
       "theme": "library",
@@ -951,19 +951,19 @@
           "effectCard": "Quella con la foto e la G",
           "cardPath": "./assets/cards/card_libraio.png",
           "requiresItem": "tessera_g",
-          "nextNode": "S14"
+          "nextNode": "C1_34_prestito_tuo_nome"
         },
         {
           "textCard": "Chiedi una ristampa",
           "effectCard": "La tua tessera è troppo consumata",
           "cardPath": "./assets/cards/card_caput_mundi.png",
           "hideIfFlag": "ristampa",
-          "nextNode": "S15"
+          "nextNode": "C1_36_ristampa"
         }
       ]
     },
     {
-      "id": "S15",
+      "id": "C1_36_ristampa",
       "title": "La ristampa",
       "location": "biblioteca",
       "theme": "library",
@@ -978,7 +978,7 @@
           "effectCard": "Quella con la foto e la G",
           "cardPath": "./assets/cards/card_libraio.png",
           "requiresItem": "tessera_g",
-          "nextNode": "S14"
+          "nextNode": "C1_34_prestito_tuo_nome"
         },
         {
           "textCard": "Prova il totem",
@@ -986,12 +986,12 @@
           "cardPath": "./assets/cards/card_giullare.png",
           "requiresItem": "tessera_dunn",
           "hideIfFlag": "totem_provato",
-          "nextNode": "S12A"
+          "nextNode": "C1_28_totem"
         }
       ]
     },
     {
-      "id": "S14",
+      "id": "C1_34_prestito_tuo_nome",
       "title": "Un prestito a tuo nome",
       "location": "biblioteca",
       "theme": "library",
@@ -1004,17 +1004,17 @@
         "Stai per chiederle come ti chiami, ma ti trattieni. Te la immagini già: «Ma la tessera non è sua? Per caso non ricorda il suo nome?» E poi una telefonata alla sicurezza.",
         "Tina aggrotta la fronte. «Risulta un prestito a suo nome, già restituito. Un libro un po' particolare.» Va allo scaffale e torna con un volume rilegato in pelle. «Vuole consultarlo di nuovo?»"
       ],
-      "nextNode": "S14B",
+      "nextNode": "C1_35_libro_1798",
       "continueLabel": "Apri il libro"
     },
     {
-      "id": "S14B",
+      "id": "C1_35_libro_1798",
       "title": "Il libro del 1798",
       "location": "biblioteca",
       "reveals": "chiesa",
       "theme": "mist",
       "onEnter": { "addNotes": "libro_1798" },
-      "image": { "src": "./assets/img/dipinto_libro_capitolo_1_nodo_S14B.png", "alt": "Autoritratto con G. B., 1798", "after": 5 },
+      "image": { "src": "./assets/img/dipinto_libro_capitolo_1_nodo_35.png", "alt": "Autoritratto con G. B., 1798", "after": 5 },
       "texts": [
         "È un volume esoterico sui patti stretti durante la Rivolta irlandese del 1798. Parla di un pittore, John Moonshine, membro della Society of United Irishmen; le pagine rimandano alla St. Saviour's Church, dove si trova la sua tomba.",
         "E parla di un certo Glen Bootleg. Il diavolo, secondo alcuni; un folletto, secondo altri. Nel '98 alcuni capi della Society andarono a cercarlo a un incrocio, di notte: volevano la vittoria, e strinsero un patto. Persero lo stesso. Glen dà sempre qualcosa di diverso da ciò che la gente vuole. E Moonshine, a leggere tra le righe, lo conosceva bene.",
@@ -1026,18 +1026,18 @@
       ],
       "isEnd": true,
       "endLabel": "Fine Capitolo 1",
-      "nextChapter": { "label": "Procedi", "nextNode": "CAP2" }
+      "nextChapter": { "label": "Procedi", "nextNode": "C2_00_presentazione" }
     },
     {
-      "id": "CAP2",
+      "id": "C2_00_presentazione",
       "title": "Capitolo 2",
       "theme": "mist",
       "chapter": { "number": 2, "title": "Il lato oscuro della Luna", "cardPath": "./assets/cards/card_occhio.png" },
       "continueLabel": "Inizia",
-      "nextNode": "S2_INIZIO"
+      "nextNode": "C2_01_libro_chiuso"
     },
     {
-      "id": "S2_INIZIO",
+      "id": "C2_01_libro_chiuso",
       "title": "Il libro chiuso",
       "location": "biblioteca",
       "reveals": "cimitero",
@@ -1056,11 +1056,11 @@
         "Moonshine, la sua tomba a St. Saviour's, quel sorriso alle sue spalle. Se c'è un filo da seguire, comincia da lì: dalla chiesa, e dal cimitero che le sta accanto.",
         "Ti frughi nelle tasche: cinquanta euro, stropicciati. Il resto, a quanto pare, se l'è preso l'albergo, per una notte che non ricordi."
       ],
-      "nextNode": "S2_STRADE",
+      "nextNode": "C2_02_panchina_parchetto",
       "continueLabel": "Esci dalla biblioteca"
     },
     {
-      "id": "S2_STRADE",
+      "id": "C2_02_panchina_parchetto",
       "title": "La panchina del parchetto",
       "location": "parco",
       "theme": "fog",
@@ -1074,38 +1074,38 @@
           "textCard": "St. Saviour's Church",
           "effectCard": "La chiesa",
           "hideIfFlag": "padre_sean",
-          "nextNode": "S2_SEAN"
+          "nextNode": "C2_03_padre_sean"
         },
         {
           "textCard": "St. Saviour's Church",
           "effectCard": "La chiesa",
           "requiresFlag": "padre_sean",
-          "nextNode": "S2_CHIESA"
+          "nextNode": "C2_04_st_saviour_church"
         },
         {
           "textCard": "Il cimitero",
           "effectCard": "Accanto alla chiesa, da Emoclew Road",
-          "nextNode": "S2_CIMITERO"
+          "nextNode": "C2_05_cimitero_st_saviour"
         },
-        {"textCard": "Arklow Library", "effectCard": "Tina, i libri, la bacheca", "nextNode": "S2_BIBLIOTECA"},
+        {"textCard": "Arklow Library", "effectCard": "Tina, i libri, la bacheca", "nextNode": "C2_06_nuovo_biblioteca"},
         {
           "textCard": "Casa di Denise",
           "effectCard": "Collin Street 6",
           "hideIfFlag": "frammento_patto",
-          "nextNode": "S2_DENISE"
+          "nextNode": "C2_07_nuovo_collin_street"
         },
         {
           "textCard": "L'albergo",
           "effectCard": "Cillian e sua moglie",
           "hideIfFlag": "meringata",
-          "nextNode": "S2_HALL_MOGLIE"
+          "nextNode": "C2_08_scuse_hall"
         },
         {
           "textCard": "Lady Trish D.",
           "effectCard": "3 Griffith Street",
           "requiresFlag": "indirizzo_trish",
           "hideIfFlag": "frammento_colpa",
-          "nextNode": "S2_TRISH"
+          "nextNode": "C2_09_lady_trish"
         },
         {
           "textCard": "La pasticceria",
@@ -1113,12 +1113,12 @@
           "minFlags": {"count": 2, "of": ["meringata", "accordo_trish"]},
           "hideIfItem": "meringata_dolce",
           "hideIfFlag": "dolce_dato",
-          "nextNode": "S2_PASTICCERIA"
+          "nextNode": "C2_10_pasticceria"
         }
       ]
     },
     {
-      "id": "S2_SEAN",
+      "id": "C2_03_padre_sean",
       "title": "Padre Sean",
       "location": "chiesa",
       "theme": "legend",
@@ -1131,11 +1131,11 @@
         "«L'entrata è bloccata da anni: nessuno può entrarci. Se vuole saperne di più, in biblioteca ci sono un sacco di libri sulla chiesa, sulla cripta e sulle tradizioni del posto.»",
         "In un'alcova accanto alla navata, dietro una grata, luccica l'ottone di un grande orologio: quadranti, dischi, simboli che non sai leggere."
       ],
-      "nextNode": "S2_CHIESA",
+      "nextNode": "C2_04_st_saviour_church",
       "continueLabel": "Guardati intorno"
     },
     {
-      "id": "S2_CHIESA",
+      "id": "C2_04_st_saviour_church",
       "title": "St. Saviour's Church",
       "location": "chiesa",
       "theme": "legend",
@@ -1157,7 +1157,7 @@
           "cardPath": "./assets/cards/card_caput_mundi.png",
           "requiresFlag": "tomba_ormonde",
           "hideIfFlag": "sean_chiave",
-          "nextNode": "S2_SEAN_CHIAVE"
+          "nextNode": "C2_11_chiave_scrigno"
         },
         {
           "textCard": "La sagrestia",
@@ -1165,27 +1165,27 @@
           "cardPath": "./assets/cards/card_inventore.png",
           "requiresFlag": "sean_chiave",
           "hideIfItem": "chiave_ormonde",
-          "nextNode": "S2_SAGRESTIA"
+          "nextNode": "C2_12_chiavistello_archivio"
         },
         {
           "textCard": "L'orologio astronomico",
           "effectCard": "Nell'alcova",
           "cardPath": "./assets/cards/card_occhio.png",
           "hideIfFlag": "frammento_caduta",
-          "nextNode": "S2_ALCOVA_INTRO"
+          "nextNode": "C2_13_padre_sean_esce"
         },
         {
           "textCard": "L'orologio astronomico",
           "effectCard": "Nell'alcova",
           "cardPath": "./assets/cards/card_occhio.png",
           "requiresFlag": "frammento_caduta",
-          "nextNode": "S2_ALCOVA"
+          "nextNode": "C2_14_orologio_astronomico"
         },
-        {"textCard": "Esci dalla chiesa", "effectCard": "Torna al parchetto", "nextNode": "S2_STRADE"}
+        {"textCard": "Esci dalla chiesa", "effectCard": "Torna al parchetto", "nextNode": "C2_02_panchina_parchetto"}
       ]
     },
     {
-      "id": "S2_SEAN_CHIAVE",
+      "id": "C2_11_chiave_scrigno",
       "title": "La chiave dello scrigno",
       "location": "chiesa",
       "theme": "legend",
@@ -1195,11 +1195,11 @@
         "«La chiave? Sarà negli archivi, oltre la sagrestia. Un disastro, aprirli: il parroco prima di me ci ha messo un chiavistello, “per sicurezza”. La combinazione cambia ogni volta, e ogni volta devo rimettermi a capirla dalle istruzioni.»",
         "Alza le spalle. «Ma poco male: tanto non viene mai nessuno a cercare qualcosa.»"
       ],
-      "nextNode": "S2_CHIESA",
+      "nextNode": "C2_04_st_saviour_church",
       "continueLabel": "Torna nella navata"
     },
     {
-      "id": "S2_SAGRESTIA",
+      "id": "C2_12_chiavistello_archivio",
       "title": "Il chiavistello dell'archivio",
       "location": "chiesa",
       "theme": "legend",
@@ -1241,12 +1241,12 @@
         "hintAfter": 2,
         "tryLabel": "Gira la maniglia",
         "successText": "Un clic secco, poi il cigolio del chiavistello che si ritira.",
-        "nextNode": "S2_ARCHIVIO",
-        "leave": {"label": "Torna nella navata", "nextNode": "S2_CHIESA"}
+        "nextNode": "C2_27_archivio",
+        "leave": {"label": "Torna nella navata", "nextNode": "C2_04_st_saviour_church"}
       }
     },
     {
-      "id": "S2_ARCHIVIO",
+      "id": "C2_27_archivio",
       "title": "L'archivio",
       "location": "chiesa",
       "theme": "legend",
@@ -1262,11 +1262,11 @@
         "La porta si apre su una stanza stretta, piena di fogli e di registri impolverati.",
         "Appesa a un chiodo c'è una chiave con una targhetta di tessuto. Sopra, a mano: «Ormonde»."
       ],
-      "nextNode": "S2_CHIESA",
+      "nextNode": "C2_04_st_saviour_church",
       "continueLabel": "Prendi la chiave"
     },
     {
-      "id": "S2_ALCOVA_INTRO",
+      "id": "C2_13_padre_sean_esce",
       "title": "Padre Sean esce",
       "location": "chiesa",
       "theme": "legend",
@@ -1274,11 +1274,11 @@
         "Ti avvicini all'alcova. Padre Sean ti raggiunge infilandosi il cappotto. «Devo uscire per delle benedizioni. Si guardi pure intorno, ma non tocchi niente.»",
         "Il portone si richiude alle sue spalle. La chiesa è deserta."
       ],
-      "nextNode": "S2_ALCOVA",
+      "nextNode": "C2_14_orologio_astronomico",
       "continueLabel": "Avvicinati all'orologio"
     },
     {
-      "id": "S2_ALCOVA",
+      "id": "C2_14_orologio_astronomico",
       "title": "L'orologio astronomico",
       "location": "chiesa",
       "theme": "legend",
@@ -1341,12 +1341,12 @@
           "«Un prezzo sempre crescente», dice l'incisione. Ma quanto valeva, a quei tempi, ciascuna di quelle monete?"
         ],
         "successText": "L'ultimo scatto rimbomba nella navata. Sotto il pavimento, una lastra di pietra si muove.",
-        "nextNode": "S2_CRIPTA",
-        "leave": {"label": "Torna nella navata", "nextNode": "S2_CHIESA"}
+        "nextNode": "C2_28_cripta",
+        "leave": {"label": "Torna nella navata", "nextNode": "C2_04_st_saviour_church"}
       }
     },
     {
-      "id": "S2_CRIPTA",
+      "id": "C2_28_cripta",
       "title": "La cripta",
       "location": "chiesa",
       "theme": "mist",
@@ -1361,12 +1361,12 @@
           "effectCard": "Quelli del Maisie Kelly",
           "cardPath": "./assets/cards/card_inventore.png",
           "requiresItem": "fiammiferi",
-          "nextNode": "S2_FIAMMIFERO"
+          "nextNode": "C2_37_fiammifero"
         }
       ]
     },
     {
-      "id": "S2_FIAMMIFERO",
+      "id": "C2_37_fiammifero",
       "title": "Il fiammifero",
       "location": "chiesa",
       "theme": "mist",
@@ -1381,14 +1381,14 @@
           "range": [1, 3],
           "text": "La capocchia sfrigola e si spegne. Ti resta l'ultimo: lo sfreghi piano, trattenendo il fiato. Prende.",
           "removeFromInventory": {"id": "fiammiferi", "quantity": 1},
-          "nextNode": "S2_FINE"
+          "nextNode": "C2_40_impronte"
         },
-        {"range": [4, 6], "text": "La fiamma prende al primo colpo, piccola e tremante.", "nextNode": "S2_FINE"}
+        {"range": [4, 6], "text": "La fiamma prende al primo colpo, piccola e tremante.", "nextNode": "C2_40_impronte"}
       ],
       "continueLabel": "Scendi"
     },
     {
-      "id": "S2_FINE",
+      "id": "C2_40_impronte",
       "title": "Le impronte",
       "location": "chiesa",
       "theme": "mist",
@@ -1401,7 +1401,7 @@
       "endLabel": "Fine Capitolo 2"
     },
     {
-      "id": "S2_CIMITERO",
+      "id": "C2_05_cimitero_st_saviour",
       "title": "Il cimitero di St. Saviour's",
       "location": "cimitero",
       "theme": "fog",
@@ -1414,25 +1414,25 @@
           "textCard": "John Moonshine",
           "effectCard": "Mercurio",
           "cardPath": "./assets/cards/card_occhio.png",
-          "nextNode": "S2_TOMBA_MOONSHINE"
+          "nextNode": "C2_15_tomba_john_moonshine"
         },
         {
           "textCard": "Brian di Ormonde",
           "effectCard": "Il Sole",
           "cardPath": "./assets/cards/card_occhio.png",
-          "nextNode": "S2_TOMBA_ORMONDE"
+          "nextNode": "C2_16_tomba_brian_ormonde"
         },
         {
           "textCard": "Vivienne McRoey",
           "effectCard": "Venere",
           "cardPath": "./assets/cards/card_occhio.png",
-          "nextNode": "S2_TOMBA_MCROEY"
+          "nextNode": "C2_17_tomba_vivienne_mcroey"
         },
-        {"textCard": "Esci dal cimitero", "effectCard": "Torna al parchetto", "nextNode": "S2_STRADE"}
+        {"textCard": "Esci dal cimitero", "effectCard": "Torna al parchetto", "nextNode": "C2_02_panchina_parchetto"}
       ]
     },
     {
-      "id": "S2_TOMBA_MOONSHINE",
+      "id": "C2_15_tomba_john_moonshine",
       "title": "La tomba di John Moonshine",
       "location": "cimitero",
       "theme": "fog",
@@ -1443,16 +1443,16 @@
         "Ti avvicini alla crepa e guardi dentro. Non c'è nessuna bara.",
         "La tomba è vuota. Il corpo di Moonshine non è qui."
       ],
-      "nextNode": "S2_CIMITERO",
+      "nextNode": "C2_05_cimitero_st_saviour",
       "continueLabel": "Torna tra le tombe"
     },
     {
-      "id": "S2_TOMBA_ORMONDE",
+      "id": "C2_16_tomba_brian_ormonde",
       "title": "La tomba di Brian di Ormonde",
       "location": "cimitero",
       "theme": "fog",
       "onEnter": {"setFlags": "tomba_ormonde", "addNotes": "tomba_ormonde"},
-      "image": { "src": "./assets/img/tomba_ormonde_capitolo_2_nodo_S2_TOMBA_ORMONDE.png", "alt": "La tomba di Brian di Ormonde: una croce di pietra con il Sole inciso e un'alcova chiusa da un cancelletto di ferro", "after": 2 },
+      "image": { "src": "./assets/img/tomba_ormonde_capitolo_2_nodo_16.png", "alt": "La tomba di Brian di Ormonde: una croce di pietra con il Sole inciso e un'alcova chiusa da un cancelletto di ferro", "after": 2 },
       "texts": [
         "Brian di Ormonde. Sopra la tomba è inciso il Sole.",
         "La tomba ha una piccola alcova: dentro, uno scrigno di legno, dietro un cancelletto di ferro battuto arrugginito e vetro. Serve una chiave per aprirlo.",
@@ -1469,13 +1469,13 @@
           "cardPath": "./assets/cards/card_inventore.png",
           "requiresItem": "chiave_ormonde",
           "hideIfFlag": "frammento_amore",
-          "nextNode": "S2_LETTERA"
+          "nextNode": "C2_29_lettera_brian"
         },
-        {"textCard": "Torna tra le tombe", "effectCard": "Il cimitero", "nextNode": "S2_CIMITERO"}
+        {"textCard": "Torna tra le tombe", "effectCard": "Il cimitero", "nextNode": "C2_05_cimitero_st_saviour"}
       ]
     },
     {
-      "id": "S2_LETTERA",
+      "id": "C2_29_lettera_brian",
       "title": "La lettera di Brian",
       "location": "cimitero",
       "theme": "fog",
@@ -1485,11 +1485,11 @@
         "Nello scrigno c'è una lettera ingiallita, piegata in quattro. È di Brian, per sua moglie.",
         "«La cena era l'unica cosa che mi allietava su questa terra, Merilline: la preparavi dopo la messa, ai 7 rintocchi meno ¼, ti bastavano 2 penny e nulla più. Ma quella sera andai alla locanda e nulla fu più lo stesso.»"
       ],
-      "nextNode": "S2_CIMITERO",
+      "nextNode": "C2_05_cimitero_st_saviour",
       "continueLabel": "Torna tra le tombe"
     },
     {
-      "id": "S2_TOMBA_MCROEY",
+      "id": "C2_17_tomba_vivienne_mcroey",
       "title": "La tomba di Vivienne McRoey",
       "location": "cimitero",
       "theme": "fog",
@@ -1498,11 +1498,11 @@
         "Vivienne McRoey. Sopra la tomba è inciso il pianeta Venere.",
         "Sulla lapide leggi: «L'amore mi toccò e io non ebbi l'ardore di sopportarlo, scelsi la libertà e fu la mia rovina.»"
       ],
-      "nextNode": "S2_CIMITERO",
+      "nextNode": "C2_05_cimitero_st_saviour",
       "continueLabel": "Torna tra le tombe"
     },
     {
-      "id": "S2_BIBLIOTECA",
+      "id": "C2_06_nuovo_biblioteca",
       "title": "Di nuovo in biblioteca",
       "location": "biblioteca",
       "theme": "library",
@@ -1521,14 +1521,14 @@
           "cardPath": "./assets/cards/card_caput_mundi.png",
           "requiresFlag": "padre_sean",
           "hideIfFlag": "tina_libri",
-          "nextNode": "S2_TINA_LIBRI"
+          "nextNode": "C2_18_tre_libri"
         },
         {
           "textCard": "Riguarda i libri",
           "effectCard": "Quelli che ti ha trovato Tina",
           "cardPath": "./assets/cards/card_libraio.png",
           "requiresFlag": "tina_libri",
-          "nextNode": "S2_LIBRI"
+          "nextNode": "C2_19_libri_tina"
         },
         {
           "textCard": "Guarda la bacheca",
@@ -1536,7 +1536,7 @@
           "cardPath": "./assets/cards/card_occhio.png",
           "requiresFlag": "tina_libri",
           "hideIfFlag": "indirizzo_trish",
-          "nextNode": "S2_BACHECA"
+          "nextNode": "C2_20_bacheca"
         },
         {
           "textCard": "Prova il totem",
@@ -1544,13 +1544,13 @@
           "cardPath": "./assets/cards/card_giullare.png",
           "requiresItem": "tessera_dunn",
           "hideIfFlag": "totem_provato",
-          "nextNode": "S2_TOTEM"
+          "nextNode": "C2_21_totem_nuovo"
         },
-        {"textCard": "Esci dalla biblioteca", "effectCard": "Torna al parchetto", "nextNode": "S2_STRADE"}
+        {"textCard": "Esci dalla biblioteca", "effectCard": "Torna al parchetto", "nextNode": "C2_02_panchina_parchetto"}
       ]
     },
     {
-      "id": "S2_TINA_LIBRI",
+      "id": "C2_18_tre_libri",
       "title": "Tre libri",
       "location": "biblioteca",
       "theme": "library",
@@ -1560,11 +1560,11 @@
         "«Ecco: tre titoli che parlano della cripta e di quel periodo.» Li legge dallo schermo: «Sefer ha-Zohar. Wicklow's bay – Cronache della ribellione del 1798. E Numismatica ai tempi di re Giorgio III.»",
         "«Se poi cerca qualcuno che se ne intende, dia un'occhiata alla bacheca. C'è sempre qualcosa di interessante.»"
       ],
-      "nextNode": "S2_LIBRI",
+      "nextNode": "C2_19_libri_tina",
       "continueLabel": "Guarda i libri"
     },
     {
-      "id": "S2_LIBRI",
+      "id": "C2_19_libri_tina",
       "title": "I libri di Tina",
       "location": "biblioteca",
       "theme": "library",
@@ -1574,25 +1574,25 @@
           "textCard": "Sefer ha-Zohar",
           "effectCard": "Chiedi a Tina",
           "cardPath": "./assets/cards/card_caput_mundi.png",
-          "nextNode": "S2_LIBRO_ZOHAR"
+          "nextNode": "C2_30_zohar"
         },
         {
           "textCard": "Wicklow's bay",
           "effectCard": "Cronache della ribellione del 1798",
           "cardPath": "./assets/cards/card_libraio.png",
-          "nextNode": "S2_LIBRO_WICKLOW"
+          "nextNode": "C2_31_wicklow_bay"
         },
         {
           "textCard": "Numismatica",
           "effectCard": "Ai tempi di re Giorgio III",
           "cardPath": "./assets/cards/card_libraio.png",
-          "nextNode": "S2_LIBRO_NUMISMATICA"
+          "nextNode": "C2_32_numismatica_tempi_re"
         },
-        {"textCard": "Basta libri", "effectCard": "Torna al banco", "nextNode": "S2_BIBLIOTECA"}
+        {"textCard": "Basta libri", "effectCard": "Torna al banco", "nextNode": "C2_06_nuovo_biblioteca"}
       ]
     },
     {
-      "id": "S2_LIBRO_ZOHAR",
+      "id": "C2_30_zohar",
       "title": "Lo Zohar",
       "location": "biblioteca",
       "reveals": "cartomante",
@@ -1609,11 +1609,11 @@
         "«Certo, la D. sta per Dawson. È famosa, qui in giro, anche se Denise non ne parla molto. Erano legate, tempo fa, ma dopo l'incidente…» Tina si interrompe.",
         "Le chiedi quale incidente. «Lei non è di queste parti, vero?» Fa un sorriso amaro e non dice più nulla."
       ],
-      "nextNode": "S2_LIBRI",
+      "nextNode": "C2_19_libri_tina",
       "continueLabel": "Torna ai libri"
     },
     {
-      "id": "S2_LIBRO_WICKLOW",
+      "id": "C2_31_wicklow_bay",
       "title": "Wicklow's bay",
       "location": "biblioteca",
       "theme": "library",
@@ -1623,11 +1623,11 @@
         "Tra i membri della Society c'era un certo John Moonshine, un ritrattista mediocre, che però salì la gerarchia grazie anche all'insolita bravura che sviluppò nella pittura, in modo del tutto improvviso.",
         "La Society era apprezzata dal popolo, ma a poco a poco la fiducia si ridusse: nelle sue cerchie si facevano strani riti misterici, idoli votivi pagani, patti di sangue. E per quanto «eresia» fosse la parola che affiorava sulla bocca di molti, quelle bocche venivano fatte tacere in modi davvero oscuri."
       ],
-      "nextNode": "S2_LIBRI",
+      "nextNode": "C2_19_libri_tina",
       "continueLabel": "Torna ai libri"
     },
     {
-      "id": "S2_LIBRO_NUMISMATICA",
+      "id": "C2_32_numismatica_tempi_re",
       "title": "Numismatica ai tempi di re Giorgio III",
       "location": "biblioteca",
       "theme": "library",
@@ -1637,11 +1637,11 @@
         "«La scala di valori decrescente era principalmente questa: 1 sterlina = 20 scellini = 240 penny = 960 farthing.»",
         "«Avere una sterlina in debito equivaleva ad avere un pegno veramente alto: difficilmente il popolo ne vedeva una con frequenza.»"
       ],
-      "nextNode": "S2_LIBRI",
+      "nextNode": "C2_19_libri_tina",
       "continueLabel": "Torna ai libri"
     },
     {
-      "id": "S2_BACHECA",
+      "id": "C2_20_bacheca",
       "title": "La bacheca",
       "location": "biblioteca",
       "reveals": "cartomante",
@@ -1651,11 +1651,11 @@
         "La bacheca è un mosaico di volantini: lezioni di tin whistle, un gatto smarrito, la sagra del porto.",
         "In un angolo, un cartoncino viola scritto a mano: «Lady Trish D. – Tarocchi e chiromanzia – 3 Griffith Street»."
       ],
-      "nextNode": "S2_BIBLIOTECA",
+      "nextNode": "C2_06_nuovo_biblioteca",
       "continueLabel": "Torna al banco"
     },
     {
-      "id": "S2_TOTEM",
+      "id": "C2_21_totem_nuovo",
       "title": "Il totem, di nuovo",
       "location": "biblioteca",
       "theme": "library",
@@ -1669,17 +1669,17 @@
         "Devi aspettare che Tina si distragga."
       ],
       "dice": [
-        {"range": [1, 2], "nextNode": "S2_TOTEM_KO"},
+        {"range": [1, 2], "nextNode": "C2_33_tina_ti_scopre"},
         {
           "range": [3, 6],
           "text": "Una signora chiede a Tina un libro dallo scaffale più alto, e lei si allontana con la scaletta. È il momento.",
           "continueLabel": "Infila la tessera",
-          "nextNode": "S2_TOTEM_OK"
+          "nextNode": "C2_34_prestiti_patrick_dunn"
         }
       ]
     },
     {
-      "id": "S2_TOTEM_OK",
+      "id": "C2_34_prestiti_patrick_dunn",
       "title": "I prestiti di Patrick Dunn",
       "location": "biblioteca",
       "theme": "library",
@@ -1689,11 +1689,11 @@
         "Un solo prestito, già restituito: «Forky's – Dolci di casa». Il libro è sullo scaffale accanto al totem.",
         "Lo sfogli in fretta: una pagina è piegata all'angolo, sulla meringata al limone."
       ],
-      "nextNode": "S2_BIBLIOTECA",
+      "nextNode": "C2_06_nuovo_biblioteca",
       "continueLabel": "Rimetti a posto il libro"
     },
     {
-      "id": "S2_TOTEM_KO",
+      "id": "C2_33_tina_ti_scopre",
       "title": "Tina ti scopre",
       "location": "biblioteca",
       "theme": "library",
@@ -1703,11 +1703,11 @@
         "Sfila la tessera dal lettore e la legge. Sobbalza. «Patrick Dunn…» La voce le si incrina. «Il signor Dunn è morto. Qualche settimana fa.»",
         "Avevi in tasca la tessera di un morto. Tina se la infila nella tasca del cardigan, senza staccarti gli occhi di dosso. «La restituirò alla famiglia. E se la rivedo armeggiare con le tessere degli altri, chiamo la sicurezza.»"
       ],
-      "nextNode": "S2_STRADE",
+      "nextNode": "C2_02_panchina_parchetto",
       "continueLabel": "Esci, prima che la chiami davvero"
     },
     {
-      "id": "S2_DENISE",
+      "id": "C2_07_nuovo_collin_street",
       "title": "Di nuovo in Collin Street",
       "location": "casa_denise",
       "theme": "street",
@@ -1725,13 +1725,13 @@
           "effectCard": "Qualcosa per il cane",
           "cardPath": "./assets/cards/card_inventore.png",
           "minFlags": {"count": 1, "of": ["zohar", "zohar_denise"]},
-          "nextNode": "S2_DENISE_BIDONE"
+          "nextNode": "C2_22_bidone"
         },
-        {"textCard": "Vattene", "effectCard": "Torna al parchetto", "nextNode": "S2_STRADE"}
+        {"textCard": "Vattene", "effectCard": "Torna al parchetto", "nextNode": "C2_02_panchina_parchetto"}
       ]
     },
     {
-      "id": "S2_DENISE_BIDONE",
+      "id": "C2_22_bidone",
       "title": "Il bidone",
       "location": "casa_denise",
       "theme": "street",
@@ -1747,11 +1747,11 @@
         "Accanto al cancello c'è un bidone dei rifiuti.",
         "Infili il braccio nel secchio: il fetore è nauseabondo, la bile ti risale e un conato ti squassa. Riesci a trovare degli avanzi di pollo: questo potrebbe darti una mano con il cane."
       ],
-      "nextNode": "S2_DENISE_RETRO",
+      "nextNode": "C2_35_cane_zohar",
       "continueLabel": "Vai sul retro"
     },
     {
-      "id": "S2_DENISE_RETRO",
+      "id": "C2_35_cane_zohar",
       "title": "Il cane e lo Zohar",
       "location": "casa_denise",
       "theme": "street",
@@ -1770,11 +1770,11 @@
         "Gli lanci il pollo e lui si avventa sugli avanzi.",
         "Sul tavolo della cucina c'è il libro: «Sefer ha-Zohar – La via attraverso i tarocchi». Lo afferri ed esci, prima che il cane si accanisca di nuovo su di te."
       ],
-      "nextNode": "S2_PATTO",
+      "nextNode": "C2_38_segno_tamburino",
       "continueLabel": "Allontanati e apri il libro"
     },
     {
-      "id": "S2_PATTO",
+      "id": "C2_38_segno_tamburino",
       "title": "Il segno del tamburino",
       "location": "casa_denise",
       "reveals": "cartomante",
@@ -1786,11 +1786,11 @@
         "«I capelli rossi, e un tatuaggio si intravedeva dal petto dell'uomo: un serpente avvolto su se stesso. Aveva visto già quel simbolo sulle carte di una gitana che passava di lì. Il tamburino non poté opporsi, e il “sì” chiuse il contratto.»",
         "Un serpente avvolto su se stesso. Tarocchi, gitane, segni: ti torna in mente la cartomante di cui parlava Cillian. Lady Trish D."
       ],
-      "nextNode": "S2_STRADE",
+      "nextNode": "C2_02_panchina_parchetto",
       "continueLabel": "Torna al parchetto"
     },
     {
-      "id": "S2_HALL_MOGLIE",
+      "id": "C2_08_scuse_hall",
       "title": "Scuse nella hall",
       "location": "albergo",
       "theme": "hotel",
@@ -1804,18 +1804,18 @@
         {
           "range": [1, 3],
           "text": "Il complimento le suona troppo studiato, quasi fuori luogo. Ti guarda di traverso con un mezzo sopracciglio alzato, ma almeno non ti caccia subito via: «Le buone maniere arrivano tardi, qui.»",
-          "nextNode": "S2_HALL_MOGLIE_RISPOSTA"
+          "nextNode": "C2_23_dolce_addolcire"
         },
         {
           "range": [4, 6],
           "text": "La tua pacatezza la spiazza appena. Le spalle le si sciolgono di un millimetro e l'espressione si fa meno rigida: «Beh... almeno hai il pudore di ammetterlo. Non capita spesso.»",
-          "nextNode": "S2_HALL_MOGLIE_RISPOSTA"
+          "nextNode": "C2_23_dolce_addolcire"
         }
       ],
       "continueLabel": "Continua a parlarle"
     },
     {
-      "id": "S2_HALL_MOGLIE_RISPOSTA",
+      "id": "C2_23_dolce_addolcire",
       "title": "Un dolce per addolcire",
       "location": "albergo",
       "reveals": "cartomante",
@@ -1829,11 +1829,11 @@
         "«Stasera vorrei prepararle un dolce», aggiunge. «Una meringata al limone. È il preferito di Lady Trish, e lei accetta volentieri un dolce al posto dei soldi... e a dirla tutta, fa bene anche a me avere qualcosa di dolce tra le mani, invece di questi pensieri.»",
         "Meringata al limone. Un dettaglio semplice, quasi casalingo, che però ti dà finalmente una pista precisa."
       ],
-      "nextNode": "S2_STRADE",
+      "nextNode": "C2_02_panchina_parchetto",
       "continueLabel": "Ringraziala ed esci"
     },
     {
-      "id": "S2_TRISH",
+      "id": "C2_09_lady_trish",
       "title": "Lady Trish D.",
       "location": "cartomante",
       "theme": "legend",
@@ -1854,7 +1854,7 @@
           "effectCard": "Forse è troppo presto",
           "cardPath": "./assets/cards/card_caput_mundi.png",
           "hideIfFlag": "frammento_patto",
-          "nextNode": "S2_TRISH_PRESTO"
+          "nextNode": "C2_24_mano_tarocchi"
         },
         {
           "textCard": "Chiedile del serpente",
@@ -1862,26 +1862,26 @@
           "cardPath": "./assets/cards/card_caput_mundi.png",
           "requiresFlag": "frammento_patto",
           "hideIfFlag": "accordo_trish",
-          "nextNode": "S2_TRISH_PREZZO"
+          "nextNode": "C2_25_prezzo"
         },
         {
           "textCard": "Dalle la meringata",
           "effectCard": "Al limone",
           "cardPath": "./assets/cards/card_inventore.png",
           "requiresItem": "meringata_dolce",
-          "nextNode": "S2_TRISH_DOLCE"
+          "nextNode": "C2_26_meringata"
         },
         {
           "textCard": "Torna più tardi",
           "effectCard": "Ti serve un dolce",
           "requiresFlag": "accordo_trish",
           "hideIfItem": "meringata_dolce",
-          "nextNode": "S2_STRADE"
+          "nextNode": "C2_02_panchina_parchetto"
         }
       ]
     },
     {
-      "id": "S2_TRISH_PRESTO",
+      "id": "C2_24_mano_tarocchi",
       "title": "Mano o tarocchi?",
       "location": "cartomante",
       "theme": "legend",
@@ -1890,11 +1890,11 @@
         "Non sai nemmeno cosa chiederle. Forse prima devo capire cosa sto cercando, pensi.",
         "Ti scusi e te ne vai."
       ],
-      "nextNode": "S2_STRADE",
+      "nextNode": "C2_02_panchina_parchetto",
       "continueLabel": "Torna al parchetto"
     },
     {
-      "id": "S2_TRISH_PREZZO",
+      "id": "C2_25_prezzo",
       "title": "Il prezzo",
       "location": "cartomante",
       "reveals": "pasticceria",
@@ -1920,11 +1920,11 @@
           "requiresFlag": "meringata"
         }
       ],
-      "nextNode": "S2_STRADE",
+      "nextNode": "C2_02_panchina_parchetto",
       "continueLabel": "Esci a cercare un dolce"
     },
     {
-      "id": "S2_PASTICCERIA",
+      "id": "C2_10_pasticceria",
       "title": "La pasticceria",
       "location": "pasticceria",
       "theme": "pub",
@@ -1941,11 +1941,11 @@
         "La pasticceria profuma di burro e di zucchero bruciato.",
         "Una meringata al limone: trenta euro. Te ne restano venti, e la sensazione di aver pagato il biglietto per qualcosa."
       ],
-      "nextNode": "S2_STRADE",
+      "nextNode": "C2_02_panchina_parchetto",
       "continueLabel": "Torna al parchetto"
     },
     {
-      "id": "S2_TRISH_DOLCE",
+      "id": "C2_26_meringata",
       "title": "La meringata",
       "location": "cartomante",
       "theme": "legend",
@@ -1954,18 +1954,18 @@
         "setFlags": "dolce_dato",
         "addNotes": ["calendario_lunare", "cammino_sole"]
       },
-      "image": { "src": "./assets/img/studio_lady_trish_capitolo_2_nodo_S2_TRISH_DOLCE.png", "alt": "Alla parete dello studio: le fasi della luna e il cerchio solare, dall'alba al tramonto", "after": 4 },
+      "image": { "src": "./assets/img/studio_lady_trish_capitolo_2_nodo_26.png", "alt": "Alla parete dello studio: le fasi della luna e il cerchio solare, dall'alba al tramonto", "after": 4 },
       "texts": [
         "Le porgi la scatola. Lady Trish la apre e, per un attimo, resta immobile.",
         "«Meringata al limone», mormora. «Patrick me la faceva la domenica.» Si asciuga gli occhi in fretta e sparisce in cucina a tagliarla.",
         "Resti solo nello studio. Alla parete, un vecchio poster sulle fasi della luna: sotto le fasi principali, i giorni del ciclo. Sotto l'ultimo quarto c'è il 22.",
         "Accanto, un altro poster: il cerchio solare, «dall'alba al tramonto», segnato in quarti. 0 all'alba, 1 al tramonto."
       ],
-      "nextNode": "S2_TRISH_SERPENTE",
+      "nextNode": "C2_36_serpente",
       "continueLabel": "Aspettala"
     },
     {
-      "id": "S2_TRISH_SERPENTE",
+      "id": "C2_36_serpente",
       "title": "Il serpente",
       "location": "cartomante",
       "theme": "legend",
@@ -1975,11 +1975,11 @@
         "«Il serpente è uno dei volti dello Scorpione, il segno dell'arcano XIII, la Morte», dice. «È un segno venefico, oscuro: compare solo quando vengono fatte delle scelte sbagliate che portano a conseguenze terribili. Anche con le migliori intenzioni.»",
         "Con un dito ti disegna sul tavolo il simbolo dello Scorpione. È quel serpente, dice: solo con un altro nome."
       ],
-      "nextNode": "S2_TRISH_PATRICK",
+      "nextNode": "C2_39_patrick",
       "continueLabel": "Chiedile di Patrick"
     },
     {
-      "id": "S2_TRISH_PATRICK",
+      "id": "C2_39_patrick",
       "title": "Patrick",
       "location": "cartomante",
       "theme": "legend",
@@ -1993,19 +1993,19 @@
         {
           "range": [1, 3],
           "text": "Non capisci a cosa si riferisca, e lei non aggiunge altro.",
-          "nextNode": "S2_TRISH_COLPA"
+          "nextNode": "C2_41_storia_tamburino"
         },
         {
           "range": [4, 6],
           "text": "Prima dell'incidente: è di quello che parla, ne sei sicuro. Ma non sai se abbia a che fare con la morte di Patrick.",
           "setFlags": "incidente_intuito",
-          "nextNode": "S2_TRISH_COLPA"
+          "nextNode": "C2_41_storia_tamburino"
         }
       ],
       "continueLabel": "Chiedile del tamburino"
     },
     {
-      "id": "S2_TRISH_COLPA",
+      "id": "C2_41_storia_tamburino",
       "title": "La storia del tamburino",
       "location": "cartomante",
       "theme": "legend",
@@ -2019,11 +2019,11 @@
         "Lady Trish prende un quaderno pieno di appunti per il libro che sta scrivendo, lo sfoglia e legge:",
         "«Mirava l'oceano scuro come pece, mentre il cielo fosco stava rabbuiandosi. Quando al sole restava un quarto del suo cammino, i suoi occhi si chiusero. Era solo un tamburino, pagato a malapena 2 farthing l'ora, nulla più. Ma quando venne svegliato, capì, dall'ira dell'ufficiale, che il suo compito era più alto di quanto pensasse. Alto come il pegno che avrebbe pagato.»"
       ],
-      "nextNode": "S2_TRISH_CONGEDO",
+      "nextNode": "C2_42_va_via",
       "continueLabel": "Continua"
     },
     {
-      "id": "S2_TRISH_CONGEDO",
+      "id": "C2_42_va_via",
       "title": "Va' via",
       "location": "cartomante",
       "theme": "legend",
@@ -2033,7 +2033,7 @@
         "«Sai, è strano che qualcuno venga qui per fare domande del genere. Di solito chiedono come andrà l'amore, la fortuna, i soldi. Non ti chiederò chi sei, perché so che mi mentiresti, lo sento a naso.»",
         "«Ma sembri qualcuno che cerca cose che non dovrebbero essere affar suo, e che si sta mischiando con cose buie, oscure. Se posso darti un consiglio, figliolo, va' via. Questa città è strana, e il mio Patrick lo sapeva: per questo scavava dove non avrebbe dovuto. Detto questo, è meglio che te ne vada.»"
       ],
-      "nextNode": "S2_STRADE",
+      "nextNode": "C2_02_panchina_parchetto",
       "continueLabel": "Vattene"
     }
   ]

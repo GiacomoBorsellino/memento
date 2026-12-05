@@ -1,5 +1,7 @@
 # Grafo del Capitolo 1 — Dall'hotel al cliffhanger su Glen
 
+> **Id dei nodi (6/12/2026)** — In questo file, e in `appunti_memento.docx`, i nodi hanno ancora gli **id vecchi** (`S01`, `S04B`, `S2_TRISH_DOLCE`…). Nel gioco ora seguono la regola `C<capitolo>_<numero>_<testo>` (es. `C1_07_dipinto_moonshine`): la tabella di corrispondenza è **in fondo al file**.
+
 > **Nota (19/11/2026)** — Questa è la bozza di lavoro. La versione giocabile, con i testi rivisti, è in `public/story.json` (controllala con `npm run validate`). Modifiche rispetto alla bozza:
 >
 > - **S02**: vedi la stanza e il cellulare, con solo l'anteprima della notifica di Ellyn; il messaggio completo arriva in **S09**, dopo il PIN.
@@ -150,3 +152,92 @@
 ---
 
 **Fine Capitolo 1**
+
+---
+
+## Corrispondenza degli id (6/12/2026)
+
+Gli id vecchi di questo file e degli appunti, e quelli nuovi del gioco. Numeri: Capitolo 1 nell'ordine della bozza, Capitolo 2 nell'ordine in cui si incontrano i nodi dall'inizio del capitolo; 00 è la presentazione del capitolo.
+
+| Id vecchio | Id nuovo | Titolo |
+| ---------- | -------- | ------ |
+| `CAP1` | `C1_00_presentazione` | Capitolo 1 |
+| `CAP2` | `C2_00_presentazione` | Capitolo 2 |
+| `S01` | `C1_01_risveglio` | Il risveglio |
+| `S02` | `C1_02_stanza_quart_ordine` | La stanza di quart'ordine |
+| `S03` | `C1_03_tasche_giacca` | Le tasche della giacca |
+| `S03B` | `C1_04_ritaglio` | Il ritaglio |
+| `S04` | `C1_05_hall` | La hall |
+| `S04A` | `C1_06_quadro_hall` | Il quadro nella hall |
+| `S04B` | `C1_07_dipinto_moonshine` | Il dipinto di J. Moonshine |
+| `S04C` | `C1_08_nebbia` | Nella nebbia |
+| `S05` | `C1_09_bridge_street_13` | Bridge Street 13: il Maisie Kelly |
+| `S06` | `C1_10_rissa` | La rissa |
+| `S07` | `C1_11_bagno` | Il bagno |
+| `S07B` | `C1_12_tadhg_mcseagull` | Tadhg McSeagull |
+| `S08` | `C1_13_pin_telefono` | Il PIN del telefono |
+| `S08A` | `C1_14_nuovo_pub` | Di nuovo nel pub |
+| `S08B` | `C1_15_liam_nuovo` | Liam, di nuovo |
+| `S08C` | `C1_16_tadhg_nuovo` | Tadhg, di nuovo |
+| `S08D` | `C1_17_pescatore` | Il pescatore |
+| `S09` | `C1_18_sms_ellyn` | Gli SMS di Ellyn |
+| `S09A` | `C1_19_verso_collin_street` | Verso Collin Street |
+| `S10` | `C1_20_collin_street_6` | Collin Street 6 |
+| `S11` | `C1_21_cassetta_lettere` | La cassetta delle lettere |
+| `S11A` | `C1_22_porta_retro` | La porta sul retro |
+| `S11B` | `C1_23_vetro_rotto` | Il vetro rotto |
+| `S11C` | `C1_24_taglio` | Il taglio |
+| `S11D` | `C1_25_cucina` | La cucina |
+| `S11E` | `C1_26_verso_biblioteca` | Verso la biblioteca |
+| `S12` | `C1_27_arklow_library` | Arklow Library |
+| `S12A` | `C1_28_totem` | Il totem |
+| `S12B` | `C1_29_tessera_patrick_dunn` | La tessera di Patrick Dunn |
+| `S12C` | `C1_30_sangue_tessera` | Il sangue sulla tessera |
+| `S12D` | `C1_31_ancora_tentativo` | Ancora un tentativo |
+| `S12F` | `C1_32_tina_ti_scopre` | Tina ti scopre |
+| `S13` | `C1_33_prestiti_patrick_dunn` | I prestiti di Patrick Dunn |
+| `S14` | `C1_34_prestito_tuo_nome` | Un prestito a tuo nome |
+| `S14B` | `C1_35_libro_1798` | Il libro del 1798 |
+| `S15` | `C1_36_ristampa` | La ristampa |
+| `S2_INIZIO` | `C2_01_libro_chiuso` | Il libro chiuso |
+| `S2_STRADE` | `C2_02_panchina_parchetto` | La panchina del parchetto |
+| `S2_SEAN` | `C2_03_padre_sean` | Padre Sean |
+| `S2_CHIESA` | `C2_04_st_saviour_church` | St. Saviour's Church |
+| `S2_CIMITERO` | `C2_05_cimitero_st_saviour` | Il cimitero di St. Saviour's |
+| `S2_BIBLIOTECA` | `C2_06_nuovo_biblioteca` | Di nuovo in biblioteca |
+| `S2_DENISE` | `C2_07_nuovo_collin_street` | Di nuovo in Collin Street |
+| `S2_HALL_MOGLIE` | `C2_08_scuse_hall` | Scuse nella hall |
+| `S2_TRISH` | `C2_09_lady_trish` | Lady Trish D. |
+| `S2_PASTICCERIA` | `C2_10_pasticceria` | La pasticceria |
+| `S2_SEAN_CHIAVE` | `C2_11_chiave_scrigno` | La chiave dello scrigno |
+| `S2_SAGRESTIA` | `C2_12_chiavistello_archivio` | Il chiavistello dell'archivio |
+| `S2_ALCOVA_INTRO` | `C2_13_padre_sean_esce` | Padre Sean esce |
+| `S2_ALCOVA` | `C2_14_orologio_astronomico` | L'orologio astronomico |
+| `S2_TOMBA_MOONSHINE` | `C2_15_tomba_john_moonshine` | La tomba di John Moonshine |
+| `S2_TOMBA_ORMONDE` | `C2_16_tomba_brian_ormonde` | La tomba di Brian di Ormonde |
+| `S2_TOMBA_MCROEY` | `C2_17_tomba_vivienne_mcroey` | La tomba di Vivienne McRoey |
+| `S2_TINA_LIBRI` | `C2_18_tre_libri` | Tre libri |
+| `S2_LIBRI` | `C2_19_libri_tina` | I libri di Tina |
+| `S2_BACHECA` | `C2_20_bacheca` | La bacheca |
+| `S2_TOTEM` | `C2_21_totem_nuovo` | Il totem, di nuovo |
+| `S2_DENISE_BIDONE` | `C2_22_bidone` | Il bidone |
+| `S2_HALL_MOGLIE_RISPOSTA` | `C2_23_dolce_addolcire` | Un dolce per addolcire |
+| `S2_TRISH_PRESTO` | `C2_24_mano_tarocchi` | Mano o tarocchi? |
+| `S2_TRISH_PREZZO` | `C2_25_prezzo` | Il prezzo |
+| `S2_TRISH_DOLCE` | `C2_26_meringata` | La meringata |
+| `S2_ARCHIVIO` | `C2_27_archivio` | L'archivio |
+| `S2_CRIPTA` | `C2_28_cripta` | La cripta |
+| `S2_LETTERA` | `C2_29_lettera_brian` | La lettera di Brian |
+| `S2_LIBRO_ZOHAR` | `C2_30_zohar` | Lo Zohar |
+| `S2_LIBRO_WICKLOW` | `C2_31_wicklow_bay` | Wicklow's bay |
+| `S2_LIBRO_NUMISMATICA` | `C2_32_numismatica_tempi_re` | Numismatica ai tempi di re Giorgio III |
+| `S2_TOTEM_KO` | `C2_33_tina_ti_scopre` | Tina ti scopre |
+| `S2_TOTEM_OK` | `C2_34_prestiti_patrick_dunn` | I prestiti di Patrick Dunn |
+| `S2_DENISE_RETRO` | `C2_35_cane_zohar` | Il cane e lo Zohar |
+| `S2_TRISH_SERPENTE` | `C2_36_serpente` | Il serpente |
+| `S2_FIAMMIFERO` | `C2_37_fiammifero` | Il fiammifero |
+| `S2_PATTO` | `C2_38_segno_tamburino` | Il segno del tamburino |
+| `S2_TRISH_PATRICK` | `C2_39_patrick` | Patrick |
+| `S2_FINE` | `C2_40_impronte` | Le impronte |
+| `S2_TRISH_COLPA` | `C2_41_storia_tamburino` | La storia del tamburino |
+| `S2_TRISH_CONGEDO` | `C2_42_va_via` | Va' via |

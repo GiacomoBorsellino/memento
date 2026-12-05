@@ -3,13 +3,13 @@
 // story.json:
 //   "pin": {
 //     "code": "1948",            digits to enter (length = number of dots)
-//     "nextNode": "S09",         where a correct PIN leads
+//     "nextNode": "C1_18_sms_ellyn",         where a correct PIN leads
 //     "prompt": "...",           optional, shown above the dots
 //     "errorText": "...",        optional, shown after a wrong attempt
 //     "hint": "...",             optional, replaces errorText after `hintAfter` errors
 //     "hintAfter": 3,            (never with the "Suggerimenti" setting off)
 //     "successText": "...",
-//     "leave": { "label": "...", "nextNode": "S08A" }   optional way out
+//     "leave": { "label": "...", "nextNode": "C1_14_nuovo_pub" }   optional way out
 //   }
 // Works with taps and with the physical keyboard (digits, Backspace).
 

@@ -9,6 +9,7 @@ cd code
 npm install
 npm run dev        # dev server con ricaricamento a caldo: http://localhost:5173
 npm run validate   # controlla public/story.json
+npm run nuovo-nodo -- 2 "La tomba di Vivienne"   # aggiunge un nodo con l'id giusto
 npm run lint       # ESLint
 npm test           # test del motore (tests/*.test.js, test runner di Node)
 npm run build      # build di produzione in dist/ (prima: validatore + test)
@@ -17,10 +18,19 @@ npm run preview    # serve dist/ in locale: http://localhost:4173
 
 ## Il ciclo di lavoro sulla storia
 
-1. Modifica `public/story.json`.
+1. Modifica `public/story.json`. Per una scena nuova: `npm run nuovo-nodo -- <capitolo> "<titolo>"` (vedi sotto).
 2. `npm run validate`: deve finire con «✔ Nessun errore».
 3. Con il dev server aperto, `/grafo` → «↻ Ricarica» per vedere il nuovo grafo.
 4. Sul nodo modificato, «▶ Gioca da qui» e poi «Continua» nel gioco.
+
+## Un nodo nuovo
+
+```bash
+npm run nuovo-nodo -- 2 "La tomba di Vivienne McRoey"            # → C2_43_tomba_vivienne_mcroey
+npm run nuovo-nodo -- 2 "La tomba di Vivienne McRoey" --solo-id  # stampa solo l'id
+```
+
+Calcola l'id secondo la regola `C<capitolo>_<numero>_<testo>` (vedi [Il formato della storia](02-storia-json.md#gli-id-dei-nodi)): il primo numero libero del capitolo, le parole del titolo. Poi aggiunge in fondo a `story.json` un nodo da completare (tema, un paragrafo «Da scrivere.», `nextNode` «DA_COMPLETARE»), lasciando il resto del file com'è, con i suoi a capo. Finché non lo completi, il validatore ti dice cosa manca. Le regole stanno in `scripts/node-ids.js`, usato anche dal validatore e provato da `tests/node-ids.test.js`.
 
 ## Il validatore
 
@@ -33,7 +43,7 @@ Esempio di uscita:
 
 ```
 Storia: public\story.json
-  78 nodi · 26291 stati di gioco esplorati · finali raggiungibili: S14B, S2_FINE
+  80 nodi · 26301 stati di gioco esplorati · finali raggiungibili: C1_35_libro_1798, C2_40_impronte
 
 ✔ Nessun errore.
 ```
@@ -42,7 +52,7 @@ Cosa controlla (dettagli in [Il motore](03-motore.md#come-il-validatore-usa-expl
 
 | Tipo | Controlli |
 | ---- | --------- |
-| Errori statici | id duplicati o mancanti, `texts` vuoto, tema sconosciuto, più meccaniche in un nodo, nodo senza uscite, carta senza `textCard`, immagini mancanti, dadi che non coprono 1–6 o si sovrappongono, PIN non numerico, uscite verso nodi inesistenti, condizioni su oggetti che nessun nodo dà, appunti senza `title`/`text`, `addNotes` verso appunti inesistenti |
+| Errori statici | id duplicati, mancanti o fuori schema (`C<capitolo>_<numero>_<testo>`, numero ripetuto nello stesso capitolo), `texts` vuoto, tema sconosciuto, più meccaniche in un nodo, nodo senza uscite, carta senza `textCard`, immagini mancanti, dadi che non coprono 1–6 o si sovrappongono, PIN non numerico, uscite verso nodi inesistenti, condizioni su oggetti che nessun nodo dà, appunti senza `title`/`text`, `addNotes` verso appunti inesistenti |
 | Errori di gioco | vicoli ciechi, trappole (situazioni da cui non si arriva a nessun finale), nodi che in qualche situazione restano senza testo, nessun finale raggiungibile |
 | Avvisi | nodo senza tema o senza luogo, `nextNode` ignorato perché il nodo ha un'altra meccanica, flag usati nelle condizioni ma mai impostati, appunti che nessuna scena fa prendere, nodi irraggiungibili, esplorazione interrotta al limite |
 
@@ -74,7 +84,7 @@ Con `npm run dev` aperto: **http://localhost:5173/grafo**.
 | `components/StoryGraph/graphModel.js` | funzioni pure: categorie, analisi (`explore`), nodi e frecce, disposizione con **dagre** |
 | `components/StoryGraph/StoryGraph.jsx` | disegno con **React Flow** (`@xyflow/react`), nodi e frecce personalizzati, pannello |
 
-dagre dispone i nodi a livelli e calcola anche il **percorso delle frecce** e lo spazio per le etichette; il componente `RoutedEdge` disegna quei percorsi (smussati con curve quadratiche) invece della curva predefinita di React Flow, che sulle frecce all'indietro (per esempio `S08B → S08A`) taglierebbe sopra i nodi. I nodi hanno `width` e `height` dichiarati: senza, la minimappa non li disegna, perché i nodi sono «controllati» e le misure di React Flow non tornano negli oggetti.
+dagre dispone i nodi a livelli e calcola anche il **percorso delle frecce** e lo spazio per le etichette; il componente `RoutedEdge` disegna quei percorsi (smussati con curve quadratiche) invece della curva predefinita di React Flow, che sulle frecce all'indietro (per esempio `C1_15_liam_nuovo → C1_14_nuovo_pub`) taglierebbe sopra i nodi. I nodi hanno `width` e `height` dichiarati: senza, la minimappa non li disegna, perché i nodi sono «controllati» e le misure di React Flow non tornano negli oggetti.
 
 React Flow e dagre sono `devDependencies`: servono solo in sviluppo.
 

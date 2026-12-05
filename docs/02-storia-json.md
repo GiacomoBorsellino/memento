@@ -7,8 +7,8 @@ La storia è un unico file, `code/public/story.json`. Il motore lo legge all'avv
 ```json
 {
   "title": "Memento — Capitolo 1",
-  "start": "CAP1",
-  "nodes": [ { "id": "CAP1", "...": "..." }, { "id": "S01", "...": "..." } ]
+  "start": "C1_00_presentazione",
+  "nodes": [ { "id": "C1_00_presentazione", "...": "..." }, { "id": "C1_01_risveglio", "...": "..." } ]
 }
 ```
 
@@ -24,7 +24,7 @@ La storia è un unico file, `code/public/story.json`. Il motore lo legge all'avv
 
 ```json
 {
-  "id": "S05",
+  "id": "C1_09_bridge_street_13",
   "title": "Bridge Street 13: il Maisie Kelly",
   "theme": "pub",
   "onEnter": { "setFlags": "pub_visitato" },
@@ -35,13 +35,25 @@ La storia è un unico file, `code/public/story.json`. Il motore lo legge all'avv
 
 | Campo | Obbligatorio | Significato |
 | ----- | ------------ | ----------- |
-| `id` | sì | Identificatore testuale unico (`"S01"`, `"S08A"`). I salvataggi puntano a questo |
+| `id` | sì | Identificatore unico secondo la regola qui sotto (`"C1_01_risveglio"`, `"C1_14_nuovo_pub"`). I salvataggi puntano a questo |
 | `title` | no | Nome della scena: non compare nel gioco, ma nel grafo e nei messaggi del validatore |
 | `theme` | consigliato | Atmosfera: colori dello sfondo e musica (vedi [Temi](#temi)) |
 | `texts` | sì (tranne la [presentazione del capitolo](#presentazione-del-capitolo)) | Paragrafi mostrati uno alla volta; il primo ha il capolettera. Ogni paragrafo è una stringa o un **testo condizionato** (vedi sotto) |
 | `onEnter` | no | Effetti applicati appena si entra nel nodo (vedi [Effetti](#effetti)) |
 | `image` | no | Un'immagine della scena, in sovraimpressione (vedi [Immagine della scena](#immagine-della-scena)) |
 | una meccanica | sì | Esattamente **una** tra `cards`, `dice`, `pin`, `dial`, `astroClock`, `nextNode` (anche con `chapter`), `isEnd` |
+
+### Gli id dei nodi
+
+Regola dell'autore (6/12/2026): **`C<capitolo>_<numero>_<testo>`**, per esempio `C1_07_dipinto_moonshine`.
+
+- **capitolo**: il capitolo a cui appartiene il nodo.
+- **numero**: un contatore per capitolo, di almeno due cifre, **mai riusato**. Dice in che ordine i nodi sono stati creati, non dove stanno nella storia: una scena aggiunta dopo prende il numero libero successivo anche se nella storia sta fra due scene più vecchie. `00` è la presentazione del capitolo.
+- **testo**: le parole del titolo, in minuscolo, senza accenti né articoli, unite da `_`.
+
+Per crearne uno: `npm run nuovo-nodo -- <capitolo> "<titolo>"` (vedi [Strumenti](07-strumenti.md#un-nodo-nuovo)). Il validatore rifiuta gli id fuori schema e i numeri ripetuti nello stesso capitolo. Le immagini delle scene usano capitolo e numero del nodo (vedi [Immagine della scena](#immagine-della-scena)).
+
+Fino al 6/12/2026 gli id erano `S01`…`S15` (Capitolo 1, dalla bozza) e `S2_…` (Capitolo 2). La corrispondenza è in fondo a `code/graph.md`.
 
 ### Testi condizionati
 
@@ -59,10 +71,10 @@ I paragrafi visibili si decidono **all'arrivo nel nodo**, con lo stato di quel m
 
 ### Immagine della scena
 
-**Una sola immagine per nodo** (regola dell'autore): se una scena mostra più cose, si uniscono in un'unica immagine, come i due poster dello studio di Lady Trish in `S2_TRISH_DOLCE`. Compare in sovraimpressione dopo il paragrafo numero `after` (se manca, dopo l'ultimo, prima delle scelte):
+**Una sola immagine per nodo** (regola dell'autore): se una scena mostra più cose, si uniscono in un'unica immagine, come i due poster dello studio di Lady Trish in `C2_26_meringata`. Compare in sovraimpressione dopo il paragrafo numero `after` (se manca, dopo l'ultimo, prima delle scelte):
 
 ```json
-"image": { "src": "./assets/img/dipinto_libro_capitolo_1_nodo_S14B.png", "alt": "Autoritratto con G. B., 1798", "after": 5 }
+"image": { "src": "./assets/img/dipinto_libro_capitolo_1_nodo_35.png", "alt": "Autoritratto con G. B., 1798", "after": 5 }
 ```
 
 Un elenco di immagini è un errore del validatore.
@@ -70,7 +82,7 @@ Un elenco di immagini è un errore del validatore.
 - Mostrato il paragrafo `after`, una pausa di 1,6 s per leggerlo, poi l'immagine sale in dissolvenza su un velo scuro; **i testi aspettano** finché non la si chiude (tocco, clic, Esc o «Tocca per chiudere»).
 - Chiusa, resta tra i testi come **miniatura**, sotto il suo paragrafo: toccandola si riapre.
 - `alt` descrive l'immagine per i lettori di schermo.
-- File in `public/assets/img/`, nome **`<titolo>_capitolo_<N>_nodo_<id del nodo>`**. Il validatore controlla che il file esista e che `after` sia un paragrafo del nodo; se il nome non segue la regola dà un avviso.
+- File in `public/assets/img/`, nome **`<titolo>_capitolo_<capitolo>_nodo_<numero>`**, con capitolo e numero del nodo (per `C1_35_libro_1798`: `dipinto_libro_capitolo_1_nodo_35.png`). Il validatore controlla che il file esista e che `after` sia un paragrafo del nodo; se il nome non segue la regola dà un avviso.
 
 Se per errore un nodo ha più meccaniche, vale quest'ordine: `isEnd` → `cards` → `dice` → `pin` → `dial` → `astroClock` → `nextNode`. Il validatore lo segnala comunque come errore.
 
@@ -86,13 +98,13 @@ Il giocatore sceglie una carta dal ventaglio.
     "textCard": "Parla con Liam",
     "effectCard": "Cosa è successo ieri sera?",
     "cardPath": "./assets/cards/card_caput_mundi.png",
-    "nextNode": "S06"
+    "nextNode": "C1_10_rissa"
   },
   {
     "textCard": "Sblocca il cellulare",
     "effectCard": "Quattro cifre",
     "requiresItem": "tessera_g",
-    "nextNode": "S08"
+    "nextNode": "C1_13_pin_telefono"
   }
 ]
 ```
@@ -122,8 +134,8 @@ Il giocatore lancia un d6; il risultato sceglie la regola.
 
 ```json
 "dice": [
-  { "range": [1, 3], "text": "Ti liquida senza aggiungere altro.", "nextNode": "S07" },
-  { "range": [4, 6], "text": "Cogli un dettaglio...", "nextNode": "S07" }
+  { "range": [1, 3], "text": "Ti liquida senza aggiungere altro.", "nextNode": "C1_11_bagno" },
+  { "range": [4, 6], "text": "Cogli un dettaglio...", "nextNode": "C1_11_bagno" }
 ],
 "continueLabel": "Vai a pulire il bagno"
 ```
@@ -142,13 +154,13 @@ Un tastierino numerico (anche da tastiera fisica).
 ```json
 "pin": {
   "code": "1234",
-  "nextNode": "S09",
+  "nextNode": "C1_18_sms_ellyn",
   "prompt": "Inserisci il PIN",
   "errorText": "Non si sblocca.",
   "hint": "Un suggerimento che non dà la soluzione",
   "hintAfter": 3,
   "successText": "Sbloccato",
-  "leave": { "label": "Rimetti via il telefono", "nextNode": "S08A" }
+  "leave": { "label": "Rimetti via il telefono", "nextNode": "C1_14_nuovo_pub" }
 }
 ```
 
@@ -182,8 +194,8 @@ Il chiavistello dell'archivio nella sagrestia (Capitolo 2): un quadrante numerat
   "hintAfter": 2,
   "tryLabel": "Gira la maniglia",
   "successText": "Un clic secco…",
-  "nextNode": "S2_ARCHIVIO",
-  "leave": { "label": "Torna in strada", "nextNode": "S2_STRADE" }
+  "nextNode": "C2_27_archivio",
+  "leave": { "label": "Torna in strada", "nextNode": "C2_02_panchina_parchetto" }
 }
 ```
 
@@ -219,8 +231,8 @@ L'orologio che apre la cripta (Capitolo 2): alcuni **dischi**, ciascuno con una 
   "hintAfter": 2,
   "hints": ["…", "…", "…"],
   "successText": "L'ultimo scatto rimbomba nella navata…",
-  "nextNode": "S2_CRIPTA",
-  "leave": { "label": "Allontanati dall'orologio", "nextNode": "S2_STRADE" }
+  "nextNode": "C2_28_cripta",
+  "leave": { "label": "Allontanati dall'orologio", "nextNode": "C2_02_panchina_parchetto" }
 }
 ```
 
@@ -240,7 +252,7 @@ Il validatore controlla che la soluzione usi dischi esistenti, ciascuno una volt
 Un solo pulsante.
 
 ```json
-{ "id": "S09", "texts": ["..."], "nextNode": "S10", "continueLabel": "Vai in Collin Street 6" }
+{ "id": "C1_18_sms_ellyn", "texts": ["..."], "nextNode": "C1_20_collin_street_6", "continueLabel": "Vai in Collin Street 6" }
 ```
 
 Con `"autoAdvance": true` il nodo passa avanti da solo dopo l'ultimo testo, senza pulsante.
@@ -248,7 +260,7 @@ Con `"autoAdvance": true` il nodo passa avanti da solo dopo l'ultimo testo, senz
 ### Fine
 
 ```json
-{ "id": "S14B", "texts": ["..."], "isEnd": true, "endLabel": "Fine Capitolo 1" }
+{ "id": "C1_35_libro_1798", "texts": ["..."], "isEnd": true, "endLabel": "Fine Capitolo 1" }
 ```
 
 Mostra la scritta `endLabel` (predefinita «Fine Capitolo») e il pulsante per il menu.
@@ -256,20 +268,20 @@ Mostra la scritta `endLabel` (predefinita «Fine Capitolo») e il pulsante per i
 Se la storia prosegue, `nextChapter` mette al posto del pulsante per il menu **un solo pulsante, «Procedi»** (`label`, predefinito «Procedi»), che porta alla presentazione del capitolo successivo; il menu principale resta raggiungibile dal menu laterale. Inventario e flag passano al nuovo capitolo così come sono (fiammiferi, `meringata`, `totem_fallito`…):
 
 ```json
-{ "id": "S14B", "texts": ["..."], "isEnd": true, "endLabel": "Fine Capitolo 1",
-  "nextChapter": { "label": "Procedi", "nextNode": "CAP2" } }
+{ "id": "C1_35_libro_1798", "texts": ["..."], "isEnd": true, "endLabel": "Fine Capitolo 1",
+  "nextChapter": { "label": "Procedi", "nextNode": "C2_00_presentazione" } }
 ```
 
-Per il validatore il nodo resta un finale (il Capitolo 1 si può finire), ma l'esplorazione prosegue nel capitolo successivo. L'ultimo capitolo scritto (oggi `S2_FINE`) non ha `nextChapter` e mostra «Menu Principale».
+Per il validatore il nodo resta un finale (il Capitolo 1 si può finire), ma l'esplorazione prosegue nel capitolo successivo. L'ultimo capitolo scritto (oggi `C2_40_impronte`) non ha `nextChapter` e mostra «Menu Principale».
 
 ### Presentazione del capitolo
 
 All'inizio di ogni capitolo: uno sotto l'altro e uno dopo l'altro compaiono «Capitolo N», il sottotitolo tra virgolette e la carta del capitolo in dissolvenza; poi il pulsante (`continueLabel`, predefinito «Inizia») porta alla prima scena (`nextNode`). Niente `texts`, niente `location` (sulla mappa resta il luogo precedente).
 
 ```json
-{ "id": "CAP2", "title": "Capitolo 2", "theme": "mist",
+{ "id": "C2_00_presentazione", "title": "Capitolo 2", "theme": "mist",
   "chapter": { "number": 2, "title": "Il lato oscuro della Luna", "cardPath": "./assets/cards/card_occhio.png" },
-  "continueLabel": "Inizia", "nextNode": "S2_INIZIO" }
+  "continueLabel": "Inizia", "nextNode": "C2_01_libro_chiuso" }
 ```
 
 | Campo di `chapter` | Obbligatorio | Significato |
@@ -278,7 +290,7 @@ All'inizio di ogni capitolo: uno sotto l'altro e uno dopo l'altro compaiono «Ca
 | `title` | no | Il sottotitolo, mostrato tra virgolette |
 | `cardPath` | no | La carta che compare in dissolvenza |
 
-Il Capitolo 1 parte da `CAP1`, che è lo `start` della storia; `S14B` porta a `CAP2`, che porta a `S2_INIZIO`. Il validatore controlla il numero, l'immagine e che ci sia `nextNode`.
+Il Capitolo 1 parte da `C1_00_presentazione`, che è lo `start` della storia; `C1_35_libro_1798` porta a `C2_00_presentazione`, che porta a `C2_01_libro_chiuso`. Il validatore controlla il numero, l'immagine e che ci sia `nextNode`.
 
 ## Effetti
 
@@ -323,9 +335,9 @@ Si possono combinare: devono valere tutte. `minFlags` serve a misurare i progres
 
 ### Schemi utili (dal Capitolo 1)
 
-- **Una scena visitabile una volta sola**: la scena imposta un flag in `onEnter`, la carta che ci porta ha `hideIfFlag` sullo stesso flag (`S08B`, `S08C`, `S08D` con `liam_bis`, `tadhg_bis`, `ubriaco`).
-- **Due scene in ordine libero, entrambe obbligatorie**: dal pub si può andare prima da Liam o prima da Tadhg. In `S07` la carta per Tadhg ha `hideIfFlag: "tadhg"` e quella per il telefono `requiresFlag: "tadhg"`; in `S07B` la carta per Liam ha `hideIfItem: "tessera_g"` e quella per il telefono `requiresItem: "tessera_g"`. Così il telefono compare solo dopo aver fatto entrambe le cose.
-- **Un luogo da cui si esce e si rientra**: `S08A` è un nodo «snodo» con più carte che riportano a sé stesso o al PIN.
+- **Una scena visitabile una volta sola**: la scena imposta un flag in `onEnter`, la carta che ci porta ha `hideIfFlag` sullo stesso flag (`C1_15_liam_nuovo`, `C1_16_tadhg_nuovo`, `C1_17_pescatore` con `liam_bis`, `tadhg_bis`, `ubriaco`).
+- **Due scene in ordine libero, entrambe obbligatorie**: dal pub si può andare prima da Liam o prima da Tadhg. In `C1_11_bagno` la carta per Tadhg ha `hideIfFlag: "tadhg"` e quella per il telefono `requiresFlag: "tadhg"`; in `C1_12_tadhg_mcseagull` la carta per Liam ha `hideIfItem: "tessera_g"` e quella per il telefono `requiresItem: "tessera_g"`. Così il telefono compare solo dopo aver fatto entrambe le cose.
+- **Un luogo da cui si esce e si rientra**: `C1_14_nuovo_pub` è un nodo «snodo» con più carte che riportano a sé stesso o al PIN.
 
 ## Gli appunti
 

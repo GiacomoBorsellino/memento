@@ -25,7 +25,7 @@ Altri compiti:
 - **tema**: quando cambia il tema del nodo, avvisa `App` (sfondo) e chiama `playMusic`;
 - **scorrimento**: su schermi piccoli testi e scelte superano l'altezza dello schermo; la schermata scorre e segue automaticamente l'ultimo elemento comparso (`scrollTo` con `behavior: "smooth"`);
 - **menu laterale** (pulsante in alto a destra) e **inventario** (pulsante in basso a destra);
-- **indicatore del nodo** in basso a sinistra (`§S08`), utile per orientarsi durante i test;
+- **indicatore del nodo** in basso a sinistra (`§C1_13_pin_telefono`), utile per orientarsi durante i test;
 - **riavvio del capitolo** dal menu laterale: azzera stato, interfaccia e autosave.
 
 Piccoli componenti interni: `EndCard` (fine capitolo: «Procedi» se la storia prosegue, altrimenti «Menu Principale»), `Clue` (riquadro «Indizio» dopo un dado), `ContinueBtn`.

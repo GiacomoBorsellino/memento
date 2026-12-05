@@ -20,7 +20,7 @@ Per una PWA o un'app Capacitor, IndexedDB è lo standard per i dati offline.
 origine (es. https://mementotest.netlify.app)
 └── database "memento-db" (versione 3)
     ├── object store "saves" (keyPath: "slot")      ≈ una tabella
-    │   ├── record { slot: "autosave", nodeId: "S08", inventory: [...], flags: [...], timestamp }
+    │   ├── record { slot: "autosave", nodeId: "C1_13_pin_telefono", inventory: [...], flags: [...], timestamp }
     │   └── record { slot: "slot-1", ... }  (slot manuali: "slot-1", "slot-2", "slot-3")
     └── object store "settings" (nessuna keyPath)
         └── chiave "utente" → { volume: 70, sfx: true, textSpeed: 1, hints: true }
@@ -39,7 +39,7 @@ Siccome tutto è a eventi, `db.js` avvolge ogni operazione in una `Promise`: il 
 | Versione | Record | Note |
 | -------- | ------ | ---- |
 | v1 | `saves`: `{ slot, nodeIdx: number, inventory, timestamp }` | il nodo era la posizione nell'array della vecchia storia demo |
-| v2 | `saves`: `{ slot, nodeId: string, inventory, flags: string[], timestamp }` | nodi indirizzati per id (`"S01"`), aggiunti i flag |
+| v2 | `saves`: `{ slot, nodeId: string, inventory, flags: string[], timestamp }` | nodi indirizzati per id (`"C1_01_risveglio"`), aggiunti i flag |
 | **v3** | + `settings`: `{ volume, sfx, textSpeed }` sotto la chiave `"utente"` | impostazioni salvate (29/11/2026) |
 
 Nello store `saves` ci sono l'`"autosave"`, scritto a ogni cambio di scena, e fino a tre **slot manuali** (`"slot-1"`…`"slot-3"`). Gli slot non hanno richiesto una nuova versione: sono semplicemente altri record nello stesso store, con un nome di slot diverso. **Una nuova versione serve solo quando cambia la struttura** (store, indici), non quando si aggiungono record o campi.

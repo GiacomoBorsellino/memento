@@ -28,6 +28,7 @@ import {
   HEARD,
 } from "../src/engine.js";
 import { THEMES } from "../src/components/Background/themes.js";
+import { parseNodeId } from "./node-ids.js";
 
 const MAX_STATES = 50000;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -125,6 +126,20 @@ function checkItems(where, source) {
   }
 }
 
+// Node ids: C<chapter>_<number>_<text> (scripts/node-ids.js), each number
+// used once per chapter. New nodes: npm run nuovo-nodo -- <chapter> "<title>"
+const numbersUsed = new Map(); // "C1_07" → id
+for (const id of story.nodes.keys()) {
+  const parts = parseNodeId(id);
+  if (!parts) {
+    errors.push(`[${id}] id fuori schema: serve C<capitolo>_<numero>_<testo>, es. C1_07_dipinto_moonshine (npm run nuovo-nodo)`);
+    continue;
+  }
+  const key = `C${parts.chapter}_${parts.number}`;
+  if (numbersUsed.has(key)) errors.push(`[${id}] il numero ${parts.number} del capitolo ${parts.chapter} è già di ${numbersUsed.get(key)}`);
+  else numbersUsed.set(key, id);
+}
+
 for (const node of story.nodes.values()) {
   const where = `[${node.id}]`;
   const kind = nodeKind(node);
@@ -177,9 +192,12 @@ for (const node of story.nodes.values()) {
     if (!img.src) errors.push(`${where} image: manca "src"`);
     else {
       if (!publicAsset(img.src)) errors.push(`${where} image: file mancante: ${img.src}`);
+      // <title>_capitolo_<chapter>_nodo_<number>, with the node's own numbers
       const base = path.basename(img.src, path.extname(img.src));
-      if (!new RegExp(`_capitolo_\\d+_nodo_${node.id}$`).test(base)) {
-        warnings.push(`${where} image: il nome "${base}" non segue la regola <titolo>_capitolo_<N>_nodo_${node.id}`);
+      const parts = parseNodeId(node.id);
+      const suffix = parts && `_capitolo_${parts.chapter}_nodo_${String(parts.number).padStart(2, "0")}`;
+      if (parts && !base.endsWith(suffix)) {
+        warnings.push(`${where} image: il nome "${base}" non segue la regola <titolo>${suffix}`);
       }
     }
     const count = node.texts?.length ?? 0;

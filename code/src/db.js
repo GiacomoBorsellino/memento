@@ -15,7 +15,7 @@
 //   v1  saves: { slot, nodeIdx: number, inventory, timestamp }
 //       nodeIdx was the node's position in the story array.
 //   v2  saves: { slot, nodeId: string, inventory, flags: string[], timestamp }
-//       nodes are addressed by id ("S01"); flags added.
+//       nodes are addressed by id ("C1_01_risveglio"); flags added.
 //   v3  + settings: { volume, sfx, textSpeed } under the key "utente".
 //       Manual save slots need no schema change: they are just more records
 //       in "saves" with a different slot name.
