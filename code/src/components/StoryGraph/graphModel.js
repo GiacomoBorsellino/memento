@@ -26,6 +26,7 @@ export const MECHANICS = {
   dial: { icon: "🗝", label: "chiavistello" },
   astro: { icon: "✴", label: "orologio astronomico" },
   continue: { icon: "¶", label: "testo" },
+  chapter: { icon: "Ⅰ", label: "presentazione del capitolo" },
   end: { icon: "⚑", label: "finale" },
   none: { icon: "⚠", label: "nessuna uscita" },
 };
@@ -38,7 +39,8 @@ const toArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const shorten = (s) => (s.length > LABEL_MAX ? `${s.slice(0, LABEL_MAX - 1)}…` : s);
 
 export function category(node, story) {
-  if (node.id === story.start || node.isEnd) return "bound";
+  // chapter openings count as beginnings
+  if (node.id === story.start || node.isEnd || node.chapter) return "bound";
   switch (nodeKind(node)) {
     case "cards":
       return "cards";

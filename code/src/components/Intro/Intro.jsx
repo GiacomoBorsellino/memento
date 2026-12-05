@@ -1,6 +1,7 @@
 // Intro/Intro.jsx — Opening sequence shown when the app starts:
 //   1. the Dedalo's Games labyrinth and name;
-//   2. the arcana, stacked, fanning open like a hand of tarot cards;
+//   2. the arcana, stacked, fanning open like a hand of tarot cards,
+//      with "Presenta" appearing beneath them;
 //   3. the black veil lifts on the title screen (App shows TitleScreen).
 // A click, a tap or any key skips it. Silent on purpose: browsers keep audio
 // locked until the first interaction, and the music belongs to the game.
@@ -62,16 +63,19 @@ export default function Intro({ onDone }) {
       )}
 
       {phase === "cards" && (
-        <div className="intro__fan" aria-hidden="true">
-          {CARDS.map((c, i) => (
-            <img
-              key={c.file}
-              className="intro__card"
-              src={`${BASE}assets/cards/${c.file}`}
-              alt=""
-              style={{ "--i": i - (CARDS.length - 1) / 2 }}
-            />
-          ))}
+        <div className="intro__stage">
+          <div className="intro__fan" aria-hidden="true">
+            {CARDS.map((c, i) => (
+              <img
+                key={c.file}
+                className="intro__card"
+                src={`${BASE}assets/cards/${c.file}`}
+                alt=""
+                style={{ "--i": i - (CARDS.length - 1) / 2 }}
+              />
+            ))}
+          </div>
+          <p className="intro__presents">Presenta</p>
         </div>
       )}
 

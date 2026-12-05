@@ -70,16 +70,41 @@
   100%    { opacity: 1; letter-spacing: 0.5em; }
 }
 
-/* ── 2. The cards fan open ── */
+/* ── 2. The cards fan open, "Presenta" beneath them ── */
 
-.intro__fan {
+/* Cards and caption leave together */
+.intro__stage {
   /* on a 390px phone: 80px cards, 46px apart → the fan stays inside */
   --card-w: clamp(80px, 19vw, 170px);
   --step: calc(var(--card-w) * 0.58);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: introFanOut 0.9s ease-in 3.1s both;
+}
+
+.intro__fan {
   position: relative;
   width: var(--card-w);
   aspect-ratio: 549 / 856;
-  animation: introFanOut 0.9s ease-in 3.1s both;
+}
+
+/* Once the fan is open. The margin clears the lower corners of the outer
+   cards, which the rotation pushes down. */
+.intro__presents {
+  margin: calc(var(--card-w) * 0.25 + 28px) 0 0;
+  color: #b8a77f;
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-style: italic;
+  font-size: clamp(15px, 3.8vw, 20px);
+  letter-spacing: 0.35em;
+  padding-left: 0.35em; /* keeps it centred, as for the studio name */
+  animation: introPresents 1s ease 1.7s both;
+}
+
+@keyframes introPresents {
+  from { opacity: 0; letter-spacing: 0.6em; }
+  to   { opacity: 1; letter-spacing: 0.35em; }
 }
 
 .intro__card {
@@ -147,8 +172,12 @@
     animation: introFade 0.8s ease both;
   }
 
-  .intro__fan {
+  .intro__stage {
     animation: introFade 0.9s ease 3.1s reverse both;
+  }
+
+  .intro__presents {
+    animation: introFade 1s ease 0.9s both;
   }
 }
 

@@ -28,7 +28,15 @@ Altri compiti:
 - **indicatore del nodo** in basso a sinistra (`§S08`), utile per orientarsi durante i test;
 - **riavvio del capitolo** dal menu laterale: azzera stato, interfaccia e autosave.
 
-Piccoli componenti interni: `EndCard` (fine capitolo), `Clue` (riquadro «Indizio» dopo un dado), `ContinueBtn`.
+Piccoli componenti interni: `EndCard` (fine capitolo: «Procedi» se la storia prosegue, altrimenti «Menu Principale»), `Clue` (riquadro «Indizio» dopo un dado), `ContinueBtn`.
+
+### `NodeImage`: l'immagine della scena
+
+`NodeImageOverlay` (immagine su velo scuro, `role="dialog"`, si chiude con tocco, clic o Esc) e `NodeImageThumb` (miniatura sotto il paragrafo, la riapre). `GameScreen` tiene `imageState` (`none` → `open` → `seen`, azzerato a ogni nodo): quando il paragrafo `after` è comparso aspetta `IMAGE_PAUSE_MS` (1,6 s) e apre l'immagine; nel frattempo e finché è aperta la comparsa dei testi è sospesa. L'immagine si scarica all'ingresso nel nodo, così è pronta. Con «riduci movimento» solo dissolvenza.
+
+### `ChapterTitle`: la presentazione del capitolo
+
+Sui nodi con `chapter` prende il posto di testi e scelte: «Capitolo N» in gotico oro (0,3 s), il sottotitolo in corsivo tra virgolette (1,5 s), la carta in dissolvenza (2,7 s), infine il pulsante «Inizia ›» (4,4 s; prima è nascosto con `visibility`, così non si clicca alla cieca). Cambia solo l'opacità, quindi va bene anche con «riduci movimento». I tempi sono in `ChapterTitle.css`.
 
 ## Le meccaniche
 
@@ -106,7 +114,7 @@ Un pulsante 🗺️ a sinistra dello zaino apre la mappa di Arklow a tutto scher
 
 | Componente | Contenuto |
 | ---------- | --------- |
-| `Intro` | All'avvio: il labirinto di Dedalo's Games (`public/assets/logo.png`) che ruota piano al suo posto, il nome che compare con le lettere che si stringono; poi i cinque arcani impilati che si aprono a ventaglio in ordine di numero (II, III, V, VI, VII) e un velo nero che si alza sul menu. Circa 7,4 s (`LOGO_MS` + `CARDS_MS`); si salta con un clic, un tasto o «Salta ›». Muta di proposito: il browser blocca l'audio fino al primo gesto. Con «riduci movimento» solo dissolvenze. `?nointro` nell'indirizzo la salta (lo usano il grafo e i test nel browser) |
+| `Intro` | All'avvio: il labirinto di Dedalo's Games (`public/assets/logo.png`) che ruota piano al suo posto, il nome che compare con le lettere che si stringono; poi i cinque arcani impilati che si aprono a ventaglio in ordine di numero (II, III, V, VI, VII), con la scritta «Presenta» che compare sotto, e un velo nero che si alza sul menu. Circa 7,4 s (`LOGO_MS` + `CARDS_MS`); si salta con un clic, un tasto o «Salta ›». Muta di proposito: il browser blocca l'audio fino al primo gesto. Con «riduci movimento» solo dissolvenze. `?nointro` nell'indirizzo la salta (lo usano il grafo e i test nel browser) |
 | `TitleScreen` | «MEMENTO» in gotico, sottotitolo «I DIAVOLI DI ARKLOW», voci del menu che compaiono una dopo l'altra |
 | `SettingsScreen` | volume della musica (0–100), effetti sonori sì/no, velocità del testo. «Salva» le passa ad `App`; «Annulla» le scarta |
 | `CreditsScreen` | autori, tecnologie, font |

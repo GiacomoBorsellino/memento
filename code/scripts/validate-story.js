@@ -129,7 +129,16 @@ for (const node of story.nodes.values()) {
   const where = `[${node.id}]`;
   const kind = nodeKind(node);
 
-  if (!Array.isArray(node.texts) || node.texts.length === 0) {
+  if (node.chapter) {
+    // Chapter opening: "Capitolo N", subtitle, card; no paragraphs needed
+    const ch = node.chapter;
+    if (!Number.isInteger(ch.number) || ch.number < 1) {
+      errors.push(`${where} chapter: "number" deve essere un intero da 1 in su`);
+    }
+    if (ch.cardPath && !publicAsset(ch.cardPath)) errors.push(`${where} chapter: immagine carta mancante: ${ch.cardPath}`);
+    if (node.nextNode == null) errors.push(`${where} chapter: serve "nextNode" (la prima scena del capitolo)`);
+    if (node.texts?.length) warnings.push(`${where} "texts" ignorato: la presentazione del capitolo non mostra paragrafi`);
+  } else if (!Array.isArray(node.texts) || node.texts.length === 0) {
     errors.push(`${where} "texts" mancante o vuoto`);
   } else {
     node.texts.forEach((t, i) => {
@@ -148,11 +157,33 @@ for (const node of story.nodes.values()) {
   if (kind === "none") {
     errors.push(`${where} nessuna uscita: servono cards, dice, pin, dial, astroClock, nextNode o isEnd`);
   }
+  if (node.chapter && mechanics.length) {
+    errors.push(`${where} "chapter" va da solo: il nodo usa anche ${mechanics[0]}`);
+  }
   if (node.nextChapter && !node.isEnd) {
     warnings.push(`${where} "nextChapter" ignorato: vale solo su un nodo con "isEnd"`);
   }
   if (mechanics.length && node.nextNode != null) {
     warnings.push(`${where} "nextNode" ignorato: il nodo usa ${mechanics[0]}`);
+  }
+
+  // The scene's picture: the file exists, "after" is one of the paragraphs,
+  // and the name follows the rule <titolo>_capitolo_<N>_nodo_<id>
+  if (node.image) {
+    const img = node.image;
+    if (!img.src) errors.push(`${where} image: manca "src"`);
+    else {
+      if (!publicAsset(img.src)) errors.push(`${where} image: file mancante: ${img.src}`);
+      const base = path.basename(img.src, path.extname(img.src));
+      if (!new RegExp(`_capitolo_\\d+_nodo_${node.id}$`).test(base)) {
+        warnings.push(`${where} image: il nome "${base}" non segue la regola <titolo>_capitolo_<N>_nodo_${node.id}`);
+      }
+    }
+    const count = node.texts?.length ?? 0;
+    if (img.after != null && !(Number.isInteger(img.after) && img.after >= 1 && img.after <= count)) {
+      errors.push(`${where} image: "after" dev'essere il numero di un paragrafo, da 1 a ${count}`);
+    }
+    if (node.chapter) warnings.push(`${where} image ignorata: la presentazione del capitolo non la mostra`);
   }
 
   checkItems(`${where} onEnter:`, node.onEnter);
@@ -258,7 +289,7 @@ for (const node of story.nodes.values()) {
     if (!map) errors.push(`[${node.id}] usa il luogo "${id}", ma la storia non ha "map"`);
     else if (!map.locations.has(id)) errors.push(`[${node.id}] il luogo "${id}" non esiste in map.locations`);
   }
-  if (map && !node.location) warnings.push(`[${node.id}] nessun "location": sulla mappa resta il luogo precedente`);
+  if (map && !node.location && !node.chapter) warnings.push(`[${node.id}] nessun "location": sulla mappa resta il luogo precedente`);
 }
 for (const id of map?.locations.keys() ?? []) {
   if (!placesUsed.has(id)) warnings.push(`[mappa] il luogo "${id}" non è usato da nessun nodo`);
@@ -341,7 +372,7 @@ if (!truncated) {
 // Conditional texts: a node must never end up with no paragraph at all
 const silent = new Set();
 for (const [k, s] of states) {
-  if (silent.has(s.id)) continue;
+  if (silent.has(s.id) || story.nodes.get(s.id).chapter) continue;
   if (visibleTexts(story.nodes.get(s.id), s.state).length === 0) {
     silent.add(s.id);
     errors.push(`[${s.id}] in questa situazione non ha nessun testo visibile (${describe(k)})\n    percorso: ${pathTo(k)}`);

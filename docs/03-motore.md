@@ -63,7 +63,7 @@ Regole sugli oggetti (funzioni interne `addItem` / `removeItem`):
 | `visibleTexts(node, state)` | I paragrafi che il giocatore legge in quello stato, come stringhe (i testi condizionati filtrati) |
 | `textOf(t)`, `isConditionalText(t)` | Il testo di un paragrafo (stringa o oggetto) e se ha condizioni |
 | `findDiceRule(node, roll)` | La regola del dado il cui intervallo contiene il risultato |
-| `nodeKind(node)` | La meccanica del nodo: `"end"`, `"cards"`, `"dice"`, `"pin"`, `"dial"`, `"astro"`, `"continue"` o `"none"` (nessuna uscita: errore) |
+| `nodeKind(node)` | La meccanica del nodo: `"end"`, `"cards"`, `"dice"`, `"pin"`, `"dial"`, `"astro"`, `"chapter"` (presentazione del capitolo: `chapter` + `nextNode`, un'uscita come «continua»), `"continue"` o `"none"` (nessuna uscita: errore) |
 
 ### Enigmi
 

@@ -7,8 +7,8 @@ La storia è un unico file, `code/public/story.json`. Il motore lo legge all'avv
 ```json
 {
   "title": "Memento — Capitolo 1",
-  "start": "S01",
-  "nodes": [ { "id": "S01", "...": "..." }, { "id": "S02", "...": "..." } ]
+  "start": "CAP1",
+  "nodes": [ { "id": "CAP1", "...": "..." }, { "id": "S01", "...": "..." } ]
 }
 ```
 
@@ -38,9 +38,10 @@ La storia è un unico file, `code/public/story.json`. Il motore lo legge all'avv
 | `id` | sì | Identificatore testuale unico (`"S01"`, `"S08A"`). I salvataggi puntano a questo |
 | `title` | no | Nome della scena: non compare nel gioco, ma nel grafo e nei messaggi del validatore |
 | `theme` | consigliato | Atmosfera: colori dello sfondo e musica (vedi [Temi](#temi)) |
-| `texts` | sì | Paragrafi mostrati uno alla volta; il primo ha il capolettera. Ogni paragrafo è una stringa o un **testo condizionato** (vedi sotto) |
+| `texts` | sì (tranne la [presentazione del capitolo](#presentazione-del-capitolo)) | Paragrafi mostrati uno alla volta; il primo ha il capolettera. Ogni paragrafo è una stringa o un **testo condizionato** (vedi sotto) |
 | `onEnter` | no | Effetti applicati appena si entra nel nodo (vedi [Effetti](#effetti)) |
-| una meccanica | sì | Esattamente **una** tra `cards`, `dice`, `pin`, `dial`, `astroClock`, `nextNode`, `isEnd` |
+| `image` | no | Un'immagine della scena, in sovraimpressione (vedi [Immagine della scena](#immagine-della-scena)) |
+| una meccanica | sì | Esattamente **una** tra `cards`, `dice`, `pin`, `dial`, `astroClock`, `nextNode` (anche con `chapter`), `isEnd` |
 
 ### Testi condizionati
 
@@ -55,6 +56,19 @@ Un paragrafo può comparire solo in certe situazioni, con le stesse condizioni d
 ```
 
 I paragrafi visibili si decidono **all'arrivo nel nodo**, con lo stato di quel momento: una scelta fatta nel nodo non fa comparire né sparire testi a metà scena. Nel grafo i nodi con testi condizionati hanno il segno 🔒¶, e nel pannello ogni testo condizionato mostra la sua condizione. Il validatore controlla che in nessuna situazione un nodo resti senza paragrafi.
+
+### Immagine della scena
+
+Al massimo **una immagine per nodo**. Compare in sovraimpressione dopo il paragrafo numero `after` (se manca, dopo l'ultimo, prima delle scelte):
+
+```json
+"image": { "src": "./assets/img/dipinto_libro_capitolo_1_nodo_S14B.png", "alt": "Autoritratto con G. B., 1798", "after": 5 }
+```
+
+- Mostrato il paragrafo `after`, una pausa di 1,6 s per leggerlo, poi l'immagine sale in dissolvenza su un velo scuro; **i testi aspettano** finché non la si chiude (tocco, clic, Esc o «Tocca per chiudere»).
+- Chiusa, resta tra i testi come **miniatura**, sotto il suo paragrafo: toccandola si riapre.
+- `alt` descrive l'immagine per i lettori di schermo.
+- File in `public/assets/img/`, nome **`<titolo>_capitolo_<N>_nodo_<id del nodo>`**. Il validatore controlla che il file esista e che `after` sia un paragrafo del nodo; se il nome non segue la regola dà un avviso.
 
 Se per errore un nodo ha più meccaniche, vale quest'ordine: `isEnd` → `cards` → `dice` → `pin` → `dial` → `astroClock` → `nextNode`. Il validatore lo segnala comunque come errore.
 
@@ -233,14 +247,32 @@ Con `"autoAdvance": true` il nodo passa avanti da solo dopo l'ultimo testo, senz
 
 Mostra la scritta `endLabel` (predefinita «Fine Capitolo») e il pulsante per il menu.
 
-Se la storia prosegue, `nextChapter` aggiunge sopra il pulsante per il capitolo successivo; inventario e flag passano al nuovo capitolo così come sono (fiammiferi, `meringata`, `totem_fallito`…):
+Se la storia prosegue, `nextChapter` mette al posto del pulsante per il menu **un solo pulsante, «Procedi»** (`label`, predefinito «Procedi»), che porta alla presentazione del capitolo successivo; il menu principale resta raggiungibile dal menu laterale. Inventario e flag passano al nuovo capitolo così come sono (fiammiferi, `meringata`, `totem_fallito`…):
 
 ```json
 { "id": "S14B", "texts": ["..."], "isEnd": true, "endLabel": "Fine Capitolo 1",
-  "nextChapter": { "label": "Capitolo 2", "nextNode": "S2_INIZIO" } }
+  "nextChapter": { "label": "Procedi", "nextNode": "CAP2" } }
 ```
 
-Per il validatore il nodo resta un finale (il Capitolo 1 si può finire), ma l'esplorazione prosegue nel capitolo successivo.
+Per il validatore il nodo resta un finale (il Capitolo 1 si può finire), ma l'esplorazione prosegue nel capitolo successivo. L'ultimo capitolo scritto (oggi `S2_FINE`) non ha `nextChapter` e mostra «Menu Principale».
+
+### Presentazione del capitolo
+
+All'inizio di ogni capitolo: uno sotto l'altro e uno dopo l'altro compaiono «Capitolo N», il sottotitolo tra virgolette e la carta del capitolo in dissolvenza; poi il pulsante (`continueLabel`, predefinito «Inizia») porta alla prima scena (`nextNode`). Niente `texts`, niente `location` (sulla mappa resta il luogo precedente).
+
+```json
+{ "id": "CAP2", "title": "Capitolo 2", "theme": "mist",
+  "chapter": { "number": 2, "title": "Il lato oscuro della Luna", "cardPath": "./assets/cards/card_occhio.png" },
+  "continueLabel": "Inizia", "nextNode": "S2_INIZIO" }
+```
+
+| Campo di `chapter` | Obbligatorio | Significato |
+| ------------------ | ------------ | ----------- |
+| `number` | sì | Il numero in «Capitolo N» (intero da 1) |
+| `title` | no | Il sottotitolo, mostrato tra virgolette |
+| `cardPath` | no | La carta che compare in dissolvenza |
+
+Il Capitolo 1 parte da `CAP1`, che è lo `start` della storia; `S14B` porta a `CAP2`, che porta a `S2_INIZIO`. Il validatore controlla il numero, l'immagine e che ci sia `nextNode`.
 
 ## Effetti
 

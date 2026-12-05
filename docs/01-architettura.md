@@ -18,7 +18,7 @@ memento/
     ├── public/             copiato così com'è nella build
     │   ├── story.json      la storia
     │   ├── favicon.png
-    │   └── assets/cards/, assets/inventory/
+    │   └── assets/cards/, assets/inventory/, assets/img/ (immagini delle scene)
     ├── scripts/
     │   └── validate-story.js
     ├── tests/
@@ -38,6 +38,8 @@ memento/
             ├── Background/      canvas atmosferico + themes.js
             ├── Intro/  TitleScreen/  SettingsScreen/  CreditsScreen/
             ├── GameScreen/      il loop di gioco
+            ├── ChapterTitle/    presentazione del capitolo (Capitolo N, sottotitolo, carta)
+            ├── NodeImage/       immagine della scena in sovraimpressione + miniatura
             ├── CardFan/  Dice/  PinPad/      le tre meccaniche di scelta
             ├── InventoryModal/  SideMenu/  SavesPanel/
             ├── TownMap/         mappa di Arklow (ArklowBase = la carta in SVG)

@@ -1,12 +1,14 @@
 // GameScreen/GameScreen.jsx — Core game loop: text reveal, choices,
 // inventory/flags (via engine.js), music per theme, autosave.
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { Fragment, useState, useEffect, useCallback, useRef } from "react";
 import CardFan from "../CardFan/CardFan.jsx";
 import Dice from "../Dice/Dice.jsx";
 import PinPad from "../PinPad/PinPad.jsx";
 import DialLock from "../DialLock/DialLock.jsx";
 import AstroClock from "../AstroClock/AstroClock.jsx";
+import ChapterTitle from "../ChapterTitle/ChapterTitle.jsx";
+import { NodeImageOverlay, NodeImageThumb } from "../NodeImage/NodeImage.jsx";
 import SideMenu from "../SideMenu/SideMenu.jsx";
 import InventoryModal from "../InventoryModal/InventoryModal.jsx";
 import TownMap from "../TownMap/TownMap.jsx";
@@ -29,6 +31,7 @@ import "./GameScreen.css";
 const TEXT_DELAYS = [2200, 1500, 900]; // Lento, Normale, Veloce
 const FADE_MS = 700; // fade-out duration before switching node
 const CARD_SELECT_MS = 800; // pause after a card is picked
+const IMAGE_PAUSE_MS = 1600; // time to read the paragraph before its picture
 
 const freshStart = (story) => enterNode(story, story.start, EMPTY_STATE);
 
@@ -56,6 +59,8 @@ export default function GameScreen({
   const [menuOpen, setMenuOpen] = useState(false);
   const [savesOpen, setSavesOpen] = useState(false);
   const [fadeOut, setFadeOut] = useState(false);
+  // The node's picture ("image"): not shown yet | open over the scene | seen
+  const [imageState, setImageState] = useState("none");
   const [key, setKey] = useState(0);
   // State on arrival in the current node (what the autosave and the manual
   // saves store): loading a save replays the scene from its beginning.
@@ -126,6 +131,7 @@ export default function GameScreen({
       setCardLocked(false);
       setDiceOutcome(null);
       setFadeOut(false);
+      setImageState("none");
       setGame(state);
       setEntryState(state);
       setNodeTexts(visibleTexts(story.nodes.get(id), state));
@@ -146,9 +152,30 @@ export default function GameScreen({
     [later, story, showNode],
   );
 
+  // The node's picture comes after paragraph `after` (default: the last one,
+  // before the choices). From that moment until it is closed the texts wait.
+  const image = node?.image;
+  const imageAfter = image ? Math.min(image.after ?? nodeTexts.length, nodeTexts.length) : 0;
+  const imageDue = !!image && imageState === "none" && shownTexts.length >= imageAfter;
+  const textsWait = imageDue || imageState === "open";
+
+  // Load the picture as soon as the scene starts, so it is ready in time
+  useEffect(() => {
+    if (image?.src) new Image().src = image.src;
+  }, [image]);
+
+  useEffect(() => {
+    if (!imageDue) return;
+    const t = setTimeout(() => setImageState("open"), IMAGE_PAUSE_MS);
+    return () => clearTimeout(t);
+  }, [imageDue]);
+
+  const closeImage = useCallback(() => setImageState("seen"), []);
+
   // Sequential text reveal
   useEffect(() => {
-    if (!node) return;
+    if (!node || kind === "chapter") return; // ChapterTitle runs its own sequence
+    if (textsWait) return; // the picture first
     if (textCursor >= nodeTexts.length) {
       // Optional legacy behaviour: pass-through node that advances by itself
       if (kind === "continue" && node.autoAdvance) {
@@ -169,7 +196,7 @@ export default function GameScreen({
       textCursor === 0 ? 700 : delay,
     );
     return () => clearTimeout(t);
-  }, [textCursor, node, nodeTexts, kind, delay, goTo]);
+  }, [textCursor, node, nodeTexts, kind, delay, goTo, textsWait]);
 
   // ── Choices ────────────────────────────────────────────────
   const handleCardSelect = (card) => {
@@ -267,28 +294,46 @@ export default function GameScreen({
 
       {/* ── Main content ──────────────────────────────────── */}
       <div key={key} className="game-screen__content">
+        {/* Chapter opening: takes the place of texts and choices */}
+        {kind === "chapter" && (
+          <ChapterTitle
+            key={nodeId}
+            chapter={node.chapter}
+            label={node.continueLabel}
+            onNext={() => goTo(node.nextNode)}
+            disabled={fadeOut}
+          />
+        )}
+
         {/* Text area */}
-        <div className="game-screen__texts">
-          {shownTexts.map((txt, i) => (
-            <p
-              key={i}
-              className={[
-                "game-screen__text",
-                i === 0
-                  ? "game-screen__text--first"
-                  : "game-screen__text--body",
-                i === shownTexts.length - 1
-                  ? "game-screen__text--current"
-                  : "game-screen__text--past",
-              ].join(" ")}
-            >
-              {txt}
-            </p>
-          ))}
-        </div>
+        {kind !== "chapter" && (
+          <div className="game-screen__texts">
+            {shownTexts.map((txt, i) => (
+              <Fragment key={i}>
+                <p
+                  className={[
+                    "game-screen__text",
+                    i === 0
+                      ? "game-screen__text--first"
+                      : "game-screen__text--body",
+                    i === shownTexts.length - 1
+                      ? "game-screen__text--current"
+                      : "game-screen__text--past",
+                  ].join(" ")}
+                >
+                  {txt}
+                </p>
+                {/* once seen, the picture stays here as a thumbnail */}
+                {imageState === "seen" && i + 1 === imageAfter && (
+                  <NodeImageThumb image={image} onOpen={() => setImageState("open")} />
+                )}
+              </Fragment>
+            ))}
+          </div>
+        )}
 
         {/* Choices */}
-        {showChoices && (
+        {showChoices && kind !== "chapter" && (
           <div className="game-screen__choices">
             {kind === "end" && (
               <EndCard
@@ -361,25 +406,31 @@ export default function GameScreen({
         )}
       </div>
 
+      {imageState === "open" && <NodeImageOverlay image={image} onClose={closeImage} />}
+
       {/* Node indicator */}
       <p className="game-screen__node-indicator">§{nodeId}</p>
     </div>
   );
 }
 
+// End of a chapter. If the story goes on there is only the way forward
+// (the main menu is still in the side menu); the last chapter written so far
+// leads back to the main menu.
 function EndCard({ label, onMenu, next, onNext, disabled }) {
   return (
     <div className="end-card">
       <div className="end-card__divider" />
       <p className="end-card__label">{label ?? "Fine Capitolo"}</p>
-      {onNext && (
+      {onNext ? (
         <button className="end-card__btn end-card__btn--next" onClick={onNext} disabled={disabled}>
-          {next.label ?? "Capitolo successivo"} ›
+          {next.label ?? "Procedi"} ›
+        </button>
+      ) : (
+        <button className="end-card__btn" onClick={onMenu} disabled={disabled}>
+          Menu Principale
         </button>
       )}
-      <button className="end-card__btn" onClick={onMenu} disabled={disabled}>
-        Menu Principale
-      </button>
     </div>
   );
 }

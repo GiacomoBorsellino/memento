@@ -134,6 +134,14 @@ test("end of a chapter that goes on: an ending, and a way to the next chapter", 
   assert.ok(states.get(endKeys[1]).state.flags.includes("meringata"));
 });
 
+test("chapter opening: its own kind, one way on to the chapter's first scene", () => {
+  const opening = { chapter: { number: 2, title: "Sottotitolo" }, nextNode: "S2", continueLabel: "Inizia" };
+  assert.equal(nodeKind(opening), "chapter");
+  assert.deepEqual(exits(opening, EMPTY_STATE).map((e) => [e.to, e.label]), [["S2", "continua"]]);
+  // without nextNode it leads nowhere
+  assert.equal(nodeKind({ chapter: { number: 2 } }), "none");
+});
+
 // ── Puzzles ───────────────────────────────────────────────────
 
 test("minFlags: at least N of a list of flags", () => {

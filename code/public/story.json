@@ -1,6 +1,6 @@
 {
   "title": "Memento — Capitolo 1",
-  "start": "S01",
+  "start": "CAP1",
   "map": {
     "locations": [
       { "id": "albergo", "name": "L'albergo", "x": 352, "y": 470, "note": "Qui ti sei svegliato" },
@@ -174,6 +174,14 @@
     }
   ],
   "nodes": [
+    {
+      "id": "CAP1",
+      "title": "Capitolo 1",
+      "theme": "mist",
+      "chapter": { "number": 1, "title": "Oltre la sfera del sogno", "cardPath": "./assets/cards/card_giullare.png" },
+      "continueLabel": "Inizia",
+      "nextNode": "S01"
+    },
     {
       "id": "S01",
       "title": "Il risveglio",
@@ -1005,6 +1013,7 @@
       "reveals": "chiesa",
       "theme": "mist",
       "onEnter": { "addNotes": "libro_1798" },
+      "image": { "src": "./assets/img/dipinto_libro_capitolo_1_nodo_S14B.png", "alt": "Autoritratto con G. B., 1798", "after": 5 },
       "texts": [
         "È un volume esoterico sui patti stretti durante la Rivolta irlandese del 1798. Parla di un pittore, John Moonshine, membro della Society of United Irishmen; le pagine rimandano alla St. Saviour's Church, dove si trova la sua tomba.",
         "E parla di un certo Glen Bootleg. Il diavolo, secondo alcuni; un folletto, secondo altri. Nel '98 alcuni capi della Society andarono a cercarlo a un incrocio, di notte: volevano la vittoria, e strinsero un patto. Persero lo stesso. Glen dà sempre qualcosa di diverso da ciò che la gente vuole. E Moonshine, a leggere tra le righe, lo conosceva bene.",
@@ -1016,7 +1025,15 @@
       ],
       "isEnd": true,
       "endLabel": "Fine Capitolo 1",
-      "nextChapter": { "label": "Capitolo 2", "nextNode": "S2_INIZIO" }
+      "nextChapter": { "label": "Procedi", "nextNode": "CAP2" }
+    },
+    {
+      "id": "CAP2",
+      "title": "Capitolo 2",
+      "theme": "mist",
+      "chapter": { "number": 2, "title": "Il lato oscuro della Luna", "cardPath": "./assets/cards/card_occhio.png" },
+      "continueLabel": "Inizia",
+      "nextNode": "S2_INIZIO"
     },
     {
       "id": "S2_INIZIO",

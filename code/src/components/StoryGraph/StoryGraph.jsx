@@ -3,7 +3,7 @@
 // dashed when conditional. Click a node for its texts, effects, shortest path
 // and a "play from here" button that writes the autosave.
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import {
   ReactFlow,
   ReactFlowProvider,
@@ -182,18 +182,20 @@ function DetailPanel({ story, analysis, id, onSelect, onClose }) {
 
       <h3 className="graph-panel__section">Testi</h3>
       {(node.texts ?? []).map((t, i) => (
-        <p
-          key={i}
-          className={`graph-panel__text${isConditionalText(t) ? " graph-panel__text--cond" : ""}`}
-        >
-          {isConditionalText(t) &&
-            describeConditions(conditionsOf(t), items).map((c) => (
-              <span key={c} className="graph-panel__cond">
-                🔒 solo se: {c}
-              </span>
-            ))}
-          {textOf(t)}
-        </p>
+        <Fragment key={i}>
+          <p className={`graph-panel__text${isConditionalText(t) ? " graph-panel__text--cond" : ""}`}>
+            {isConditionalText(t) &&
+              describeConditions(conditionsOf(t), items).map((c) => (
+                <span key={c} className="graph-panel__cond">
+                  🔒 solo se: {c}
+                </span>
+              ))}
+            {textOf(t)}
+          </p>
+          {node.image && i + 1 === (node.image.after ?? node.texts.length) && (
+            <p className="graph-panel__text graph-panel__text--cond">🖼 {node.image.src.split("/").pop()}</p>
+          )}
+        </Fragment>
       ))}
 
       {describeEffects(node.onEnter, items).length > 0 && (

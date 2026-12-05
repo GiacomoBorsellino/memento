@@ -257,6 +257,8 @@ export function nodeKind(node) {
   if (node.cards) return "cards";
   if (node.dice) return "dice";
   for (const [kind, field] of Object.entries(PUZZLES)) if (node[field]) return kind;
+  // Chapter opening: "Capitolo N", its subtitle and a card, then nextNode
+  if (node.chapter && node.nextNode != null) return "chapter";
   if (node.nextNode != null) return "continue";
   return "none";
 }
@@ -330,6 +332,7 @@ export function staticExits(node) {
       ];
     }
     case "continue":
+    case "chapter":
       return [{ to: node.nextNode, label: node.continueLabel ?? "continua", kind: "continue", conditions: {}, source: null }];
     case "end":
       // End of a chapter that goes on: "nextChapter": { label, nextNode }

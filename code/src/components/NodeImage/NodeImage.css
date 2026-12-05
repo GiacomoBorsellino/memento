@@ -1,0 +1,90 @@
+/* NodeImage.css — the scene's picture over a dark veil, and its thumbnail. */
+
+.node-image {
+  position: fixed;
+  inset: 0;
+  z-index: 60; /* above the menu, map and bag buttons */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 16px;
+  background: rgba(5, 4, 3, 0.88);
+  cursor: pointer;
+  animation: nodeImageVeil 0.8s ease both;
+}
+
+.node-image__img {
+  max-width: min(92vw, 560px);
+  max-height: calc(100dvh - 110px);
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  animation: nodeImageIn 1.4s ease 0.2s both;
+}
+
+.node-image__close {
+  padding: 6px 2px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(180, 160, 110, 0.25);
+  border-radius: 0;
+  color: #7a6a50;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  animation: nodeImageVeil 0.6s ease 1.4s both;
+}
+
+.node-image__close:hover,
+.node-image__close:focus-visible {
+  color: #e8dfc8;
+}
+
+@keyframes nodeImageVeil {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* The picture surfaces slowly, as if out of the dark */
+@keyframes nodeImageIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Thumbnail among the texts */
+.node-image-thumb {
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(200, 168, 75, 0.45);
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.25s, border-color 0.25s;
+  animation: nodeImageVeil 0.8s ease both;
+}
+
+.node-image-thumb:hover,
+.node-image-thumb:focus-visible {
+  opacity: 1;
+  border-color: rgba(200, 168, 75, 0.8);
+}
+
+.node-image-thumb img {
+  display: block;
+  width: 64px;
+  height: auto;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node-image__img {
+    animation-name: nodeImageVeil;
+  }
+}
