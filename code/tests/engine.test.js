@@ -12,6 +12,7 @@ import {
   enterNode,
   exits,
   explore,
+  hintFor,
   liveSets,
   mapProgress,
   meetsConditions,
@@ -143,6 +144,15 @@ test("chapter opening: its own kind, one way on to the chapter's first scene", (
 });
 
 // ── Puzzles ───────────────────────────────────────────────────
+
+test("hints: none before the hintAfter-th error, then one per error, the last repeating", () => {
+  const hints = ["a", "b", "c"];
+  assert.equal(hintFor(hints, 1), null); // default: from the 2nd error
+  assert.deepEqual([2, 3, 4, 9].map((e) => hintFor(hints, e)), ["a", "b", "c", "c"]);
+  assert.equal(hintFor("solo", 2, 3), null); // a single string, like the PIN's
+  assert.equal(hintFor("solo", 3, 3), "solo");
+  assert.equal(hintFor(undefined, 5), null);
+});
 
 test("minFlags: at least N of a list of flags", () => {
   const card = { minFlags: { count: 2, of: ["a", "b", "c"] } };

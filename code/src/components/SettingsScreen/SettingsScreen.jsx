@@ -17,10 +17,11 @@ export default function SettingsScreen({ settings, onSave, onBack }) {
   const [vol,   setVol]   = useState(settings.volume);
   const [sfx,   setSfx]   = useState(settings.sfx);
   const [speed, setSpeed] = useState(settings.textSpeed);
+  const [hints, setHints] = useState(settings.hints !== false);
 
   const save = () => {
     sfxClick();
-    onSave({ volume: vol, sfx, textSpeed: speed });
+    onSave({ volume: vol, sfx, textSpeed: speed, hints });
     onBack();
   };
 
@@ -59,6 +60,14 @@ export default function SettingsScreen({ settings, onSave, onBack }) {
             </button>
           ))}
         </div>
+
+        <span className="settings-screen__label">Suggerimenti negli Enigmi</span>
+        <button
+          className={`settings-screen__toggle settings-screen__toggle--${hints ? "on" : "off"}`}
+          onClick={() => setHints((p) => !p)}
+        >
+          {hints ? "● Attivi" : "○ Disattivi"}
+        </button>
 
         <div className="settings-screen__actions">
           <button className="settings-screen__btn settings-screen__btn--ghost" onClick={() => { sfxClick(); onBack(); }}>

@@ -23,7 +23,7 @@ origine (es. https://mementotest.netlify.app)
     │   ├── record { slot: "autosave", nodeId: "S08", inventory: [...], flags: [...], timestamp }
     │   └── record { slot: "slot-1", ... }  (slot manuali: "slot-1", "slot-2", "slot-3")
     └── object store "settings" (nessuna keyPath)
-        └── chiave "utente" → { volume: 70, sfx: true, textSpeed: 1 }
+        └── chiave "utente" → { volume: 70, sfx: true, textSpeed: 1, hints: true }
 ```
 
 - **Database**: ha un nome e un **numero di versione** intero. Ogni origine (protocollo + dominio + porta) ha i suoi database: `localhost:5173` (dev), `localhost:4173` (preview) e il sito Netlify hanno salvataggi separati.
@@ -43,6 +43,8 @@ Siccome tutto è a eventi, `db.js` avvolge ogni operazione in una `Promise`: il 
 | **v3** | + `settings`: `{ volume, sfx, textSpeed }` sotto la chiave `"utente"` | impostazioni salvate (29/11/2026) |
 
 Nello store `saves` ci sono l'`"autosave"`, scritto a ogni cambio di scena, e fino a tre **slot manuali** (`"slot-1"`…`"slot-3"`). Gli slot non hanno richiesto una nuova versione: sono semplicemente altri record nello stesso store, con un nome di slot diverso. **Una nuova versione serve solo quando cambia la struttura** (store, indici), non quando si aggiungono record o campi.
+
+Un esempio è il campo `hints` (impostazione «Suggerimenti negli enigmi», 6/12/2026). Il record delle impostazioni è un oggetto qualsiasi salvato sotto la chiave `"utente"`: IndexedDB non ha colonne da dichiarare, quindi aggiungere un campo non tocca lo schema e il database resta alla **v3**. Chi ha già un record salvato prima di quel giorno non ha `hints`. È `App.jsx` a gestirlo, perché unisce il record letto ai valori predefiniti (`{ ...DEFAULT_SETTINGS, ...saved }`): il campo mancante prende `hints: true`, e al primo «Salva» il record viene riscritto completo. Sarebbe servita una nuova versione solo per cercare le impostazioni per `hints` con un **indice**, cosa che qui non ha senso, perché il record è uno solo.
 
 ## `openDB()`: aprire (e aggiornare) il database
 

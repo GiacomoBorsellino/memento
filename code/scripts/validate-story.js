@@ -169,7 +169,10 @@ for (const node of story.nodes.values()) {
 
   // The scene's picture: the file exists, "after" is one of the paragraphs,
   // and the name follows the rule <titolo>_capitolo_<N>_nodo_<id>
-  // "image" is one object or a list of them (several pictures, one at a time)
+  // One picture per node (the author's rule): "image" is a single object
+  if (Array.isArray(node.image)) {
+    errors.push(`${where} image: una sola immagine per nodo (qui c'è un elenco); se servono più disegni, uniscili in un'unica immagine`);
+  }
   for (const img of toArray(node.image)) {
     if (!img.src) errors.push(`${where} image: manca "src"`);
     else {
@@ -218,6 +221,14 @@ for (const node of story.nodes.values()) {
 
   if (node.pin) {
     if (!/^\d+$/.test(String(node.pin.code ?? ""))) errors.push(`${where} PIN mancante o non numerico`);
+  }
+
+  // Puzzles: the hints start at the hintAfter-th wrong attempt (1 or more)
+  for (const field of Object.values(PUZZLES)) {
+    const after = node[field]?.hintAfter;
+    if (after != null && !(Number.isInteger(after) && after >= 1)) {
+      errors.push(`${where} ${field}: "hintAfter" dev'essere un intero da 1 in su`);
+    }
   }
 
   if (node.dial) checkDial(where, node.dial);

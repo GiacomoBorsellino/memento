@@ -11,8 +11,11 @@
 //       { "hour": 12, "answer": 10 }    the last one has no conditions
 //     ],
 //     "prompt": "...",                  shown before the first attempt
-//     "hints": ["...", "..."],          one per wrong attempt (the last repeats);
-//                                       an hour's own "hints" take precedence
+//     "errorText": "...",               after a wrong attempt, until the hints start
+//     "hintAfter": 2,                   the first hint comes at this wrong attempt
+//     "hints": ["...", "..."],          then one per wrong attempt (the last repeats);
+//                                       an hour's own "hints" take precedence.
+//                                       With the "Suggerimenti" setting off: never
 //     "tryLabel": "Gira la maniglia",
 //     "successText": "...",
 //     "nextNode": "...",
@@ -20,7 +23,7 @@
 //   }
 
 import { useEffect, useRef, useState } from "react";
-import { dialSetting } from "../../engine.js";
+import { dialSetting, hintFor } from "../../engine.js";
 import { sfxTick, sfxThud, sfxUnlock } from "../audio.js";
 import { ClockFace } from "../MechanismFaces/MechanismFaces.jsx";
 import "./DialLock.css";
@@ -28,7 +31,7 @@ import "./DialLock.css";
 const ERROR_MS = 700;
 const SUCCESS_MS = 1500;
 
-export default function DialLock({ dial, state, onSuccess, onLeave }) {
+export default function DialLock({ dial, state, onSuccess, onLeave, showHints = true }) {
   // The hour is chosen once, with the state the player arrived with
   const [setting] = useState(() => dialSetting(dial, state));
   const min = dial.min ?? 0;
@@ -77,13 +80,13 @@ export default function DialLock({ dial, state, onSuccess, onLeave }) {
 
   if (!setting) return null; // the validator makes sure this never happens
 
-  const hints = setting.hints ?? dial.hints ?? [];
+  const hint = showHints ? hintFor(setting.hints ?? dial.hints, errors, dial.hintAfter) : null;
   const message =
     status === "success"
       ? (dial.successText ?? "Il chiavistello scatta.")
       : errors === 0
         ? (dial.prompt ?? "Imposta il numero e gira la maniglia.")
-        : (hints[Math.min(errors, hints.length) - 1] ?? dial.errorText ?? "Non si apre.");
+        : (hint ?? dial.errorText ?? "Non si apre.");
   const hourLabel = setting.label ?? `Il pendolo segna le ${setting.hour}.`;
 
   return (

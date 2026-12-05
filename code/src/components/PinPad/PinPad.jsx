@@ -7,7 +7,7 @@
 //     "prompt": "...",           optional, shown above the dots
 //     "errorText": "...",        optional, shown after a wrong attempt
 //     "hint": "...",             optional, replaces errorText after `hintAfter` errors
-//     "hintAfter": 3,
+//     "hintAfter": 3,            (never with the "Suggerimenti" setting off)
 //     "successText": "...",
 //     "leave": { "label": "...", "nextNode": "S08A" }   optional way out
 //   }
@@ -15,13 +15,14 @@
 
 import { useState, useEffect, useRef } from "react";
 import { sfxPinKey, sfxPinError, sfxPinSuccess } from "../audio.js";
+import { hintFor } from "../../engine.js";
 import "./PinPad.css";
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"];
 const ERROR_MS = 650;
 const SUCCESS_MS = 900;
 
-export default function PinPad({ pin, onSuccess, onLeave }) {
+export default function PinPad({ pin, onSuccess, onLeave, showHints = true }) {
   const code = String(pin.code);
   const [digits, setDigits] = useState("");
   const [status, setStatus] = useState("idle"); // idle | error | success | leaving
@@ -91,15 +92,13 @@ export default function PinPad({ pin, onSuccess, onLeave }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const hintAfter = pin.hintAfter ?? 3;
+  const hint = showHints ? hintFor(pin.hint, errors, pin.hintAfter ?? 3) : null;
   const message =
     status === "success"
       ? (pin.successText ?? "Sbloccato")
       : errors === 0
         ? (pin.prompt ?? "Inserisci il PIN")
-        : errors >= hintAfter && pin.hint
-          ? pin.hint
-          : (pin.errorText ?? "PIN errato");
+        : (hint ?? pin.errorText ?? "PIN errato");
 
   return (
     <div className={`pin-pad pin-pad--${status}`}>

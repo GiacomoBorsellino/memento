@@ -11,19 +11,21 @@
 //     "rings": [                          shown in this order
 //       { "id": "orologio", "label": "Orologio", "type": "clock",
 //         "wheels": [["00", …, "23"], ["00", "15", "30", "45"]] },
-//       { "id": "sole", "label": "Sole", "type": "sun", "wheels": [["0", "¼", "½", "¾", "1"]] },
+//       { "id": "sole", "label": "Sole", "type": "sun", "wheels": [["0", "1/4", "2/4", "3/4", "1"]] },
 //       { "id": "luna", "label": "Luna", "type": "moon", "wheels": [[8 phases]] },
 //       { "id": "zodiaco", "label": "Zodiaco", "type": "zodiac", "wheels": [[12 signs]] }
 //     ],
-//     "solution": [ { "ring": "sole", "value": "¾" }, { "ring": "orologio", "value": ["18", "45"] }, … ],
-//     "prompt", "hints": [...], "successText", "fixLabel",
+//     "solution": [ { "ring": "sole", "value": "3/4" }, { "ring": "orologio", "value": ["18", "45"] }, … ],
+//     "prompt", "errorText", "hintAfter" (default 2: the first wrong attempt
+//     shows only errorText), "hints": [...] (one per wrong attempt from then
+//     on, none with the "Suggerimenti" setting off), "successText", "fixLabel",
 //     "nextNode", "leave": { "label", "nextNode" }
 //   }
 // type → picture: clock (hands), sun (position on its arc), moon (phase),
 // zodiac (sign); any other type shows only the values.
 
 import { useEffect, useRef, useState } from "react";
-import { astroStep } from "../../engine.js";
+import { astroStep, hintFor } from "../../engine.js";
 import { sfxTick, sfxLatch, sfxThud, sfxUnlock } from "../audio.js";
 import { ClockFace, MoonPhase, SunArc, ZodiacSign } from "../MechanismFaces/MechanismFaces.jsx";
 import { dayPeriod } from "../MechanismFaces/dayPeriod.js";
@@ -61,7 +63,7 @@ function RingFace({ ring, positions }) {
   }
 }
 
-export default function AstroClock({ clock, onSuccess, onLeave }) {
+export default function AstroClock({ clock, onSuccess, onLeave, showHints = true }) {
   const rings = clock.rings;
   // positions: ring id → index of the value shown on each of its wheels
   const [positions, setPositions] = useState(() =>
@@ -126,12 +128,12 @@ export default function AstroClock({ clock, onSuccess, onLeave }) {
     onLeave();
   };
 
-  const hints = clock.hints ?? [];
+  const hint = showHints ? hintFor(clock.hints, errors, clock.hintAfter) : null;
   const message =
     status === "success"
       ? (clock.successText ?? "Il meccanismo scatta.")
       : status === "error" || (errors > 0 && fixed.length === 0)
-        ? (hints[Math.min(errors, hints.length) - 1] ?? clock.errorText ?? "Il meccanismo torna indietro con un tonfo.")
+        ? (hint ?? clock.errorText ?? "Il meccanismo torna indietro con un tonfo.")
         : fixed.length > 0
           ? (clock.stepText ?? "Scatto. Il disco resta fermo.")
           : (clock.prompt ?? "Gira i dischi e fissali, uno alla volta.");

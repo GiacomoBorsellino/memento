@@ -236,6 +236,18 @@ export const dialSetting = (dial, state) =>
   (dial.hours ?? []).find((h) => meetsConditions(h, state)) ?? null;
 
 /**
+ * Which hint a puzzle shows after `errors` wrong attempts: none before the
+ * `hintAfter`-th error (the puzzle shows its plain error text instead), then
+ * one per error, the last one repeating. null = no hint.
+ */
+export const HINT_AFTER = 2;
+export function hintFor(hints, errors, hintAfter = HINT_AFTER) {
+  const list = toArray(hints);
+  if (!list.length || errors < hintAfter) return null;
+  return list[Math.min(errors - hintAfter, list.length - 1)];
+}
+
+/**
  * Astronomical clock: the player fixes the rings one at a time; the solution
  * is an ordered list of { ring, value } (value: one string per wheel of the
  * ring, or a single string for a one-wheel ring).

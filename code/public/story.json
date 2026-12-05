@@ -144,15 +144,15 @@
     },
     {
       "id": "calendario_lunare",
-      "title": "Il calendario lunare",
-      "source": "In casa di Lady Trish",
-      "text": "Sotto ogni fase della luna, i giorni del mese. Sotto l'ultimo quarto c'è il 22."
+      "title": "Le fasi della luna",
+      "source": "Un poster nello studio di Lady Trish",
+      "text": "Sotto le fasi principali della luna, i giorni del ciclo. Sotto l'ultimo quarto c'è il 22."
     },
     {
       "id": "cammino_sole",
-      "title": "Il cammino del sole",
-      "source": "In casa di Lady Trish",
-      "text": "Il cammino del sole sopra l'orizzonte, segnato in quarti: 0 all'alba, ½ a mezzogiorno, 1 al tramonto."
+      "title": "Il cerchio solare",
+      "source": "Un poster nello studio di Lady Trish",
+      "text": "«Dall'alba al tramonto», segnato in quarti: 0 all'alba, 1 al tramonto."
     },
     {
       "id": "serpente",
@@ -164,7 +164,7 @@
       "id": "frammento_colpa",
       "title": "La Colpa",
       "source": "Il quaderno di Lady Trish",
-      "text": "«Mirava l'oceano scuro come pece, mentre il cielo fosco stava rabbuiandosi. Quando il sole era a ¾, i suoi occhi si chiusero. Era solo un tamburino, pagato a malapena 2 farthing l'ora, nulla più. Ma quando venne svegliato, capì, dall'ira dell'ufficiale, che il suo compito era più alto di quanto pensasse. Alto come il pegno che avrebbe pagato.»"
+      "text": "«Mirava l'oceano scuro come pece, mentre il cielo fosco stava rabbuiandosi. Quando al sole restava un quarto del suo cammino, i suoi occhi si chiusero. Era solo un tamburino, pagato a malapena 2 farthing l'ora, nulla più. Ma quando venne svegliato, capì, dall'ira dell'ufficiale, che il suo compito era più alto di quanto pensasse. Alto come il pegno che avrebbe pagato.»"
     },
     {
       "id": "frammento_caduta",
@@ -355,7 +355,7 @@
       "onEnter": { "setFlags": "dipinto", "addNotes": "dipinto" },
       "image": { "src": "./assets/img/dipinto_battaglia_capitolo_1_nodo_S04B.png", "alt": "Society of United Irishmen sfida la gabbia inglese – J. Moonshine 1798", "after": 1 },
       "texts": [
-        "Ti avvicini. Uomini con il volto coperto attaccano a bastonate i soldati inglesi di re Giorgio III.",
+        "Ti avvicini. Uomini con il volto coperto attaccano a bastonate e colpi di spada i soldati inglesi di re Giorgio III.",
         "Sotto, una targhetta: «Society of United Irishmen sfida la gabbia inglese – J. Moonshine 1798».",
         "È un dipinto inquietante. Il rosso tinge la tela in modo ruvido, e sembra sangue. Molti dei personaggi hanno vistose ferite e mutilazioni.",
         "Uno solo, stranamente intonso, come se la battaglia non lo toccasse, sembra guardarti intensamente, come a scrutarti. Ha i capelli rossi.",
@@ -1002,7 +1002,7 @@
           "requiresFlag": "totem_fallito"
         },
         "Stai per chiederle come ti chiami, ma ti trattieni. Te la immagini già: «Ma la tessera non è sua? Per caso non ricorda il suo nome?» E poi una telefonata alla sicurezza.",
-        "Tina aggrotta la fronte. «C'è un prestito a suo nome. Un libro un po' particolare.»"
+        "Tina aggrotta la fronte. «Risulta un prestito a suo nome, già restituito. Un libro un po' particolare.» Va allo scaffale e torna con un volume rilegato in pelle. «Vuole consultarlo di nuovo?»"
       ],
       "nextNode": "S14B",
       "continueLabel": "Apri il libro"
@@ -1222,7 +1222,7 @@
             "hints": [
               "Niente. Ci ripensi: le lancette si sovrappongono più o meno una volta all'ora… ma non proprio ogni ora.",
               "La lunga deve raggiungere la corta, che intanto è andata avanti: ci mette un po' più di un'ora.",
-              "Alle due la lunga è sulle dodici e la corta sulle due: si incontreranno la prima volta poco dopo le due e dieci. Contali uno a uno, finché il pendolo non tornerà a segnare le due."
+              "Alle due le lancette sono lontane: il primo incontro arriverà poco dopo le due e dieci. Seguile con la mente, un incontro alla volta."
             ]
           },
           {
@@ -1232,11 +1232,13 @@
             "hints": [
               "Niente. Ci ripensi: le lancette si sovrappongono più o meno una volta all'ora… ma non proprio ogni ora.",
               "La lunga deve raggiungere la corta, che intanto è andata avanti: ci mette un po' più di un'ora.",
-              "A mezzogiorno sono già una sull'altra: quell'incontro c'è già stato. Contano solo quelli che verranno, prima che il pendolo torni a segnare le dodici."
+              "Rileggi il foglio: «tra l'ora che il pendolo ti mostra e il momento in cui tornerà a segnarla». Guarda bene dove sono le lancette, adesso."
             ]
           }
         ],
         "prompt": "Gira il quadrante sul numero giusto, poi la maniglia.",
+        "errorText": "Niente. Il chiavistello non si muove.",
+        "hintAfter": 2,
         "tryLabel": "Gira la maniglia",
         "successText": "Un clic secco, poi il cigolio del chiavistello che si ritira.",
         "nextNode": "S2_ARCHIVIO",
@@ -1303,7 +1305,7 @@
             "label": "Sole",
             "type": "sun",
             "wheels": [
-              ["0", "¼", "½", "¾", "1"]
+              ["0", "1/4", "2/4", "3/4", "1"]
             ]
           },
           {
@@ -1324,17 +1326,19 @@
           }
         ],
         "solution": [
-          {"ring": "sole", "value": "¾"},
+          {"ring": "sole", "value": "3/4"},
           {"ring": "orologio", "value": ["18", "45"]},
           {"ring": "zodiaco", "value": "Scorpione"},
           {"ring": "luna", "value": "Ultimo quarto"}
         ],
         "prompt": "Quattro dischi, un solo ordine.",
         "stepText": "Scatto. Il disco resta fermo.",
+        "errorText": "Il meccanismo torna indietro con un tonfo.",
+        "hintAfter": 2,
         "hints": [
           "Il meccanismo torna indietro con un tonfo. Un disco fuori posto, o un valore sbagliato: conta sia cosa imposti, sia l'ordine in cui fissi i dischi.",
           "Quattro racconti, e in ognuno una moneta. Forse l'ordine sta lì.",
-          "Il libro di numismatica: dal valore più piccolo al più grande."
+          "«Un prezzo sempre crescente», dice l'incisione. Ma quanto valeva, a quei tempi, ciascuna di quelle monete?"
         ],
         "successText": "L'ultimo scatto rimbomba nella navata. Sotto il pavimento, una lastra di pietra si muove.",
         "nextNode": "S2_CRIPTA",
@@ -1448,6 +1452,7 @@
       "location": "cimitero",
       "theme": "fog",
       "onEnter": {"setFlags": "tomba_ormonde", "addNotes": "tomba_ormonde"},
+      "image": { "src": "./assets/img/tomba_ormonde_capitolo_2_nodo_S2_TOMBA_ORMONDE.png", "alt": "La tomba di Brian di Ormonde: una croce di pietra con il Sole inciso e un'alcova chiusa da un cancelletto di ferro", "after": 2 },
       "texts": [
         "Brian di Ormonde. Sopra la tomba è inciso il Sole.",
         "La tomba ha una piccola alcova: dentro, uno scrigno di legno, dietro un cancelletto di ferro battuto arrugginito e vetro. Serve una chiave per aprirlo.",
@@ -1949,15 +1954,12 @@
         "setFlags": "dolce_dato",
         "addNotes": ["calendario_lunare", "cammino_sole"]
       },
-      "image": [
-        { "src": "./assets/img/poster_luna_capitolo_2_nodo_S2_TRISH_DOLCE.png", "alt": "Le fasi della luna", "after": 3 },
-        { "src": "./assets/img/poster_sole_capitolo_2_nodo_S2_TRISH_DOLCE.png", "alt": "Il cammino del sole, da 0 a 1", "after": 4 }
-      ],
+      "image": { "src": "./assets/img/studio_lady_trish_capitolo_2_nodo_S2_TRISH_DOLCE.png", "alt": "Alla parete dello studio: le fasi della luna e il cerchio solare, dall'alba al tramonto", "after": 4 },
       "texts": [
         "Le porgi la scatola. Lady Trish la apre e, per un attimo, resta immobile.",
         "«Meringata al limone», mormora. «Patrick me la faceva la domenica.» Si asciuga gli occhi in fretta e sparisce in cucina a tagliarla.",
-        "Resti solo nel salotto. Alla parete, un vecchio calendario lunare: sotto ogni fase, i giorni del mese. Sotto l'ultimo quarto c'è il 22.",
-        "Accanto, un'incisione: il cammino del sole sopra l'orizzonte, segnato in quarti. 0 all'alba, ½ a mezzogiorno, 1 al tramonto."
+        "Resti solo nello studio. Alla parete, un vecchio poster sulle fasi della luna: sotto le fasi principali, i giorni del ciclo. Sotto l'ultimo quarto c'è il 22.",
+        "Accanto, un altro poster: il cerchio solare, «dall'alba al tramonto», segnato in quarti. 0 all'alba, 1 al tramonto."
       ],
       "nextNode": "S2_TRISH_SERPENTE",
       "continueLabel": "Aspettala"
@@ -2015,7 +2017,7 @@
           "requiresFlag": "frammento_amore"
         },
         "Lady Trish prende un quaderno pieno di appunti per il libro che sta scrivendo, lo sfoglia e legge:",
-        "«Mirava l'oceano scuro come pece, mentre il cielo fosco stava rabbuiandosi. Quando il sole era a ¾, i suoi occhi si chiusero. Era solo un tamburino, pagato a malapena 2 farthing l'ora, nulla più. Ma quando venne svegliato, capì, dall'ira dell'ufficiale, che il suo compito era più alto di quanto pensasse. Alto come il pegno che avrebbe pagato.»"
+        "«Mirava l'oceano scuro come pece, mentre il cielo fosco stava rabbuiandosi. Quando al sole restava un quarto del suo cammino, i suoi occhi si chiusero. Era solo un tamburino, pagato a malapena 2 farthing l'ora, nulla più. Ma quando venne svegliato, capì, dall'ira dell'ufficiale, che il suo compito era più alto di quanto pensasse. Alto come il pegno che avrebbe pagato.»"
       ],
       "nextNode": "S2_TRISH_CONGEDO",
       "continueLabel": "Continua"

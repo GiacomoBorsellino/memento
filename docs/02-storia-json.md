@@ -59,20 +59,13 @@ I paragrafi visibili si decidono **all'arrivo nel nodo**, con lo stato di quel m
 
 ### Immagine della scena
 
-Un'immagine compare in sovraimpressione dopo il paragrafo numero `after` (se manca, dopo l'ultimo, prima delle scelte):
+**Una sola immagine per nodo** (regola dell'autore): se una scena mostra più cose, si uniscono in un'unica immagine, come i due poster dello studio di Lady Trish in `S2_TRISH_DOLCE`. Compare in sovraimpressione dopo il paragrafo numero `after` (se manca, dopo l'ultimo, prima delle scelte):
 
 ```json
 "image": { "src": "./assets/img/dipinto_libro_capitolo_1_nodo_S14B.png", "alt": "Autoritratto con G. B., 1798", "after": 5 }
 ```
 
-Se una scena ne ha più di una, `image` è un elenco: ognuna compare dopo il suo paragrafo, **una alla volta** (come i due poster di Lady Trish in `S2_TRISH_DOLCE`):
-
-```json
-"image": [
-  { "src": "./assets/img/poster_luna_capitolo_2_nodo_S2_TRISH_DOLCE.png", "alt": "Le fasi della luna", "after": 3 },
-  { "src": "./assets/img/poster_sole_capitolo_2_nodo_S2_TRISH_DOLCE.png", "alt": "Il cammino del sole, da 0 a 1", "after": 4 }
-]
-```
+Un elenco di immagini è un errore del validatore.
 
 - Mostrato il paragrafo `after`, una pausa di 1,6 s per leggerlo, poi l'immagine sale in dissolvenza su un velo scuro; **i testi aspettano** finché non la si chiude (tocco, clic, Esc o «Tocca per chiudere»).
 - Chiusa, resta tra i testi come **miniatura**, sotto il suo paragrafo: toccandola si riapre.
@@ -165,7 +158,7 @@ Un tastierino numerico (anche da tastiera fisica).
 | `nextNode` | Dove si va con il codice giusto |
 | `prompt` | Messaggio iniziale (predefinito «Inserisci il PIN») |
 | `errorText` | Messaggio dopo un errore (predefinito «PIN errato») |
-| `hint`, `hintAfter` | Dopo `hintAfter` errori (predefinito 3) il messaggio diventa `hint` |
+| `hint`, `hintAfter` | Dopo `hintAfter` errori (predefinito 3) il messaggio diventa `hint`. Mai con l'impostazione «Suggerimenti negli enigmi» spenta |
 | `successText` | Messaggio di sblocco (predefinito «Sbloccato») |
 | `leave` | Facoltativo: un pulsante sotto il tastierino per andarsene e tornare più tardi |
 
@@ -185,6 +178,8 @@ Il chiavistello dell'archivio nella sagrestia (Capitolo 2): un quadrante numerat
     { "hour": 12, "answer": 10, "label": "Il pendolo segna mezzogiorno.", "hints": ["…", "…"] }
   ],
   "prompt": "Gira il quadrante sul numero giusto, poi la maniglia.",
+  "errorText": "Niente. Il chiavistello non si muove.",
+  "hintAfter": 2,
   "tryLabel": "Gira la maniglia",
   "successText": "Un clic secco…",
   "nextNode": "S2_ARCHIVIO",
@@ -196,7 +191,7 @@ Il chiavistello dell'archivio nella sagrestia (Capitolo 2): un quadrante numerat
 | ----- | ----------- |
 | `min`, `max` | I numeri del quadrante (predefiniti 0 e 12); girando oltre l'ultimo si ricomincia dal primo |
 | `hours` | Le ore possibili: `hour` (0–23, disegnata sull'orologio), `answer` (il numero che apre), `label` (didascalia), `hints` facoltativi e le solite condizioni. L'ora si sceglie **all'arrivo nel nodo**. L'ultima voce deve essere senza condizioni |
-| `hints` | Una riflessione del protagonista per ogni errore (l'ultima si ripete). Quelli dell'ora hanno la precedenza su quelli del chiavistello |
+| `hints`, `hintAfter` | Una riflessione del protagonista per ogni errore a partire dal numero `hintAfter` (predefinito 2: al primo errore solo `errorText`); l'ultima si ripete e **non deve dare la soluzione**, al massimo dire dove guardare. Quelli dell'ora hanno la precedenza su quelli del chiavistello. Mai con l'impostazione «Suggerimenti negli enigmi» spenta |
 | `prompt`, `errorText`, `successText`, `tryLabel` | Messaggi e pulsante |
 | `leave` | Facoltativo: per andarsene e tornare più tardi |
 
@@ -208,18 +203,20 @@ L'orologio che apre la cripta (Capitolo 2): alcuni **dischi**, ciascuno con una 
 "astroClock": {
   "rings": [
     { "id": "orologio", "label": "Orologio", "type": "clock", "wheels": [["00", "01", "…", "23"], ["00", "15", "30", "45"]] },
-    { "id": "sole", "label": "Sole", "type": "sun", "wheels": [["0", "¼", "½", "¾", "1"]] },
+    { "id": "sole", "label": "Sole", "type": "sun", "wheels": [["0", "1/4", "2/4", "3/4", "1"]] },
     { "id": "luna", "label": "Luna", "type": "moon", "wheels": [["Luna nuova", "…", "Ultimo quarto", "Falce calante"]] },
     { "id": "zodiaco", "label": "Zodiaco", "type": "zodiac", "wheels": [["Ariete", "…", "Pesci"]] }
   ],
   "solution": [
-    { "ring": "sole", "value": "¾" },
+    { "ring": "sole", "value": "3/4" },
     { "ring": "orologio", "value": ["18", "45"] },
     { "ring": "zodiaco", "value": "Scorpione" },
     { "ring": "luna", "value": "Ultimo quarto" }
   ],
   "prompt": "Quattro dischi, un solo ordine.",
   "stepText": "Scatto. Il disco resta fermo.",
+  "errorText": "Il meccanismo torna indietro con un tonfo.",
+  "hintAfter": 2,
   "hints": ["…", "…", "…"],
   "successText": "L'ultimo scatto rimbomba nella navata…",
   "nextNode": "S2_CRIPTA",
@@ -232,7 +229,7 @@ L'orologio che apre la cripta (Capitolo 2): alcuni **dischi**, ciascuno con una 
 | `rings` | I dischi, mostrati in quest'ordine (che **non** è l'ordine della soluzione). `wheels` è un array di rotelle, ognuna con i suoi valori |
 | `type` | Il disegno del disco: `clock` (lancette, dalle rotelle ore e minuti), `sun` (il sole sul suo arco, dall'alba a sinistra al tramonto a destra), `moon` (la fase: i valori vanno dalla luna nuova in poi, a passi uguali), `zodiac` (il simbolo del segno, dal nome italiano). Un altro tipo mostra solo i valori |
 | `solution` | I passi in ordine: `ring` e `value` (una stringa, o un array con un valore per rotella) |
-| `hints` | Un messaggio per ogni errore (l'ultimo si ripete) |
+| `hints`, `hintAfter` | Come nel chiavistello: dal numero `hintAfter` di errori (predefinito 2) un messaggio per errore, l'ultimo si ripete e non dà la soluzione; prima, e con i suggerimenti spenti, solo `errorText` |
 | `prompt`, `stepText`, `errorText`, `successText`, `fixLabel` | Messaggi e pulsante |
 | `leave` | Facoltativo: per andarsene e tornare più tardi |
 
@@ -332,15 +329,15 @@ Si possono combinare: devono valere tutte. `minFlags` serve a misurare i progres
 
 ## Gli appunti
 
-Facoltativi: le informazioni che vale la pena ritrovare più avanti (un enigma, un'iscrizione, un indirizzo, il calendario lunare di Lady Trish). Il giocatore le rilegge dallo zaino, nella scheda «Appunti».
+Facoltativi: le informazioni che vale la pena ritrovare più avanti (un enigma, un'iscrizione, un indirizzo, il poster delle fasi della luna di Lady Trish). Il giocatore le rilegge dallo zaino, nella scheda «Appunti».
 
 ```json
 "notes": [
   {
     "id": "calendario_lunare",
-    "title": "Il calendario lunare",
-    "source": "In casa di Lady Trish",
-    "text": "Sotto ogni fase della luna, i giorni del mese. Sotto l'ultimo quarto c'è il 22."
+    "title": "Le fasi della luna",
+    "source": "Un poster nello studio di Lady Trish",
+    "text": "Sotto le fasi principali della luna, i giorni del ciclo. Sotto l'ultimo quarto c'è il 22."
   }
 ]
 ```

@@ -13,7 +13,8 @@ import { loadGame, listSaves, deleteSave, loadSettings, saveSettings } from "./d
 import { buildStory } from "./engine.js";
 import "./App.css";
 
-const DEFAULT_SETTINGS = { volume: 70, sfx: true, textSpeed: 1 };
+// hints: the puzzles' hints after wrong attempts (setting "Suggerimenti")
+const DEFAULT_SETTINGS = { volume: 70, sfx: true, textSpeed: 1, hints: true };
 
 // BASE_URL follows Vite's `base` option, so the story still loads if the app
 // is served from a sub-path (or from a Capacitor webview).

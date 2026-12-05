@@ -32,7 +32,7 @@ Piccoli componenti interni: `EndCard` (fine capitolo: «Procedi» se la storia p
 
 ### `NodeImage`: l'immagine della scena
 
-`NodeImageOverlay` (immagine su velo scuro, `role="dialog"`, si chiude con tocco, clic o Esc) e `NodeImageThumb` (miniatura sotto il paragrafo, la riapre). `GameScreen` tiene `imagesSeen` (quante immagini del nodo sono già state viste e chiuse) e `openImage` (quella aperta, o `null`), azzerati a ogni nodo. Le immagini (una o un elenco) sono ordinate per `after`: quando il paragrafo della prossima è comparso, aspetta `IMAGE_PAUSE_MS` (1,6 s) e la apre; nel frattempo e finché è aperta la comparsa dei testi è sospesa. Chiudere la più recente la conta come vista; riaprirne una dalla miniatura non cambia altro. Le immagini si scaricano all'ingresso nel nodo, così sono pronte. Attenzione alle chiavi: la sovraimpressione sta accanto al contenitore dei testi, che ha `key={key}` numerica, quindi la sua chiave è `image-N` (con due chiavi uguali React duplicava i paragrafi). Con «riduci movimento» solo dissolvenza.
+`NodeImageOverlay` (immagine su velo scuro, `role="dialog"`, si chiude con tocco, clic o Esc) e `NodeImageThumb` (miniatura sotto il paragrafo, la riapre). `GameScreen` tiene `imageState` (`none` → `open` → `seen`, azzerato a ogni nodo; una sola immagine per nodo): quando il paragrafo `after` è comparso aspetta `IMAGE_PAUSE_MS` (1,6 s) e apre l'immagine; nel frattempo e finché è aperta la comparsa dei testi è sospesa. L'immagine si scarica all'ingresso nel nodo, così è pronta. Attenzione alle chiavi: la sovraimpressione sta accanto al contenitore dei testi, che ha `key={key}` numerica; se le si dà una chiave, non deve essere un numero (con due chiavi uguali React duplicava i paragrafi): oggi è `"node-image"`. Con «riduci movimento» solo dissolvenza.
 
 ### `ChapterTitle`: la presentazione del capitolo
 
@@ -67,7 +67,9 @@ Un d6 con i puntini in una griglia 3×3. Al lancio la faccia cambia 14 volte, se
 Il blocco schermo di un telefono: pallini, messaggio, tastiera 3×4 con cancella, e facoltativamente il pulsante per andarsene (`leave`).
 
 - Funziona anche con la **tastiera fisica** (cifre e Backspace).
-- Errore: vibrazione (dove supportata), suono, pallini svuotati dopo 650 ms. Dopo `hintAfter` errori il messaggio diventa il suggerimento.
+- Errore: vibrazione (dove supportata), suono, pallini svuotati dopo 650 ms. Dopo `hintAfter` errori il messaggio diventa il suggerimento (se l'impostazione «Suggerimenti negli enigmi» è attiva).
+
+**Suggerimenti nei tre enigmi** (PIN, chiavistello, orologio astronomico): la regola è una sola, `hintFor(hints, errori, hintAfter)` in `engine.js`. Non c'è nessun suggerimento prima dell'errore numero `hintAfter` (3 per il PIN, 2 per gli altri): fino ad allora compare solo il messaggio d'errore. Poi ne compare uno per errore e l'ultimo si ripete. `GameScreen` passa `showHints` (da `settings.hints`): con i suggerimenti spenti resta sempre il solo messaggio d'errore.
 - **Un ref come fonte di verità.** Le cifre inserite stanno sia nello stato React (per disegnare) sia in `inputRef` (per decidere). Il motivo: React applica gli aggiornamenti di stato più tardi, quindi due tasti premuti nello stesso istante (digitazione veloce, ripetizione del tasto, test automatici) leggerebbero entrambi il valore vecchio. Il ref è aggiornato subito.
 - Allo stesso modo il listener della tastiera viene registrato una volta sola e chiama sempre la versione più recente di `press` tramite `pressRef`.
 
@@ -116,7 +118,7 @@ Un pulsante 🗺️ a sinistra dello zaino apre la mappa di Arklow a tutto scher
 | ---------- | --------- |
 | `Intro` | All'avvio: il labirinto di Dedalo's Games (`public/assets/logo.png`) che ruota piano al suo posto, il nome che compare con le lettere che si stringono; poi i cinque arcani impilati che si aprono a ventaglio in ordine di numero (II, III, V, VI, VII), con la scritta «Presenta» che compare sotto, e un velo nero che si alza sul menu. Circa 7,4 s (`LOGO_MS` + `CARDS_MS`); si salta con un clic, un tasto o «Salta ›». Muta di proposito: il browser blocca l'audio fino al primo gesto. Con «riduci movimento» solo dissolvenze. `?nointro` nell'indirizzo la salta (lo usano il grafo e i test nel browser) |
 | `TitleScreen` | «MEMENTO» in gotico, sottotitolo «I DIAVOLI DI ARKLOW», voci del menu che compaiono una dopo l'altra |
-| `SettingsScreen` | volume della musica (0–100), effetti sonori sì/no, velocità del testo. «Salva» le passa ad `App`; «Annulla» le scarta |
+| `SettingsScreen` | volume della musica (0–100), effetti sonori sì/no, velocità del testo, suggerimenti negli enigmi sì/no. «Salva» le passa ad `App`; «Annulla» le scarta |
 | `CreditsScreen` | autori, tecnologie, font |
 | `SideMenu` | pannello laterale in partita: «Salva / carica», «Riavvia capitolo», «Menu principale» |
 | `SavesPanel` | tre slot di salvataggio manuali: salva (con conferma per sovrascrivere), carica, elimina. Dal menu iniziale («Carica partita») solo caricamento. Dettagli in [IndexedDB](04-salvataggi-indexeddb.md#gli-slot-manuali) |

@@ -19,6 +19,9 @@
 //   v3  + settings: { volume, sfx, textSpeed } under the key "utente".
 //       Manual save slots need no schema change: they are just more records
 //       in "saves" with a different slot name.
+//       Later fields need no new version either: "hints" (6/12/2026) is just
+//       one more property of the same record; App.jsx merges the record over
+//       its defaults, so a record saved before then gets hints: true.
 
 const DB_NAME    = "memento-db";
 const DB_VERSION = 3;
